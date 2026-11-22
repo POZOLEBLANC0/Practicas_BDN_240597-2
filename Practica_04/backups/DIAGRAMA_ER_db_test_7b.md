@@ -1,11 +1,11 @@
-# Diagrama Entidad–Relación — db_test_7b
+# Diagrama Entidadâ€“RelaciÃ³n â€” db_test_7b
 
-DER extraído del DDL `db_test_7b1211.sql`. Cardinalidad determinada por nulabilidad y unicidad de cada FK; cada línea corresponde a una constraint. Se verificaron 34 FKs. Aunque `tb_people.user_ID` es unique, admite NULL; por eso la relación con `tb_users` se representa opcional en ambos extremos, como permite el DDL.
+DER extraÃ­do del DDL `db_test_7b2111.sql`. Cardinalidad determinada por nulabilidad y unicidad de cada FK; cada lÃ­nea corresponde a una constraint. Se verificaron 34 FKs. Aunque `tb_people.user_ID` es unique, admite NULL; por eso la relaciÃ³n con `tb_users` se representa opcional en ambos extremos, como permite el DDL.
 
 ```mermaid
 erDiagram
     tb_buyer_orders {
-        int registros "0 reg."
+        int registros "6 reg."
         int_unsigned ID PK
         int seller_ID FK
         decimal_12_2 subtotal
@@ -16,7 +16,7 @@ erDiagram
         datetime last_update
     }
     tb_carts {
-        int registros "0 reg."
+        int registros "5 reg."
         int_unsigned ID PK
         int user_ID FK, UK
         bit_1 status
@@ -24,7 +24,7 @@ erDiagram
         datetime last_update
     }
     tb_logs {
-        int registros "44,610 reg."
+        int registros "44,802 reg."
         int ID PK
         varchar_80 table_name
         enum_Create_Read_Update_Delete table_operation
@@ -34,7 +34,7 @@ erDiagram
         bit_1 operation_status
     }
     tb_order_cancellations {
-        int registros "0 reg."
+        int registros "2 reg."
         int_unsigned ID PK
         int_unsigned order_ID FK
         text reason
@@ -45,7 +45,7 @@ erDiagram
         timestamp last_update
     }
     tb_payment_methods {
-        int registros "0 reg."
+        int registros "5 reg."
         int_unsigned ID PK
         int user_ID FK
         varchar_50 name
@@ -57,7 +57,7 @@ erDiagram
         timestamp last_update
     }
     tb_payment_transaction {
-        int registros "0 reg."
+        int registros "8 reg."
         int_unsigned ID PK
         int_unsigned payment_ID FK
         varchar_255 transaction_ref
@@ -69,7 +69,7 @@ erDiagram
         timestamp last_update
     }
     tb_payments {
-        int registros "0 reg."
+        int registros "10 reg."
         int_unsigned ID PK
         int_unsigned order_ID FK
         bigint_unsigned user_payment_method_ID FK
@@ -81,7 +81,7 @@ erDiagram
         timestamp last_update
     }
     tb_people {
-        int registros "7,502 reg."
+        int registros "7,503 reg."
         bigint_unsigned person_ID PK
         int user_ID FK, UK
         varchar_20 courtesy_title
@@ -108,7 +108,7 @@ erDiagram
         datetime last_update
     }
     tb_refunds {
-        int registros "0 reg."
+        int registros "1 reg."
         int_unsigned ID PK
         int_unsigned order_ID FK
         text reason
@@ -120,7 +120,7 @@ erDiagram
         timestamp last_update
     }
     tb_returns {
-        int registros "0 reg."
+        int registros "1 reg."
         int_unsigned ID PK
         int_unsigned order_ID FK
         text reason
@@ -131,7 +131,7 @@ erDiagram
         timestamp last_update
     }
     tb_shipments {
-        int registros "0 reg."
+        int registros "5 reg."
         int_unsigned ID PK
         int_unsigned order_ID FK
         bigint_unsigned address_ID FK
@@ -144,7 +144,7 @@ erDiagram
         timestamp last_update
     }
     tb_user_addresses {
-        int registros "0 reg."
+        int registros "7 reg."
         bigint_unsigned ID PK
         int user_ID FK
         varchar_100 address_label
@@ -159,7 +159,7 @@ erDiagram
         datetime last_update
     }
     tb_users {
-        int registros "7,510 reg."
+        int registros "7,512 reg."
         int ID PK
         varchar_100 email UK
         varchar_50 nick UK
@@ -180,7 +180,7 @@ erDiagram
         datetime last_update
     }
     tbc_payment_methods_types {
-        int registros "0 reg."
+        int registros "5 reg."
         int_unsigned ID PK
         varchar_30 code
         text description
@@ -189,7 +189,7 @@ erDiagram
         datetime last_update
     }
     tbd_address_components {
-        int registros "0 reg."
+        int registros "36 reg."
         bigint_unsigned ID PK, UK
         bigint_unsigned address_ID FK, UK
         varchar_255 value
@@ -200,7 +200,7 @@ erDiagram
         datetime last_update
     }
     tbd_cancellation_items {
-        int registros "0 reg."
+        int registros "1 reg."
         int_unsigned cancellation_ID PK, FK
         int_unsigned product_ID PK, FK
         int_unsigned quantity
@@ -210,7 +210,7 @@ erDiagram
         timestamp last_update
     }
     tbd_carts_items {
-        int registros "0 reg."
+        int registros "22 reg."
         int_unsigned cart_ID PK, FK
         int provider_ID PK, FK
         int_unsigned product_ID PK, FK
@@ -218,7 +218,7 @@ erDiagram
         datetime creation_date
     }
     tbd_order_items {
-        int registros "0 reg."
+        int registros "21 reg."
         int_unsigned ID PK
         int_unsigned seller_order_ID FK
         int_unsigned product_ID FK
@@ -248,7 +248,7 @@ erDiagram
         datetime last_update
     }
     tbd_return_items {
-        int registros "0 reg."
+        int registros "1 reg."
         int_unsigned return_ID PK, FK
         int_unsigned product_ID PK, FK
         int_unsigned quantity
@@ -258,7 +258,7 @@ erDiagram
         timestamp last_update
     }
     tbd_user_payment_methods {
-        int registros "0 reg."
+        int registros "5 reg."
         bigint_unsigned ID PK
         int user_ID FK
         int_unsigned payment_method_type_ID FK
@@ -315,10 +315,10 @@ erDiagram
     tb_users ||--o{ tbd_users_wishlist_products : "fk_user2"
 ```
 
-## Módulos
+## MÃ³dulos
 
 - **Usuarios y Seguridad:** `tb_users`, `tb_people`, `tb_user_addresses`, `tbd_address_components`, `tbd_user_payment_methods`, `tbd_users_wishlist_products`
-- **Catálogo y Productos:** `tb_products`, `tbc_categories`, `tbd_products_categorias`, `tbd_products_users_providers`, `tbc_payment_methods_types`
-- **Órdenes y Pagos:** `tb_buyer_orders`, `tb_carts`, `tb_payment_methods`, `tb_payment_transaction`, `tb_payments`, `tbd_carts_items`, `tbd_order_items`
-- **Envíos, Devoluciones y Cancelaciones:** `tb_shipments`, `tb_returns`, `tb_refunds`, `tb_order_cancellations`, `tbd_return_items`, `tbd_cancellation_items`
-- **Auditoría y Bitácora:** `tb_logs`
+- **CatÃ¡logo y Productos:** `tb_products`, `tbc_categories`, `tbd_products_categorias`, `tbd_products_users_providers`, `tbc_payment_methods_types`
+- **Ã“rdenes y Pagos:** `tb_buyer_orders`, `tb_carts`, `tb_payment_methods`, `tb_payment_transaction`, `tb_payments`, `tbd_carts_items`, `tbd_order_items`
+- **EnvÃ­os, Devoluciones y Cancelaciones:** `tb_shipments`, `tb_returns`, `tb_refunds`, `tb_order_cancellations`, `tbd_return_items`, `tbd_cancellation_items`
+- **AuditorÃ­a y BitÃ¡cora:** `tb_logs`
