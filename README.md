@@ -8,8 +8,7 @@ Periodo: Septiembre - Diciembre 2026
 
 
 ## 🌐 Enlaces de Documentación Interactiva (GitHub Pages)
-
-https://pozoleblanc0.github.io/Practicas_BDN_240597-2/
+[GitPagesGud](https://pozoleblanc0.github.io/Practicas_BDN_240597-2/)
 
 | Recurso | Descripción | Enlace Directo |
 | :--- | :--- | :--- |
