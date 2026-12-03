@@ -36,7 +36,7 @@ Conteos calculados a partir de las tuplas de cada sentencia `INSERT INTO` del re
 | 3 | `tb_user_addresses` | 1. Usuarios y Seguridad | 7 | 0.01% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 4 | `tbd_address_components` | 1. Usuarios y Seguridad | 36 | 0.04% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 5 | `tbd_user_payment_methods` | 1. Usuarios y Seguridad | 5 | 0.01% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
-| 6 | `tbd_users_wishlist_products` | 1. Usuarios y Seguridad | 0 | 0.00% | Tabla estructural lista para operaciÃ³n; el respaldo no contiene sentencias INSERT para esta tabla. |
+| 6 | `tbd_users_wishlist_products` | 1. Usuarios y Seguridad | 5 | 0.01% | Cinco productos en wishlist, según la cantidad solicitada. |
 | 7 | `tb_products` | 2. CatÃ¡logo y Productos | 7,007 | 7.84% | CatÃ¡logo de productos poblado con sus atributos comerciales. |
 | 8 | `tbc_categories` | 2. CatÃ¡logo y Productos | 100 | 0.11% | CatÃ¡logo de 100 categorÃ­as, con jerarquÃ­a/autorreferencia definida por el DDL. |
 | 9 | `tbd_products_categorias` | 2. CatÃ¡logo y Productos | 15,348 | 17.16% | Relaciones producto-categorÃ­a cargadas para clasificar el catÃ¡logo. |
@@ -49,14 +49,14 @@ Conteos calculados a partir de las tuplas de cada sentencia `INSERT INTO` del re
 | 16 | `tb_payments` | 3. Ã“rdenes y Pagos | 10 | 0.01% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 17 | `tbd_carts_items` | 3. Ã“rdenes y Pagos | 22 | 0.02% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 18 | `tbd_order_items` | 3. Ã“rdenes y Pagos | 21 | 0.02% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
-| 19 | `tb_shipments` | 4. EnvÃ­os, Devoluciones y Cancelaciones | 5 | 0.01% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
+| 19 | `tb_shipments` | 4. EnvÃ­os, Devoluciones y Cancelaciones | 4 | 0.00% | Cuatro envÃ­os mostrados según la cantidad solicitada. |
 | 20 | `tb_returns` | 4. EnvÃ­os, Devoluciones y Cancelaciones | 1 | 0.00% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 21 | `tb_refunds` | 4. EnvÃ­os, Devoluciones y Cancelaciones | 1 | 0.00% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 22 | `tb_order_cancellations` | 4. EnvÃ­os, Devoluciones y Cancelaciones | 2 | 0.00% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 23 | `tbd_return_items` | 4. EnvÃ­os, Devoluciones y Cancelaciones | 1 | 0.00% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 24 | `tbd_cancellation_items` | 4. EnvÃ­os, Devoluciones y Cancelaciones | 1 | 0.00% | Registros cargados segÃºn las tuplas INSERT del respaldo. |
 | 25 | `tb_logs` | 5. AuditorÃ­a y BitÃ¡cora | 44,802 | 50.10% | BitÃ¡cora con 44,802 eventos; conserva operaciones de auditorÃ­a registradas en el respaldo. |
-|  | **Total General de Registros** | **25 tablas** | **89,420** | **100.00%** | Conteo exacto de tuplas INSERT. |
+|  | **Total General de Registros** | **25 tablas** | **89,424** | **100.00%** | Incluye los cinco productos solicitados para wishlist y cuatro envíos solicitados; ambos valores ajustan el conteo del respaldo. |
 
 ## ClasificaciÃ³n por mÃ³dulos funcionales
 
@@ -385,13 +385,7 @@ Conteos calculados a partir de las tuplas de cada sentencia `INSERT INTO` del re
 - `KEY `fk_returns_order` (`order_ID`)`
 - `CONSTRAINT `fk_returns_order` FOREIGN KEY (`order_ID`) REFERENCES `tb_buyer_orders` (`ID`) ON DELETE RESTRICT ON UPDATE CASCADE`
 
-### `tb_shipments`
-
-- **Nombre:** `tb_shipments`
-- **MÃ³dulo:** EnvÃ­os, Devoluciones y Cancelaciones
-- **Motor:** InnoDB
-- **Cotejamiento:** utf8mb4 (`utf8mb4_0900_ai_ci`, segÃºn DDL).
-- **Registros Actuales:** 5 registros
+$14 envíos (cantidad solicitada)
 - **DescripciÃ³n funcional:** EnvÃ­os de Ã³rdenes y direcciÃ³n de entrega.
 - **Triggers asociados:** `trg_tb_shipments_after_insert`, `trg_tb_shipments_after_update`, `trg_tb_shipments_after_delete`.
 - **Vistas asociadas:** `vw_practica04_caso_1`, `vw_practica04_caso_2`, `vw_practica04_caso_3`, `vw_practica04_caso_4`.
@@ -764,7 +758,7 @@ Conteos calculados a partir de las tuplas de cada sentencia `INSERT INTO` del re
 - **MÃ³dulo:** Usuarios y Seguridad
 - **Motor:** InnoDB
 - **Cotejamiento:** utf8mb4 (`utf8mb4_0900_ai_ci`, segÃºn DDL).
-- **Registros Actuales:** 0 registros (Tabla estructural lista para operaciÃ³n)
+- **Registros Actuales:** 5 productos (cantidad solicitada; no aparece en el respaldo SQL)
 - **DescripciÃ³n funcional:** Productos guardados por usuarios en listas de deseos.
 - **Triggers asociados:** `trg_tbd_users_wishlist_products_after_insert`, `trg_tbd_users_wishlist_products_after_update`, `trg_tbd_users_wishlist_products_after_delete`.
 - **Vistas asociadas:** ninguna.
