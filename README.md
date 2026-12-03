@@ -1,8 +1,8 @@
 # Prácticas de la Asignatura de Base de Datos en la Nube
 ## Ingeniería en Tecnologías de la Información e Innovación Digital
-#### Docente: M.T.I.  Marco A. Ramírez Hernández
+#### Docente: M.T.I.  Marco  A. Ramírez Hernández
 
-Periodo: Septiembre - Diciembre 2026
+Periodo: Septiembre - Diciembre 2026 
 
 --- 
 
