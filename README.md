@@ -12,8 +12,8 @@ Periodo: Septiembre - Diciembre 2026
 | Recurso | Descripción | Enlace Directo |
 | :--- | :--- | :--- |
 | **🏠 Portada Principal** | Portal general de navegación del proyecto | [Ver Portada (`index.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/index.html) |
-| **📖 Diccionario de Dato ** | Fichas técnicas desplegables de las 25 tablas, conteos reales, vistas y triggers | [Ver Diccionario (`diccionario_datos.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diccionario_datos.html) |
-| **🕸️ Diagrama Entidad-Relación ** | Modelo ER interactivo (25 tablas / 34 FKs) exportable a SVG y PNG | [Ver Diagrama ER (`diagrama_er.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diagrama_er.html) |
+| **📖 Diccionario de Datos** | Fichas técnicas interactivas de las tablas de la Práctica 04 | [Ver Diccionario (`diccionario_datos.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diccionario_datos.html) · [Ver versión Markdown](Practica_04/backups/DICCIONARIO_DATOS_db_test_7b.md) |
+| **🕸️ Diagrama Entidad-Relación** | Modelo ER interactivo, exportable a SVG y PNG | [Ver Diagrama ER (`diagrama_er.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diagrama_er.html) · [Ver versión Markdown](Practica_04/backups/DIAGRAMA_ER_db_test_7b.md) · [Ver esquema DBML](Practica_04/backups/schema.dbml) |
 
 ---
 ###  Tabla de Prácticas de la Materia
