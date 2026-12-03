@@ -10,12 +10,20 @@ Periodo: Septiembre - Diciembre 2026
 
 | Recurso | Descripción | Enlace Directo |
 | :--- | :--- | :--- |
-| **🏠 Portada Principal** | Portal general de navegación del proyecto | [Ver Portada (`index.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/index.html) |
-| **📖 Diccionario de Datos** | Fichas técnicas desplegables de las 25 tablas, conteos reales, vistas y triggers | [Ver Diccionario (`diccionario_datos.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diccionario_datos.html) |
-| **🕸️ Diagrama Entidad-Relación** | Modelo ER interactivo (25 tablas / 34 FKs) exportable a SVG y PNG | [Ver Diagrama ER (`diagrama_er.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diagrama_er.html) |
+| **🏠 Portada Principal** | Portal general de navegación del proyecto | [Ver Portada (`index.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_03/backups/index.html) |
+| **📖 Diccionario de Datos Practica_03** | Fichas técnicas desplegables de las 25 tablas, conteos reales, vistas y triggers | [Ver Diccionario (`diccionario_datos.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_03/backups/diccionario_datos.html) |
+| **🕸️ Diagrama Entidad-Relación Practica_03** | Modelo ER interactivo (25 tablas / 34 FKs) exportable a SVG y PNG | [Ver Diagrama ER (`diagrama_er.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_03/backups/diagrama_er.html) |
 
 ---
+## 🌐 Enlaces de Documentación Interactiva (GitHub Pages)
 
+| Recurso | Descripción | Enlace Directo |
+| :--- | :--- | :--- |
+| **🏠 Portada Principal** | Portal general de navegación del proyecto | [Ver Portada (`index.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/index.html) |
+| **📖 Diccionario de Dato Practica_04** | Fichas técnicas desplegables de las 25 tablas, conteos reales, vistas y triggers | [Ver Diccionario (`diccionario_datos.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diccionario_datos.html) |
+| **🕸️ Diagrama Entidad-Relación Practica_04** | Modelo ER interactivo (25 tablas / 34 FKs) exportable a SVG y PNG | [Ver Diagrama ER (`diagrama_er.html`)](https://POZOLEBLANC0.github.io/Practicas_BDN_240597-2/Practica_04/backups/diagrama_er.html) |
+
+---
 ###  Tabla de Prácticas de la Materia
 
 |No.| Nombre | Descripción | Potenciador | Estatus |
