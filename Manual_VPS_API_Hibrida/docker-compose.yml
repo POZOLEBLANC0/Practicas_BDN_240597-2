@@ -137,4 +137,5 @@ volumes:
 
 networks:
   stack_jhon_net:
-    driver: bridge
+    external: true
+    name: manual_vps_bds_nosql_stack_jhon_net
