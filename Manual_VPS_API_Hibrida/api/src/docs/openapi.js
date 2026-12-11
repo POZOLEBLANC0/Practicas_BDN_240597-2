@@ -1,465 +1,115 @@
-module.exports = {
-  "openapi": "3.0.3",
-  "info": {
-    "title": "UTXJ E-Commerce Hybrid API",
-    "version": "1.0.0",
-    "description": "API REST híbrida SQL (PostgreSQL) + NoSQL (MongoDB) con auditoría correlacionada por request_id."
+﻿function qStr(name, required=false){ return { name, in:'query', required, schema:{ type:'string' } }; }
+function qInt(name, required=false){ return { name, in:'query', required, schema:{ type:'integer' } }; }
+function qNum(name, required=false){ return { name, in:'query', required, schema:{ type:'number' } }; }
+const qPage = { name: 'page', in: 'query', required: false, schema: { type: 'integer', minimum: 1, default: 1 } };
+const qLimit = { name: 'limit', in: 'query', required: false, schema: { type: 'integer', minimum: 1, maximum: 100, default: 20 } };
+function body(example){ return { required: false, content: { 'application/json': { schema: { type:'object', additionalProperties: true, example: example || {} } } } }; }
+function simBody(){ return body({ count: 5, batch: 5, dryRun: false }); }
+
+const spec = {
+  openapi: '3.0.3',
+  info: {
+    title: 'UTXJ E-Commerce Hybrid API',
+    version: '1.0.0',
+    description: 'API REST hibrida SQL (PostgreSQL) + NoSQL (MongoDB) con auditoria correlacionada por request_id.'
   },
-  "servers": [
-    {
-      "url": "/"
-    }
-  ],
-  "components": {
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "bearerFormat": "JWT"
-      }
+  servers: [{ url: '/' }],
+  components: {
+    securitySchemes: {
+      bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }
     }
   },
-  "security": [
-    {
-      "bearerAuth": []
-    }
-  ],
-  "paths": {
-    "/health": {
-      "get": {
-        "summary": "Health",
-        "security": [],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "503": {
-            "description": "Degraded"
-          }
-        }
-      }
-    },
-    "/api/v1/auth/login": {
-      "post": {
-        "summary": "Login",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "email": {
-                    "type": "string"
-                  },
-                  "nick": {
-                    "type": "string"
-                  },
-                  "password": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "password"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "JWT"
-          },
-          "401": {
-            "description": "Credenciales inválidas"
-          }
-        }
-      }
-    },
-    "/api/v1/auth/register": {
-      "post": {
-        "summary": "Registro (buyer/common)",
-        "security": [],
-        "responses": {
-          "201": {
-            "description": "Creado"
-          },
-          "409": {
-            "description": "Conflicto"
-          }
-        }
-      }
-    },
-    "/api/v1/auth/me": {
-      "get": {
-        "summary": "Perfil autenticado",
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "401": {
-            "description": "No auth"
-          }
-        }
-      }
-    },
-    "/api/v1/users": {
-      "get": {
-        "summary": "Listar usuarios"
-      },
-      "post": {
-        "summary": "Crear usuario"
-      }
-    },
-    "/api/v1/users/{id}": {
-      "get": {
-        "summary": "Obtener usuario"
-      },
-      "patch": {
-        "summary": "Actualizar usuario"
-      },
-      "delete": {
-        "summary": "Eliminar usuario"
-      }
-    },
-    "/api/v1/products": {
-      "get": {
-        "summary": "Listar productos (filtros categoria/precio/vendedor/q)",
-        "security": []
-      },
-      "post": {
-        "summary": "Crear producto"
-      }
-    },
-    "/api/v1/products/{id}": {
-      "get": {
-        "summary": "Obtener producto",
-        "security": []
-      },
-      "patch": {
-        "summary": "Actualizar producto"
-      },
-      "delete": {
-        "summary": "Eliminar producto"
-      }
-    },
-    "/api/v1/categories": {
-      "get": {
-        "summary": "Listar categorías",
-        "security": []
-      },
-      "post": {
-        "summary": "Crear categoría"
-      }
-    },
-    "/api/v1/categories/{id}": {
-      "get": {
-        "summary": "Obtener categoría",
-        "security": []
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/carts": {
-      "get": {
-        "summary": "Listar carritos"
-      },
-      "post": {
-        "summary": "Crear carrito"
-      }
-    },
-    "/api/v1/carts/{id}": {
-      "get": {
-        "summary": "Detalle carrito"
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/carts/{id}/items": {
-      "get": {
-        "summary": "Items del carrito"
-      },
-      "post": {
-        "summary": "Agregar item"
-      }
-    },
-    "/api/v1/carts/{id}/items/{productId}": {
-      "patch": {
-        "summary": "Actualizar item"
-      },
-      "delete": {
-        "summary": "Eliminar item (query provider_ID)"
-      }
-    },
-    "/api/v1/orders": {
-      "get": {
-        "summary": "Listar pedidos"
-      },
-      "post": {
-        "summary": "Crear pedido + items (híbrido SQL+Mongo tracking)"
-      }
-    },
-    "/api/v1/orders/{id}": {
-      "get": {
-        "summary": "Detalle pedido"
-      }
-    },
-    "/api/v1/orders/{id}/status": {
-      "patch": {
-        "summary": "Cambiar estado de pedido"
-      }
-    },
-    "/api/v1/payments": {
-      "get": {
-        "summary": "Listar pagos"
-      },
-      "post": {
-        "summary": "Crear pago"
-      }
-    },
-    "/api/v1/payments/{id}": {
-      "get": {
-        "summary": "Detalle pago"
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/payment-methods": {
-      "get": {
-        "summary": "Listar métodos de pago"
-      },
-      "post": {
-        "summary": "Crear"
-      }
-    },
-    "/api/v1/payment-methods/{id}": {
-      "get": {
-        "summary": "Detalle"
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/shipments": {
-      "get": {
-        "summary": "Listar envíos"
-      },
-      "post": {
-        "summary": "Crear envío"
-      }
-    },
-    "/api/v1/shipments/{id}": {
-      "get": {
-        "summary": "Detalle"
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/cancellations": {
-      "get": {
-        "summary": "Listar cancelaciones"
-      },
-      "post": {
-        "summary": "Crear"
-      }
-    },
-    "/api/v1/cancellations/{id}": {
-      "get": {
-        "summary": "Detalle"
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/catalog": {
-      "get": {
-        "summary": "Lista recursos (25 tablas)",
-        "security": []
-      }
-    },
-    "/api/v1/catalog/{table}": {
-      "get": {
-        "summary": "Listar registros de tabla (cobertura 25)"
-      },
-      "post": {
-        "summary": "Insertar registro"
-      }
-    },
-    "/api/v1/catalog/{table}/{id}": {
-      "get": {
-        "summary": "Obtener registro"
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/users/{uid}/addresses": {
-      "get": {
-        "summary": "Listar direcciones (Mongo)"
-      },
-      "post": {
-        "summary": "Crear dirección (valida FK usuario en SQL)"
-      }
-    },
-    "/api/v1/users/{uid}/addresses/{id}": {
-      "get": {
-        "summary": "Detalle"
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/products/{pid}/reviews": {
-      "get": {
-        "summary": "Listar reseñas",
-        "security": []
-      },
-      "post": {
-        "summary": "Crear reseña (valida FK SQL)"
-      }
-    },
-    "/api/v1/products/{pid}/reviews/{id}": {
-      "get": {
-        "summary": "Detalle",
-        "security": []
-      },
-      "patch": {
-        "summary": "Actualizar"
-      },
-      "delete": {
-        "summary": "Eliminar"
-      }
-    },
-    "/api/v1/orders/{oid}/tracking": {
-      "get": {
-        "summary": "Tracking por pedido"
-      },
-      "post": {
-        "summary": "Crear tracking"
-      }
-    },
-    "/api/v1/orders/{oid}/tracking/{id}": {
-      "patch": {
-        "summary": "Actualizar / agregar evento historial"
-      },
-      "delete": {
-        "summary": "Eliminar (admin/superadmin)"
-      }
-    },
-    "/api/v1/users/{id}/profile": {
-      "get": {
-        "summary": "Perfil híbrido (SQL+Mongo)"
-      }
-    },
-    "/api/v1/products/{id}/detail": {
-      "get": {
-        "summary": "Detalle híbrido producto + reviews/avg",
-        "security": []
-      }
-    },
-    "/api/v1/orders/{id}/detail": {
-      "get": {
-        "summary": "Detalle híbrido pedido+items+tracking"
-      }
-    },
-    "/api/v1/simulation/users": {
-      "post": {
-        "summary": "Simular usuarios (superadmin)"
-      }
-    },
-    "/api/v1/simulation/products": {
-      "post": {
-        "summary": "Simular productos"
-      }
-    },
-    "/api/v1/simulation/orders": {
-      "post": {
-        "summary": "Simular pedidos"
-      }
-    },
-    "/api/v1/simulation/addresses": {
-      "post": {
-        "summary": "Simular domicilios (Mongo)"
-      }
-    },
-    "/api/v1/simulation/reviews": {
-      "post": {
-        "summary": "Simular reseñas (Mongo)"
-      }
-    },
-    "/api/v1/simulation/shipment-tracking": {
-      "post": {
-        "summary": "Simular tracking (Mongo)"
-      }
-    },
-    "/api/v1/simulation/full": {
-      "post": {
-        "summary": "Simulación full (202 jobId)"
-      }
-    },
-    "/api/v1/simulation/jobs/{id}": {
-      "get": {
-        "summary": "Estado de job"
-      }
-    },
-    "/api/v1/simulation/statistics": {
-      "get": {
-        "summary": "Estadísticas simulación"
-      }
-    },
-    "/api/v1/logs/sql": {
-      "get": {
-        "summary": "Logs SQL"
-      }
-    },
-    "/api/v1/logs/nosql": {
-      "get": {
-        "summary": "Logs NoSQL"
-      }
-    },
-    "/api/v1/logs": {
-      "get": {
-        "summary": "Logs híbridos"
-      }
-    },
-    "/api/v1/logs/requests/{requestId}": {
-      "get": {
-        "summary": "Correlación por requestId"
-      }
-    },
-    "/api/v1/logs/statistics": {
-      "get": {
-        "summary": "Estadísticas de logs"
-      }
-    }
+  security: [{ bearerAuth: [] }],
+  paths: {
+    '/health': { get: { summary: 'Health', security: [], responses: { '200': { description: 'OK' }, '503': { description: 'Degraded' } } } },
+    '/api/v1/auth/login': { post: { summary: 'Login', security: [], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { email: { type: 'string', example: 'test_superadmin@utxj.test' }, nick: { type: 'string' }, password: { type: 'string', example: 'Test1234!' } }, required: ['password'] } } } }, responses: { '200': { description: 'JWT' }, '401': { description: 'Credenciales invalidas' } } } },
+    '/api/v1/auth/register': { post: { summary: 'Registro (buyer/common)', security: [], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { email: { type: 'string' }, nick: { type: 'string' }, password: { type: 'string' }, role: { type: 'string', enum: ['buyer','common'] } }, required: ['email','nick','password'] } } } }, responses: { '201': { description: 'Creado' }, '409': { description: 'Conflicto' } } } },
+    '/api/v1/auth/me': { get: { summary: 'Perfil autenticado', responses: { '200': { description: 'OK' }, '401': { description: 'No auth' } } } },
+
+    '/api/v1/users': { get: { summary: 'Listar usuarios', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear usuario', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/users/{id}': { get: { summary: 'Obtener usuario', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } }, patch: { summary: 'Actualizar usuario', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar usuario', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/products': { get: { summary: 'Listar productos (filtros categoria/precio/vendedor/q)', security: [], parameters: [qPage,qLimit, qStr('categoria'), qStr('q'), qNum('min'), qNum('max'), qInt('vendedor')], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear producto', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/products/{id}': { get: { summary: 'Obtener producto', security: [], responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } }, patch: { summary: 'Actualizar producto', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar producto', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/categories': { get: { summary: 'Listar categorias', security: [], parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear categoria', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/categories/{id}': { get: { summary: 'Obtener categoria', security: [], responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/carts': { get: { summary: 'Listar carritos', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear carrito', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/carts/{id}': { get: { summary: 'Detalle carrito', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+    '/api/v1/carts/{id}/items': { get: { summary: 'Items del carrito', responses: { '200': { description: 'OK' } } }, post: { summary: 'Agregar item', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/carts/{id}/items/{productId}': { patch: { summary: 'Actualizar item', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar item (query provider_ID)', parameters: [qInt('provider_ID', true)], responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/orders': { get: { summary: 'Listar pedidos', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear pedido + items (hibrido SQL+Mongo tracking)', requestBody: body({ user_id: 1, items: [{ product_id: 1, quantity: 1 }] }), responses: { '201': { description: 'Creado' }, '202': { description: 'Creado con tracking pendiente' } } } },
+    '/api/v1/orders/{id}': { get: { summary: 'Detalle pedido', responses: { '200': { description: 'OK' } } } },
+    '/api/v1/orders/{id}/status': { patch: { summary: 'Cambiar estado de pedido', requestBody: body({ status: 'pagado' }), responses: { '200': { description: 'OK' } } } },
+
+    '/api/v1/payments': { get: { summary: 'Listar pagos', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear pago', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/payments/{id}': { get: { summary: 'Detalle pago', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/payment-methods': { get: { summary: 'Listar metodos de pago', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/payment-methods/{id}': { get: { summary: 'Detalle', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/shipments': { get: { summary: 'Listar envios', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear envio', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/shipments/{id}': { get: { summary: 'Detalle', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/cancellations': { get: { summary: 'Listar cancelaciones', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/cancellations/{id}': { get: { summary: 'Detalle', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/catalog': { get: { summary: 'Lista recursos (25 tablas)', security: [], responses: { '200': { description: 'OK' } } } },
+    '/api/v1/catalog/{table}': { get: { summary: 'Listar registros de tabla (cobertura 25)', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Insertar registro', requestBody: body({}), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/catalog/{table}/{id}': { get: { summary: 'Obtener registro', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/users/{uid}/addresses': { get: { summary: 'Listar direcciones (Mongo)', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear direccion (valida FK usuario en SQL)', requestBody: body({ calle: 'Av 1', ciudad: 'Xicotepec', estado: 'Puebla', cp: '73080', pais: 'MX' }), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/users/{uid}/addresses/{id}': { get: { summary: 'Detalle', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/products/{pid}/reviews': { get: { summary: 'Listar resenas', security: [], parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear resena (valida FK SQL)', requestBody: body({ id_usuario: 1, rating: 5, comentario: 'ok' }), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/products/{pid}/reviews/{id}': { get: { summary: 'Detalle', security: [], responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/orders/{oid}/tracking': { get: { summary: 'Tracking por pedido', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear tracking', requestBody: body({ estado_actual: 'en_preparacion' }), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/orders/{oid}/tracking/{id}': { patch: { summary: 'Actualizar / agregar evento historial', requestBody: body({ estado_actual: 'en_transito' }), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar (admin/superadmin)', responses: { '200': { description: 'Eliminado' } } } },
+
+    '/api/v1/users/{id}/profile': { get: { summary: 'Perfil hibrido (SQL+Mongo)', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
+    '/api/v1/products/{id}/detail': { get: { summary: 'Detalle hibrido producto + reviews/avg', security: [], responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
+    '/api/v1/orders/{id}/detail': { get: { summary: 'Detalle hibrido pedido+items+tracking', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
+
+    '/api/v1/simulation/users': { post: { summary: 'Simular usuarios (superadmin)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
+    '/api/v1/simulation/products': { post: { summary: 'Simular productos', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
+    '/api/v1/simulation/orders': { post: { summary: 'Simular pedidos', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
+    '/api/v1/simulation/addresses': { post: { summary: 'Simular domicilios (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
+    '/api/v1/simulation/reviews': { post: { summary: 'Simular resenas (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
+    '/api/v1/simulation/shipment-tracking': { post: { summary: 'Simular tracking (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
+    '/api/v1/simulation/full': { post: { summary: 'Simulacion full (202 jobId)', requestBody: simBody(), responses: { '202': { description: 'Job async' } } } },
+    '/api/v1/simulation/jobs/{id}': { get: { summary: 'Estado de job', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
+    '/api/v1/simulation/statistics': { get: { summary: 'Estadisticas simulacion', responses: { '200': { description: 'OK' } } } },
+
+    '/api/v1/logs/sql': { get: { summary: 'Logs SQL', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } } },
+    '/api/v1/logs/nosql': { get: { summary: 'Logs NoSQL', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } } },
+    '/api/v1/logs': { get: { summary: 'Logs hibridos', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } } },
+    '/api/v1/logs/requests/{requestId}': { get: { summary: 'Correlacion por requestId', responses: { '200': { description: 'OK' } } } },
+    '/api/v1/logs/statistics': { get: { summary: 'Estadisticas de logs', responses: { '200': { description: 'OK' } } } }
   }
 };
+
+function paramDef(name) {
+  if (name === 'requestId') return { name, in: 'path', required: true, schema: { type: 'string' }, description: 'UUID de correlacion (request_id)' };
+  if (name === 'table') return { name, in: 'path', required: true, schema: { type: 'string' }, description: 'Nombre de tabla/vista permitida (ver /api/v1/catalog)' };
+  if (name === 'productId') return { name, in: 'path', required: true, schema: { type: 'integer' }, description: 'ID de producto' };
+  return { name, in: 'path', required: true, schema: { type: 'integer' }, description: 'Parametro de ruta ' + name };
+}
+
+for (const [pathKey, methods] of Object.entries(spec.paths)) {
+  const pathParams = [...pathKey.matchAll(/\{([^}]+)\}/g)].map(m => m[1]);
+  for (const [method, op] of Object.entries(methods)) {
+    if (!op || typeof op !== 'object') continue;
+    if (!op.responses || typeof op.responses !== 'object') op.responses = { '200': { description: 'OK' } };
+    const existing = new Set((op.parameters || []).filter(p => p && p.in === 'path').map(p => p.name));
+    const missing = pathParams.filter(p => !existing.has(p)).map(paramDef);
+    if (missing.length) op.parameters = [...missing, ...(op.parameters || [])];
+    if (['post','put','patch'].includes(method) && !op.requestBody) {
+      op.requestBody = body({});
+    }
+  }
+}
+
+module.exports = spec;

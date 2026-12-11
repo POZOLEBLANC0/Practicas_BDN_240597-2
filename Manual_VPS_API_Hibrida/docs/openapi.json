@@ -3,7 +3,7 @@
   "info": {
     "title": "UTXJ E-Commerce Hybrid API",
     "version": "1.0.0",
-    "description": "API REST híbrida SQL (PostgreSQL) + NoSQL (MongoDB) con auditoría correlacionada por request_id."
+    "description": "API REST hibrida SQL (PostgreSQL) + NoSQL (MongoDB) con auditoria correlacionada por request_id."
   },
   "servers": [
     {
@@ -51,13 +51,15 @@
                 "type": "object",
                 "properties": {
                   "email": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "test_superadmin@utxj.test"
                   },
                   "nick": {
                     "type": "string"
                   },
                   "password": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Test1234!"
                   }
                 },
                 "required": [
@@ -72,7 +74,7 @@
             "description": "JWT"
           },
           "401": {
-            "description": "Credenciales inválidas"
+            "description": "Credenciales invalidas"
           }
         }
       }
@@ -81,6 +83,39 @@
       "post": {
         "summary": "Registro (buyer/common)",
         "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "nick": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "buyer",
+                      "common"
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "nick",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Creado"
@@ -106,359 +141,2396 @@
     },
     "/api/v1/users": {
       "get": {
-        "summary": "Listar usuarios"
+        "summary": "Listar usuarios",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear usuario"
+        "summary": "Crear usuario",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/users/{id}": {
       "get": {
-        "summary": "Obtener usuario"
+        "summary": "Obtener usuario",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar usuario"
+        "summary": "Actualizar usuario",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar usuario"
+        "summary": "Eliminar usuario",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/products": {
       "get": {
         "summary": "Listar productos (filtros categoria/precio/vendedor/q)",
-        "security": []
+        "security": [],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "vendedor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear producto"
+        "summary": "Crear producto",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/products/{id}": {
       "get": {
         "summary": "Obtener producto",
-        "security": []
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar producto"
+        "summary": "Actualizar producto",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar producto"
+        "summary": "Eliminar producto",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/categories": {
       "get": {
-        "summary": "Listar categorías",
-        "security": []
+        "summary": "Listar categorias",
+        "security": [],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear categoría"
+        "summary": "Crear categoria",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/categories/{id}": {
       "get": {
-        "summary": "Obtener categoría",
-        "security": []
+        "summary": "Obtener categoria",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/carts": {
       "get": {
-        "summary": "Listar carritos"
+        "summary": "Listar carritos",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear carrito"
+        "summary": "Crear carrito",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/carts/{id}": {
       "get": {
-        "summary": "Detalle carrito"
+        "summary": "Detalle carrito",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/carts/{id}/items": {
       "get": {
-        "summary": "Items del carrito"
+        "summary": "Items del carrito",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "post": {
-        "summary": "Agregar item"
+        "summary": "Agregar item",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/carts/{id}/items/{productId}": {
       "patch": {
-        "summary": "Actualizar item"
+        "summary": "Actualizar item",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          },
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID de producto"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar item (query provider_ID)"
+        "summary": "Eliminar item (query provider_ID)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          },
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID de producto"
+          },
+          {
+            "name": "provider_ID",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        }
       }
     },
     "/api/v1/orders": {
       "get": {
-        "summary": "Listar pedidos"
+        "summary": "Listar pedidos",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear pedido + items (híbrido SQL+Mongo tracking)"
+        "summary": "Crear pedido + items (hibrido SQL+Mongo tracking)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "user_id": 1,
+                  "items": [
+                    {
+                      "product_id": 1,
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          },
+          "202": {
+            "description": "Creado con tracking pendiente"
+          }
+        }
       }
     },
     "/api/v1/orders/{id}": {
       "get": {
-        "summary": "Detalle pedido"
+        "summary": "Detalle pedido",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/orders/{id}/status": {
       "patch": {
-        "summary": "Cambiar estado de pedido"
+        "summary": "Cambiar estado de pedido",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "status": "pagado"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/payments": {
       "get": {
-        "summary": "Listar pagos"
+        "summary": "Listar pagos",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear pago"
+        "summary": "Crear pago",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/payments/{id}": {
       "get": {
-        "summary": "Detalle pago"
+        "summary": "Detalle pago",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/payment-methods": {
       "get": {
-        "summary": "Listar métodos de pago"
+        "summary": "Listar metodos de pago",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear"
+        "summary": "Crear",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/payment-methods/{id}": {
       "get": {
-        "summary": "Detalle"
+        "summary": "Detalle",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/shipments": {
       "get": {
-        "summary": "Listar envíos"
+        "summary": "Listar envios",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear envío"
+        "summary": "Crear envio",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/shipments/{id}": {
       "get": {
-        "summary": "Detalle"
+        "summary": "Detalle",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/cancellations": {
       "get": {
-        "summary": "Listar cancelaciones"
+        "summary": "Listar cancelaciones",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear"
+        "summary": "Crear",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
       }
     },
     "/api/v1/cancellations/{id}": {
       "get": {
-        "summary": "Detalle"
+        "summary": "Detalle",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/catalog": {
       "get": {
         "summary": "Lista recursos (25 tablas)",
-        "security": []
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     },
     "/api/v1/catalog/{table}": {
       "get": {
-        "summary": "Listar registros de tabla (cobertura 25)"
+        "summary": "Listar registros de tabla (cobertura 25)",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nombre de tabla/vista permitida (ver /api/v1/catalog)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Insertar registro"
+        "summary": "Insertar registro",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nombre de tabla/vista permitida (ver /api/v1/catalog)"
+          }
+        ]
       }
     },
     "/api/v1/catalog/{table}/{id}": {
       "get": {
-        "summary": "Obtener registro"
+        "summary": "Obtener registro",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nombre de tabla/vista permitida (ver /api/v1/catalog)"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nombre de tabla/vista permitida (ver /api/v1/catalog)"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nombre de tabla/vista permitida (ver /api/v1/catalog)"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/users/{uid}/addresses": {
       "get": {
-        "summary": "Listar direcciones (Mongo)"
+        "summary": "Listar direcciones (Mongo)",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta uid"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear dirección (valida FK usuario en SQL)"
+        "summary": "Crear direccion (valida FK usuario en SQL)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "calle": "Av 1",
+                  "ciudad": "Xicotepec",
+                  "estado": "Puebla",
+                  "cp": "73080",
+                  "pais": "MX"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta uid"
+          }
+        ]
       }
     },
     "/api/v1/users/{uid}/addresses/{id}": {
       "get": {
-        "summary": "Detalle"
+        "summary": "Detalle",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta uid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta uid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta uid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/products/{pid}/reviews": {
       "get": {
-        "summary": "Listar reseñas",
-        "security": []
+        "summary": "Listar resenas",
+        "security": [],
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta pid"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear reseña (valida FK SQL)"
+        "summary": "Crear resena (valida FK SQL)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "id_usuario": 1,
+                  "rating": 5,
+                  "comentario": "ok"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta pid"
+          }
+        ]
       }
     },
     "/api/v1/products/{pid}/reviews/{id}": {
       "get": {
         "summary": "Detalle",
-        "security": []
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta pid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "patch": {
-        "summary": "Actualizar"
+        "summary": "Actualizar",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta pid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar"
+        "summary": "Eliminar",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta pid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/orders/{oid}/tracking": {
       "get": {
-        "summary": "Tracking por pedido"
+        "summary": "Tracking por pedido",
+        "parameters": [
+          {
+            "name": "oid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta oid"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "post": {
-        "summary": "Crear tracking"
+        "summary": "Crear tracking",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "estado_actual": "en_preparacion"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "oid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta oid"
+          }
+        ]
       }
     },
     "/api/v1/orders/{oid}/tracking/{id}": {
       "patch": {
-        "summary": "Actualizar / agregar evento historial"
+        "summary": "Actualizar / agregar evento historial",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "estado_actual": "en_transito"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "oid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta oid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       },
       "delete": {
-        "summary": "Eliminar (admin/superadmin)"
+        "summary": "Eliminar (admin/superadmin)",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "oid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta oid"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/users/{id}/profile": {
       "get": {
-        "summary": "Perfil híbrido (SQL+Mongo)"
+        "summary": "Perfil hibrido (SQL+Mongo)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/products/{id}/detail": {
       "get": {
-        "summary": "Detalle híbrido producto + reviews/avg",
-        "security": []
+        "summary": "Detalle hibrido producto + reviews/avg",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/orders/{id}/detail": {
       "get": {
-        "summary": "Detalle híbrido pedido+items+tracking"
+        "summary": "Detalle hibrido pedido+items+tracking",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/simulation/users": {
       "post": {
-        "summary": "Simular usuarios (superadmin)"
+        "summary": "Simular usuarios (superadmin)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "count": 5,
+                  "batch": 5,
+                  "dryRun": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Job"
+          }
+        }
       }
     },
     "/api/v1/simulation/products": {
       "post": {
-        "summary": "Simular productos"
+        "summary": "Simular productos",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "count": 5,
+                  "batch": 5,
+                  "dryRun": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Job"
+          }
+        }
       }
     },
     "/api/v1/simulation/orders": {
       "post": {
-        "summary": "Simular pedidos"
+        "summary": "Simular pedidos",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "count": 5,
+                  "batch": 5,
+                  "dryRun": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Job"
+          }
+        }
       }
     },
     "/api/v1/simulation/addresses": {
       "post": {
-        "summary": "Simular domicilios (Mongo)"
+        "summary": "Simular domicilios (Mongo)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "count": 5,
+                  "batch": 5,
+                  "dryRun": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Job"
+          }
+        }
       }
     },
     "/api/v1/simulation/reviews": {
       "post": {
-        "summary": "Simular reseñas (Mongo)"
+        "summary": "Simular resenas (Mongo)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "count": 5,
+                  "batch": 5,
+                  "dryRun": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Job"
+          }
+        }
       }
     },
     "/api/v1/simulation/shipment-tracking": {
       "post": {
-        "summary": "Simular tracking (Mongo)"
+        "summary": "Simular tracking (Mongo)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "count": 5,
+                  "batch": 5,
+                  "dryRun": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Job"
+          }
+        }
       }
     },
     "/api/v1/simulation/full": {
       "post": {
-        "summary": "Simulación full (202 jobId)"
+        "summary": "Simulacion full (202 jobId)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "count": 5,
+                  "batch": 5,
+                  "dryRun": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Job async"
+          }
+        }
       }
     },
     "/api/v1/simulation/jobs/{id}": {
       "get": {
-        "summary": "Estado de job"
+        "summary": "Estado de job",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/simulation/statistics": {
       "get": {
-        "summary": "Estadísticas simulación"
+        "summary": "Estadisticas simulacion",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     },
     "/api/v1/logs/sql": {
       "get": {
-        "summary": "Logs SQL"
+        "summary": "Logs SQL",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     },
     "/api/v1/logs/nosql": {
       "get": {
-        "summary": "Logs NoSQL"
+        "summary": "Logs NoSQL",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     },
     "/api/v1/logs": {
       "get": {
-        "summary": "Logs híbridos"
+        "summary": "Logs hibridos",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     },
     "/api/v1/logs/requests/{requestId}": {
       "get": {
-        "summary": "Correlación por requestId"
+        "summary": "Correlacion por requestId",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "UUID de correlacion (request_id)"
+          }
+        ]
       }
     },
     "/api/v1/logs/statistics": {
       "get": {
-        "summary": "Estadísticas de logs"
+        "summary": "Estadisticas de logs",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     }
   }
