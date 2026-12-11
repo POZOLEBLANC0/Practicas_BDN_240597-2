@@ -16,13 +16,14 @@ async function assertProductOwnerOrRole(req, productId) {
 
 router.get('/', asyncHandler(async (req, res) => {
   const { page, limit, offset } = parsePagination(req);
-  const { category, minPrice, maxPrice, seller, q } = req.query;
+  const { category, minPrice, maxPrice, seller, q, available } = req.query;
   const params = []; const wh = [];
   if (q) { params.push(`%${q}%`); wh.push(`(p."name" ILIKE $${params.length} OR p."SKU" ILIKE $${params.length})`); }
   if (minPrice) { params.push(minPrice); wh.push(`p."current_price" >= $${params.length}`); }
   if (maxPrice) { params.push(maxPrice); wh.push(`p."current_price" <= $${params.length}`); }
   if (category) { params.push(category); wh.push(`EXISTS (SELECT 1 FROM tbd_products_categorias pc WHERE pc."product_ID"=p."ID" AND pc."category_ID"=$${params.length})`); }
   if (seller) { params.push(seller); wh.push(`EXISTS (SELECT 1 FROM tbd_products_users_providers up WHERE up."product_ID"=p."ID" AND up."user_ID"=$${params.length})`); }
+  if (available === 'true') wh.push('p."status"=TRUE AND p."current_stock">0');
   const where = wh.length ? 'WHERE ' + wh.join(' AND ') : '';
   const total = await query(`SELECT COUNT(*)::int AS total FROM tb_products p ${where}`, params);
   const data = await query(`SELECT p.* FROM tb_products p ${where} ORDER BY p."ID" DESC LIMIT $${params.length+1} OFFSET $${params.length+2}`, [...params, limit, offset]);

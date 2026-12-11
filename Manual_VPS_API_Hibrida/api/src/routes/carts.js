@@ -3,7 +3,9 @@ const { z } = require('zod');
 const { query, withRequestContext } = require('../services/pg');
 const { asyncHandler, ApiError, parsePagination } = require('../utils/http');
 const { requireAuth, requireRole } = require('../middleware/auth');
+const { createOrder } = require('../services/orderService');
 const router = express.Router();
+const checkoutSchema=z.object({shipping_cost:z.coerce.number().nonnegative().optional()});
 
 async function canAccessCart(req, cartUserId){
   if (['superadmin','admin','support'].includes(req.user.role)) return true;
@@ -79,6 +81,33 @@ router.post('/:id/items', requireAuth, asyncHandler(async (req,res)=>{
     return (await c.query('INSERT INTO tbd_carts_items ("cart_ID","provider_ID","product_ID","quantity") VALUES ($1,$2,$3,$4) RETURNING *',[req.params.id,b.provider_ID,b.product_ID,b.quantity])).rows[0];
   });
   res.status(201).json(row);
+}));
+
+router.post('/:id/checkout', requireAuth, asyncHandler(async (req,res)=>{
+  const body=checkoutSchema.parse(req.body || {});
+  const ctx={requestId:req.requestId,actorId:req.user.sub,actorRole:req.user.role};
+  const checkout=await withRequestContext(ctx, async(c)=>{
+    const cartResult=await c.query('SELECT * FROM tb_carts WHERE "ID"=$1 FOR UPDATE',[req.params.id]);
+    const cart=cartResult.rows[0];
+    if(!cart) throw new ApiError(404,'Carrito no encontrado');
+    if(!canAccessCart(req,cart.user_ID)) throw new ApiError(403,'No tienes permisos');
+    if(cart.status===false) throw new ApiError(409,'El carrito está inactivo');
+    const itemResult=await c.query(
+      'SELECT "product_ID","provider_ID","quantity" FROM tbd_carts_items WHERE "cart_ID"=$1 ORDER BY "product_ID"',
+      [req.params.id]
+    );
+    const result=await createOrder(c, {
+      userId:cart.user_ID,
+      items:itemResult.rows,
+      shippingCost:body.shipping_cost ?? 0,
+      actorId:req.user.sub,
+    });
+    if(result.inventory_status==='reserved') {
+      await c.query('DELETE FROM tbd_carts_items WHERE "cart_ID"=$1',[req.params.id]);
+    }
+    return result;
+  });
+  res.status(201).json(checkout);
 }));
 
 router.patch('/:id/items/:productId', requireAuth, asyncHandler(async (req,res)=>{

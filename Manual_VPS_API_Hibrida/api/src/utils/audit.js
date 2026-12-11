@@ -1,7 +1,7 @@
 ﻿const { col } = require('../services/mongo');
 const { query } = require('../services/pg');
 
-const SENSITIVE = new Set(['password','token','authorization','cookie','set-cookie']);
+const SENSITIVE = new Set(['password','token','authorization','cookie','set-cookie','provider_method_ref','card_number','pan']);
 
 function redact(value) {
   if (value == null) return value;

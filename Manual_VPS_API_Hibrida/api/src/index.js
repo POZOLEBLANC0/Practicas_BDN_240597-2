@@ -33,6 +33,7 @@ api.use('/products', require('./routes/products'));
 api.use('/categories', require('./routes/categories'));
 api.use('/carts', require('./routes/carts'));
 api.use('/orders', require('./routes/orders'));
+api.use('/', require('./routes/purchaseWorkflows'));
 api.use('/payments', require('./routes/payments'));
 api.use('/payment-methods', require('./routes/paymentMethods'));
 api.use('/shipments', require('./routes/shipments'));

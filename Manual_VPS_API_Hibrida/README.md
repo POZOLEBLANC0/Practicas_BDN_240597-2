@@ -72,6 +72,26 @@ psql -h localhost -p 40080 -U <usuario> -d db_test_7b -f sql/02_audit_triggers_r
 psql -h localhost -p 40080 -U <usuario> -d db_test_7b -f sql/03_views_pg.sql
 `
 
+Aplicar tambien `sql/04_purchase_workflows.sql` despues de las migraciones 01-03 y antes de usar los flujos de compra:
+
+```bash
+psql -h localhost -p 40080 -U <usuario> -d db_test_7b -f sql/04_purchase_workflows.sql
+```
+
+## Flujos de compra simulados
+
+Las operaciones de pago se simulan dentro de la API; no se conecta a un banco ni se deben usar datos reales de tarjetas.
+
+1. Consultar productos disponibles con `GET /api/v1/products?available=true`.
+2. Crear carrito e items; completar compra con `POST /api/v1/carts/{id}/checkout` (opcional: `shipping_cost`).
+3. Guardar domicilio SQL con `POST /api/v1/users/{uid}/shipping-addresses`.
+4. Crear metodo simulado en `POST /api/v1/payment-methods`; usar el tipo configurado en `tbc_payment_methods_types` (tarjeta, SPEI, efectivo o cupon). Para tarjetas de prueba de 16 digitos se guarda una referencia transformada, no el numero original.
+5. Registrar cada pago/cuota en `POST /api/v1/orders/{id}/payments`; luego `POST /api/v1/orders/{id}/process` para aceptar el pedido. Un pago rechazado queda registrado y no impide continuar si ya existe un pago autorizado.
+6. Usar `POST /api/v1/orders/{id}/cancellations` para cancelar cantidades y emitir el reembolso parcial; `POST /api/v1/orders/{id}/returns` para registrar articulos danados y solicitar reenvio (`reship: true`).
+7. El flujo de recoleccion se representa con `shipment_type: "pickup"` y los estados `ready_for_pickup` / `picked_up` en `tb_shipments`.
+
+Los endpoints dedicados validan inventario y propiedad del pedido. Evita modificar pagos, pedidos o items de carrito mediante el CRUD generico de `/api/v1/catalog`.
+
 ## MongoDB (esquemas/roles)
 Los scripts mongodb/*.js se montan en /docker-entrypoint-initdb.d para inicialización.
 Para aplicar esquema de col_logs (validación estricta) manualmente:

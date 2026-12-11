@@ -4,6 +4,7 @@ const { query, withRequestContext } = require('../services/pg');
 const { col } = require('../services/mongo');
 const { asyncHandler, ApiError, parsePagination } = require('../utils/http');
 const { requireAuth, requireRole } = require('../middleware/auth');
+const { createOrder } = require('../services/orderService');
 const router = express.Router();
 
 async function canAccessOrder(req, order){
@@ -30,17 +31,12 @@ router.get('/:id', requireAuth, asyncHandler(async (req,res)=>{
 }));
 
 const createSchema = z.object({
-  seller_ID: z.coerce.number().int(),
-  subtotal: z.coerce.number().nonnegative().optional(),
+  seller_ID: z.coerce.number().int().positive().optional(),
   shipping_cost: z.coerce.number().nonnegative().optional(),
-  fulfillment_status: z.enum(['Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned']).optional(),
   items: z.array(z.object({
-    product_ID: z.coerce.number().int(),
-    provider_ID: z.coerce.number().int(),
-    product_name: z.string().min(1),
+    product_ID: z.coerce.number().int().positive(),
+    provider_ID: z.coerce.number().int().positive(),
     quantity: z.coerce.number().int().min(1),
-    unit_price: z.coerce.number().nonnegative(),
-    subtotal: z.coerce.number().nonnegative().optional()
   })).min(1)
 });
 
@@ -48,22 +44,17 @@ const createSchema = z.object({
 router.post('/', requireAuth, requireRole('superadmin','admin','buyer','seller'), asyncHandler(async (req,res)=>{
   const b=createSchema.parse(req.body);
   const ctx={requestId:req.requestId, actorId:req.user.sub, actorRole:req.user.role};
-  const order = await withRequestContext(ctx, async(client)=>{
-    const o = (await client.query(
-      `INSERT INTO tb_buyer_orders ("seller_ID","subtotal","shipping_cost","fulfillment_status","status") VALUES ($1,$2,$3,$4,true) RETURNING *`,
-      [b.seller_ID, b.subtotal ?? 0, b.shipping_cost ?? 0, b.fulfillment_status ?? 'Pending']
-    )).rows[0];
-    const items=[];
-    for(const it of b.items){
-      // tbd_order_items.subtotal es GENERATED ALWAYS en PostgreSQL migrado; no se inserta.
-      const ins = (await client.query(
-        `INSERT INTO tbd_order_items ("seller_order_ID","product_ID","provider_ID","product_name","quantity","unit_price") VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
-        [o.ID, it.product_ID, it.provider_ID, it.product_name, it.quantity, it.unit_price]
-      )).rows[0];
-      items.push(ins);
-    }
-    return {...o, items};
-  });
+  const ownerId = ['superadmin','admin'].includes(req.user.role) && b.seller_ID ? b.seller_ID : req.user.sub;
+  const checkout = await withRequestContext(ctx, async(client)=>createOrder(client, {
+    userId:ownerId,
+    items:b.items,
+    shippingCost:b.shipping_cost ?? 0,
+    actorId:req.user.sub,
+  }));
+  const order = checkout.order;
+  if(checkout.inventory_status==='rejected') {
+    return res.status(201).json({ ...checkout, tracking_status:'not_created' });
+  }
 
   try {
     const now = new Date();
@@ -85,10 +76,10 @@ router.post('/', requireAuth, requireRole('superadmin','admin','buyer','seller')
       actor_role: req.user.role
     };
     await col('col_shipment_tracking').insertOne(tracking);
-    return res.status(201).json({ ...order, tracking_status: 'created', tracking });
+    return res.status(201).json({ ...checkout, tracking_status: 'created', tracking });
   } catch (e) {
     console.error('[orders] mongo tracking init failed', e.message);
-    return res.status(202).json({ ...order, tracking_status: 'pending_tracking', message: 'Orden creada en SQL; tracking pendiente por fallo en MongoDB', request_id: req.requestId });
+    return res.status(202).json({ ...checkout, tracking_status: 'pending_tracking', message: 'Orden creada en SQL; tracking pendiente por fallo en MongoDB', request_id: req.requestId });
   }
 }));
 
