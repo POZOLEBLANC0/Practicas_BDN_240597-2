@@ -53,14 +53,17 @@ const registerSchema = z.object({
   nick: z.string().min(2).max(50),
   password: z.string().min(4).max(100),
   role: z.enum(['buyer','common']).optional(),
+  courtesy_title: z.string().max(20).optional(),
   first_name: z.string().min(1).max(150).optional(),
   last_name: z.string().min(1).max(150).optional(),
   phone: z.string().max(25).optional(),
   birth_date: z.string().date().optional(),
   gender: z.enum(['Hombre','Mujer','Prefiero no decirlo']).optional(),
+  country_code: z.string().length(2).optional(),
 }).superRefine((body, ctx) => {
   const hasPersonDetails = body.first_name !== undefined || body.last_name !== undefined ||
-    body.phone !== undefined || body.birth_date !== undefined || body.gender !== undefined;
+    body.courtesy_title !== undefined || body.phone !== undefined || body.birth_date !== undefined ||
+    body.gender !== undefined || body.country_code !== undefined;
   if (hasPersonDetails && (!body.first_name || !body.last_name)) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
@@ -85,9 +88,9 @@ router.post('/register', asyncHandler(async (req, res) => {
     let person = null;
     if (body.first_name) {
       const personResult = await client.query(
-        `INSERT INTO tb_people ("user_ID", given_names, family_names, phone, birth_date, gender)
-         VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
-        [ins.rows[0].ID, body.first_name, body.last_name, body.phone || null, body.birth_date || null, body.gender || 'Prefiero no decirlo']
+        `INSERT INTO tb_people ("user_ID", courtesy_title, given_names, family_names, phone, birth_date, gender, country_code)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
+        [ins.rows[0].ID, body.courtesy_title || null, body.first_name, body.last_name, body.phone || null, body.birth_date || null, body.gender || 'Prefiero no decirlo', body.country_code || null]
       );
       person = personResult.rows[0];
     }
