@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-10T22:24:36.090760",
+  "host": "5.183.9.45:40085",
+  "db": "ecommerce_nosql",
+  "collections": {
+    "col_users_adress": 12,
+    "col_logs": 60,
+    "col_shipment_tracking": 12,
+    "col_products_reviews": 12
+  },
+  "views": {
+    "vw_audit_logs_recent": {
+      "viewOn": "col_logs",
+      "pipeline": [
+        {
+          "$sort": {
+            "fecha_hora": -1
+          }
+        },
+        {
+          "$limit": 200
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "fecha_hora": 1,
+            "operacion": 1,
+            "usuario": 1,
+            "rol": 1,
+            "ip": 1,
+            "coleccion": 1,
+            "documento_id": 1,
+            "descripcion": 1,
+            "estado": 1
+          }
+        }
+      ]
+    },
+    "vw_user_addresses_active": {
+      "viewOn": "col_users_adress",
+      "pipeline": [
+        {
+          "$match": {
+            "activa": true
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "id_user": 1,
+            "id_people": 1,
+            "nombre_completo": 1,
+            "tipo_direccion": 1,
+            "ciudad": 1,
+            "estado": 1,
+            "codigo_postal": 1,
+            "pais": 1,
+            "fecha_actualizacion": 1
+          }
+        }
+      ]
+    },
+    "vw_public_reviews": {
+      "viewOn": "col_products_reviews",
+      "pipeline": [
+        {
+          "$match": {
+            "estado_moderacion": "aprobado",
+            "activo": true
+          }
+        },
+        {
+          "$sort": {
+            "fecha": -1
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "id_product": 1,
+            "rating": 1,
+            "titulo": 1,
+            "comentario": 1,
+            "fecha": 1
+          }
+        }
+      ]
+    },
+    "vw_active_shipments": {
+      "viewOn": "col_shipment_tracking",
+      "pipeline": [
+        {
+          "$match": {
+            "estado": {
+              "$in": [
+                "pendiente",
+                "en_transito"
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "fecha_envio": -1
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "id_order": 1,
+            "id_user": 1,
+            "tracking_number": 1,
+            "paqueteria": 1,
+            "estado": 1,
+            "fecha_envio": 1,
+            "ciudad_destino": "$direccion_entrega.ciudad",
+            "ultimo_evento": {
+              "$arrayElemAt": [
+                "$historial",
+                -1
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "vw_products_rating_summary": {
+      "viewOn": "col_products_reviews",
+      "pipeline": [
+        {
+          "$match": {
+            "estado_moderacion": "aprobado",
+            "activo": true
+          }
+        },
+        {
+          "$group": {
+            "_id": "$id_product",
+            "promedio_raw": {
+              "$avg": "$rating"
+            },
+            "total_resenas": {
+              "$sum": 1
+            },
+            "rating_maximo": {
+              "$max": "$rating"
+            },
+            "rating_minimo": {
+              "$min": "$rating"
+            }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "id_product": "$_id",
+            "promedio_rating": {
+              "$round": [
+                "$promedio_raw",
+                2
+              ]
+            },
+            "total_resenas": 1,
+            "rating_maximo": 1,
+            "rating_minimo": 1
+          }
+        },
+        {
+          "$sort": {
+            "total_resenas": -1,
+            "promedio_rating": -1
+          }
+        }
+      ]
+    }
+  }
+}

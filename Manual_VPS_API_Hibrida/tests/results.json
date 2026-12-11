@@ -1,0 +1,1237 @@
+{
+  "summary": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0,
+    "startedAt": "2026-12-11T05:31:59.489Z",
+    "finishedAt": "2026-12-11T05:32:37.990Z",
+    "passRate": 100
+  },
+  "results": [
+    {
+      "id": "AU-01",
+      "name": "Login válido (superadmin)",
+      "pass": true,
+      "request": {
+        "email": "test_superadmin@utxj.test"
+      },
+      "http_status": 200,
+      "response": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjc1MjIsInJvbCI6InN1cGVyYWRtaW4iLCJlbWFpbCI6InRlc3Rfc3VwZXJhZG1pbkB1dHhqLnRlc3QiLCJuaWNrIjoidGVzdF9zdXBlcmFkbWluIiwiaWF0IjoxNzk2OTY3MTIyLCJleHAiOjE3OTY5OTU5MjJ9.kAXctpMXHuOmo0cNUNnYlRBQ4dZDjeeO05LsZTqPOmQ",
+        "user": {
+          "id": 7522,
+          "email": "test_superadmin@utxj.test",
+          "nick": "test_superadmin",
+          "role": "superadmin"
+        }
+      },
+      "request_id": "b5fa14fd-c3d7-421e-ac9f-41eb2236f6f4"
+    },
+    {
+      "id": "AU-02",
+      "name": "Login inválido",
+      "pass": true,
+      "request": {
+        "email": "test_buyer@utxj.test",
+        "password": "MALAPASS"
+      },
+      "http_status": 401,
+      "response": {
+        "error": "Error",
+        "message": "Credenciales inválidas"
+      },
+      "request_id": "b1760b20-5f1d-443b-a6e2-8023ed43abba"
+    },
+    {
+      "id": "AU-03",
+      "name": "Sin JWT en ruta protegida",
+      "pass": true,
+      "request": "GET /api/v1/users sin token",
+      "http_status": 401,
+      "response": {
+        "error": "Error",
+        "message": "Autenticación requerida"
+      },
+      "request_id": "a00ee51c-e8ca-4c84-b498-6dc73e2a3c20"
+    },
+    {
+      "id": "AU-04",
+      "name": "Visitante anónimo en ruta pública",
+      "pass": true,
+      "request": "GET /api/v1/products",
+      "http_status": 200,
+      "response": {
+        "count": 2,
+        "total": 7031
+      },
+      "request_id": "542407ec-20a1-45db-b0e8-240f9f7374ee"
+    },
+    {
+      "id": "AU-05",
+      "name": "Escalamiento/acción privilegiada bloqueada (buyer crea usuario)",
+      "pass": true,
+      "request": "POST /api/v1/users como buyer",
+      "http_status": 403,
+      "response": {
+        "error": "Error",
+        "message": "No tienes permisos para esta acción"
+      },
+      "request_id": "c9cca4ca-3b92-4b4e-b288-5d386b6741d2"
+    },
+    {
+      "id": "AU-06",
+      "name": "Registro bloquea escalamiento de rol",
+      "pass": true,
+      "request": {
+        "email": "reg_1796967129202@utxj.test",
+        "role": "superadmin"
+      },
+      "http_status": 422,
+      "response": {
+        "error": "ValidationError",
+        "message": "Datos inválidos",
+        "details": [
+          {
+            "path": "role",
+            "message": "Invalid enum value. Expected 'buyer' | 'common', received 'superadmin'"
+          }
+        ]
+      },
+      "request_id": "e1604fbf-fec2-4d80-8bfb-e2e22d779320"
+    },
+    {
+      "id": "AU-07",
+      "name": "Seller no puede editar producto ajeno",
+      "pass": true,
+      "request": "PATCH /api/v1/products/7035 como seller2",
+      "http_status": 403,
+      "response": {
+        "error": "Error",
+        "message": "Solo puedes editar tus propios productos"
+      },
+      "request_id": "c9440187-63bc-4d73-a256-2039e7002129",
+      "setup": {
+        "productCreated": 201,
+        "seller2Login": 200
+      }
+    },
+    {
+      "id": "AU-08",
+      "name": "GET /auth/me con JWT válido",
+      "pass": true,
+      "request": "GET /api/v1/auth/me",
+      "http_status": 200,
+      "response": {
+        "ID": 7525,
+        "email": "test_buyer@utxj.test",
+        "nick": "test_buyer",
+        "creation_date": "2026-12-11T11:23:59.919Z",
+        "last_update": "2026-12-11T11:32:01.283Z",
+        "last_login": "2026-12-11T11:32:06.986Z",
+        "status": true,
+        "role": "buyer"
+      },
+      "request_id": "55c59a01-de22-499a-ad6a-1ce676662bd4"
+    },
+    {
+      "id": "SQL-01",
+      "name": "CRUD usuarios - crear",
+      "pass": true,
+      "request": {
+        "nick": "sqlu_1796967131675"
+      },
+      "http_status": 201,
+      "response": {
+        "ID": 7554,
+        "email": "sqlu_1796967131675@utxj.test",
+        "nick": "sqlu_1796967131675",
+        "creation_date": "2026-12-11T11:32:11.958Z",
+        "last_update": null,
+        "last_login": null,
+        "status": true
+      },
+      "request_id": "2d0b2583-d62c-4752-a22e-02cd5bea7b61"
+    },
+    {
+      "id": "SQL-02",
+      "name": "CRUD usuarios - listar",
+      "pass": true,
+      "request": "GET /api/v1/users",
+      "http_status": 200,
+      "response": {
+        "total": 7544,
+        "count": 5
+      },
+      "request_id": "ba42f15c-30f1-4c7c-b2fb-ff3c246076aa"
+    },
+    {
+      "id": "SQL-03",
+      "name": "CRUD usuarios - obtener por id",
+      "pass": true,
+      "request": "GET /api/v1/users/7554",
+      "http_status": 200,
+      "response": {
+        "ID": 7554,
+        "email": "sqlu_1796967131675@utxj.test",
+        "nick": "sqlu_1796967131675",
+        "creation_date": "2026-12-11T11:32:11.958Z",
+        "last_update": null,
+        "last_login": null,
+        "status": true
+      },
+      "request_id": "69a81570-24ed-4c73-8b5a-2ac4ae60740f"
+    },
+    {
+      "id": "SQL-04",
+      "name": "CRUD usuarios - patch",
+      "pass": true,
+      "request": {
+        "status": false
+      },
+      "http_status": 200,
+      "response": {
+        "ID": 7554,
+        "email": "sqlu_1796967131675@utxj.test",
+        "nick": "sqlu_1796967131675",
+        "creation_date": "2026-12-11T11:32:11.958Z",
+        "last_update": "2026-12-11T11:32:12.662Z",
+        "last_login": null,
+        "status": false
+      },
+      "request_id": "115a22ea-4448-435c-9913-fa22c292fa14"
+    },
+    {
+      "id": "SQL-05",
+      "name": "Duplicado usuario devuelve 409",
+      "pass": true,
+      "request": "email duplicado",
+      "http_status": 409,
+      "response": {
+        "error": "Error",
+        "message": "Email o nick ya existe"
+      },
+      "request_id": "0a56b3d7-22f6-46f3-9984-9dde77902576"
+    },
+    {
+      "id": "SQL-06",
+      "name": "CRUD productos - crear",
+      "pass": true,
+      "request": {
+        "SKU": "SKU-SQL-1796967133441"
+      },
+      "http_status": 201,
+      "response": {
+        "ID": 7036,
+        "SKU": "SKU-SQL-1796967133441",
+        "name": "Producto SQL Test",
+        "description": "desc",
+        "current_price": "99.50",
+        "current_stock": 10,
+        "status": true,
+        "creation_date": "2026-12-11T11:32:13.619Z",
+        "last_update": "2026-12-11T11:32:13.619Z"
+      },
+      "request_id": "f507dab7-ac4e-4ec5-ba74-5f582506f4b7"
+    },
+    {
+      "id": "SQL-07",
+      "name": "Productos - listar con filtro/paginación",
+      "pass": true,
+      "request": "GET /api/v1/products?q=Producto",
+      "http_status": 200,
+      "response": {
+        "total": 5,
+        "count": 5
+      },
+      "request_id": "8f1b6b19-0541-4fdb-a0d8-4bf027199ab8"
+    },
+    {
+      "id": "SQL-08",
+      "name": "CRUD productos - patch",
+      "pass": true,
+      "request": {
+        "current_price": 120
+      },
+      "http_status": 200,
+      "response": {
+        "ID": 7036,
+        "SKU": "SKU-SQL-1796967133441",
+        "name": "Producto SQL Test",
+        "description": "desc",
+        "current_price": "120.00",
+        "current_stock": 10,
+        "status": true,
+        "creation_date": "2026-12-11T11:32:13.619Z",
+        "last_update": "2026-12-11T11:32:14.211Z"
+      },
+      "request_id": "c77ace87-23fe-4c10-b880-b34262f678d1"
+    },
+    {
+      "id": "SQL-09",
+      "name": "Referencia inválida devuelve 400/409/422",
+      "pass": true,
+      "request": "payment con order_ID inexistente",
+      "http_status": 409,
+      "response": {
+        "error": "Conflict",
+        "message": "Conflicto: referencia inválida (FK)"
+      },
+      "request_id": "68b8214b-ea76-48b6-b55e-43784a8572a8"
+    },
+    {
+      "id": "SQL-10",
+      "name": "CRUD productos - delete",
+      "pass": true,
+      "request": "DELETE /api/v1/products/7036",
+      "http_status": 204,
+      "response": null,
+      "request_id": "2447625e-088b-48b8-ad6f-5dd1d82adcc2"
+    },
+    {
+      "id": "NS-01",
+      "name": "NoSQL crear domicilio",
+      "pass": true,
+      "request": "POST /api/v1/users/7525/addresses",
+      "http_status": 201,
+      "response": {
+        "_id": "6b1b8adf6743226e7f93fc94",
+        "id_people": 7525,
+        "nombre_completo": "Buyer Test",
+        "calle": "Calle 1",
+        "numero_exterior": "10",
+        "numero_interior": null,
+        "colonia": "Centro",
+        "ciudad": "Xicotepec",
+        "estado": "Puebla",
+        "codigo_postal": "73080",
+        "pais": "MEX",
+        "tipo_direccion": "domicilio",
+        "activa": true,
+        "id_user": 7525,
+        "fecha_creacion": "2026-12-11T05:32:15.369Z",
+        "fecha_actualizacion": "2026-12-11T05:32:15.369Z",
+        "origen_sql": "tb_user_addresses"
+      },
+      "request_id": "fd9e5084-2bff-48a0-8212-80319db8d314"
+    },
+    {
+      "id": "NS-02",
+      "name": "NoSQL listar domicilios",
+      "pass": true,
+      "request": "GET addresses",
+      "http_status": 200,
+      "response": {
+        "total": 3
+      },
+      "request_id": "40ab12de-c828-409b-abff-14d2460e16d0"
+    },
+    {
+      "id": "NS-03",
+      "name": "NoSQL obtener domicilio",
+      "pass": true,
+      "request": "GET address by id",
+      "http_status": 200,
+      "response": {
+        "_id": "6b1b8adf6743226e7f93fc94",
+        "id_people": 7525,
+        "nombre_completo": "Buyer Test",
+        "calle": "Calle 1",
+        "numero_exterior": "10",
+        "numero_interior": null,
+        "colonia": "Centro",
+        "ciudad": "Xicotepec",
+        "estado": "Puebla",
+        "codigo_postal": "73080",
+        "pais": "MEX",
+        "tipo_direccion": "domicilio",
+        "activa": true,
+        "id_user": 7525,
+        "fecha_creacion": "2026-12-11T05:32:15.369Z",
+        "fecha_actualizacion": "2026-12-11T05:32:15.369Z",
+        "origen_sql": "tb_user_addresses"
+      },
+      "request_id": "7c70e2e9-0e86-430f-8f46-308b7238079c"
+    },
+    {
+      "id": "NS-04",
+      "name": "NoSQL actualizar domicilio",
+      "pass": true,
+      "request": "PATCH address",
+      "http_status": 200,
+      "response": {
+        "_id": "6b1b8adf6743226e7f93fc94",
+        "id_people": 7525,
+        "nombre_completo": "Buyer Test",
+        "calle": "Calle 1",
+        "numero_exterior": "10",
+        "numero_interior": null,
+        "colonia": "Centro Actualizado",
+        "ciudad": "Xicotepec",
+        "estado": "Puebla",
+        "codigo_postal": "73080",
+        "pais": "MEX",
+        "tipo_direccion": "domicilio",
+        "activa": true,
+        "id_user": 7525,
+        "fecha_creacion": "2026-12-11T05:32:15.369Z",
+        "fecha_actualizacion": "2026-12-11T05:32:15.869Z",
+        "origen_sql": "tb_user_addresses"
+      },
+      "request_id": "08170fd9-afd8-4b73-a180-ab6525038fc9"
+    },
+    {
+      "id": "NS-05",
+      "name": "NoSQL domicilio rechaza usuario SQL inexistente",
+      "pass": true,
+      "request": "POST address user 99999999",
+      "http_status": 404,
+      "response": {
+        "error": "Error",
+        "message": "Usuario no encontrado"
+      },
+      "request_id": "699cc6d4-11dd-4fdb-90c7-48e838e68cb4"
+    },
+    {
+      "id": "NS-06",
+      "name": "NoSQL crear reseña",
+      "pass": true,
+      "request": "POST /products/23792/reviews",
+      "http_status": 201,
+      "response": {
+        "_id": "6b1b8ae06743226e7f93fc9a",
+        "id_product": 7035,
+        "id_user": 7525,
+        "id_people": 7525,
+        "titulo": "Buena",
+        "rating": 5,
+        "comentario": "Excelente producto de prueba",
+        "estado_moderacion": "aprobado",
+        "fecha": "2026-12-11T05:32:16.684Z",
+        "activo": true,
+        "origen_sql": "tb_products"
+      },
+      "request_id": "4a20318f-58fd-483a-9557-196f3d75de16"
+    },
+    {
+      "id": "NS-07",
+      "name": "NoSQL listar reseñas",
+      "pass": true,
+      "request": "GET reviews",
+      "http_status": 200,
+      "response": {
+        "total": 1
+      },
+      "request_id": "8066db69-25ce-47bd-b726-3241a470c8aa"
+    },
+    {
+      "id": "NS-08",
+      "name": "NoSQL actualizar reseña",
+      "pass": true,
+      "request": "PATCH review",
+      "http_status": 200,
+      "response": {
+        "_id": "6b1b8ae06743226e7f93fc9a",
+        "id_product": 7035,
+        "id_user": 7525,
+        "id_people": 7525,
+        "titulo": "Buena",
+        "rating": 5,
+        "comentario": "Comentario actualizado prueba",
+        "estado_moderacion": "aprobado",
+        "fecha": "2026-12-11T05:32:16.684Z",
+        "activo": true,
+        "origen_sql": "tb_products"
+      },
+      "request_id": "7a716829-d10a-4034-88c7-1cf54bcc4803"
+    },
+    {
+      "id": "NS-09",
+      "name": "NoSQL reseña rechaza producto SQL inexistente",
+      "pass": true,
+      "request": "POST review product inexistente",
+      "http_status": 404,
+      "response": {
+        "error": "Error",
+        "message": "Producto no encontrado"
+      },
+      "request_id": "10ec1413-3d15-4655-8804-a9d851724ba2"
+    },
+    {
+      "id": "NS-SETUP",
+      "name": "Setup pedido para tracking",
+      "pass": true,
+      "request": "POST /orders setup",
+      "http_status": 201,
+      "response": {
+        "id": 13,
+        "tracking_status": "created"
+      },
+      "request_id": "0032c7f0-c113-467e-986d-879911bc7f62"
+    },
+    {
+      "id": "NS-10",
+      "name": "NoSQL crear tracking",
+      "pass": true,
+      "request": "POST /orders/13/tracking",
+      "http_status": 201,
+      "response": {
+        "_id": "6b1b8ae16743226e7f93fca1",
+        "id_user": 7525,
+        "id_people": 7525,
+        "tracking_number": "TRKTEST1796967137810",
+        "paqueteria": "DHL",
+        "estado": "pendiente",
+        "fecha_envio": "2026-12-11T05:32:17.810Z",
+        "historial": [
+          {
+            "fecha": "2026-12-11T05:32:17.810Z",
+            "estado": "pendiente",
+            "descripcion": "Creado",
+            "ubicacion": "Origen"
+          }
+        ],
+        "direccion_entrega": {
+          "ciudad": "Xicotepec",
+          "estado": "Puebla",
+          "codigo_postal": "73080",
+          "pais": "MEX"
+        },
+        "observaciones": "test",
+        "id_order": 13,
+        "fecha_entrega": null,
+        "origen_sql": "tb_shipments"
+      },
+      "request_id": "e842ee56-29f6-49c9-b1d0-cc1e007660cc"
+    },
+    {
+      "id": "NS-11",
+      "name": "NoSQL actualizar tracking (evento)",
+      "pass": true,
+      "request": "PATCH tracking event",
+      "http_status": 200,
+      "response": {
+        "_id": "6b1b8ae16743226e7f93fca1",
+        "id_user": 7525,
+        "id_people": 7525,
+        "tracking_number": "TRKTEST1796967137810",
+        "paqueteria": "DHL",
+        "estado": "en_transito",
+        "fecha_envio": "2026-12-11T05:32:17.810Z",
+        "historial": [
+          {
+            "fecha": "2026-12-11T05:32:17.810Z",
+            "estado": "pendiente",
+            "descripcion": "Creado",
+            "ubicacion": "Origen"
+          },
+          {
+            "estado": "en_transito",
+            "descripcion": "En camino",
+            "ubicacion": "CDMX",
+            "fecha": "2026-12-11T05:32:18.168Z"
+          }
+        ],
+        "direccion_entrega": {
+          "ciudad": "Xicotepec",
+          "estado": "Puebla",
+          "codigo_postal": "73080",
+          "pais": "MEX"
+        },
+        "observaciones": "test",
+        "id_order": 13,
+        "fecha_entrega": null,
+        "origen_sql": "tb_shipments"
+      },
+      "request_id": "e2bf276c-8a40-4ecf-a194-fbf5f5be0367"
+    },
+    {
+      "id": "NS-12",
+      "name": "NoSQL delete tracking restringido (buyer)",
+      "pass": true,
+      "request": "DELETE tracking como buyer",
+      "http_status": 403,
+      "response": {
+        "error": "Error",
+        "message": "No tienes permisos para esta acción"
+      },
+      "request_id": "73200605-7a7f-42bd-89dc-4993cfda2fc6"
+    },
+    {
+      "id": "INT-01",
+      "name": "Híbrido GET /users/:id/profile",
+      "pass": true,
+      "request": "GET /users//profile",
+      "http_status": 200,
+      "response": {
+        "user": "test_buyer",
+        "addresses": 3,
+        "sources": {
+          "sql": [
+            "tb_users",
+            "tb_people"
+          ],
+          "nosql": [
+            "col_users_adress"
+          ]
+        }
+      },
+      "request_id": "6e160800-cb98-41fe-b8f4-e3bf21a3341a"
+    },
+    {
+      "id": "INT-02",
+      "name": "Híbrido GET /products/:id/detail",
+      "pass": true,
+      "request": "GET /products/22716/detail",
+      "http_status": 200,
+      "response": {
+        "product": 7035,
+        "review_stats": {
+          "avg_rating": 5,
+          "total_reviews": 1
+        },
+        "reviews": 1
+      },
+      "request_id": "921691fd-001d-44d5-8221-2052634a4f55"
+    },
+    {
+      "id": "INT-03",
+      "name": "Híbrido GET /orders/:id/detail",
+      "pass": true,
+      "request": "GET /orders//detail",
+      "http_status": 200,
+      "response": {
+        "order": 13,
+        "items": 1,
+        "tracking": 3
+      },
+      "request_id": "d78e1439-645e-4cbb-bad1-20b0473f43f8"
+    },
+    {
+      "id": "INT-04",
+      "name": "POST /orders híbrido con mismo request_id en SQL y Mongo",
+      "pass": true,
+      "request": "POST /api/v1/orders (x-request-id fijo)",
+      "http_status": 201,
+      "response": {
+        "id": 14,
+        "tracking_status": "created",
+        "request_id": "test-int04-1796967139117"
+      },
+      "correlation": {
+        "oid": 14,
+        "reqId": "test-int04-1796967139117",
+        "logResponse": {
+          "sql": 3,
+          "mongo": 1
+        }
+      },
+      "request_id": "test-int04-1796967139117"
+    },
+    {
+      "id": "INT-05",
+      "name": "ID SQL inexistente rechazado sin huérfanos (NoSQL)",
+      "pass": true,
+      "request": "POST address a usuario inexistente",
+      "http_status": 404,
+      "response": {
+        "error": "Error",
+        "message": "Usuario no encontrado"
+      },
+      "before": 3,
+      "after": 3,
+      "request_id": "919e1518-824e-4fc8-bbce-277ef2c6c4a8"
+    },
+    {
+      "id": "GQL-01",
+      "name": "GraphQL query con filtro/paginación",
+      "pass": true,
+      "request": {
+        "query": "reviews(idProduct,limit,offset)",
+        "variables": {
+          "idProduct": 7035,
+          "limit": 5,
+          "offset": 0
+        }
+      },
+      "http_status": 200,
+      "response": {
+        "data": {
+          "reviews": [
+            {
+              "id_product": 7035,
+              "rating": 5,
+              "comentario": "Comentario actualizado prueba",
+              "estado_moderacion": "aprobado"
+            }
+          ]
+        }
+      },
+      "request_id": null
+    },
+    {
+      "id": "GQL-02",
+      "name": "GraphQL mutation protegida + auditoría col_logs",
+      "pass": true,
+      "request": {
+        "mutation": "createReview",
+        "input": {
+          "id_product": 7035,
+          "id_user": 7525,
+          "id_people": 7525,
+          "titulo": "GQL Test",
+          "rating": 4,
+          "comentario": "Rese?a creada por GraphQL test"
+        }
+      },
+      "http_status": 200,
+      "response": {
+        "data": {
+          "createReview": {
+            "id_product": 7035,
+            "id_user": 7525,
+            "rating": 4,
+            "comentario": "Rese?a creada por GraphQL test",
+            "estado_moderacion": "pendiente"
+          }
+        }
+      },
+      "auditFound": true,
+      "request_id": null
+    },
+    {
+      "id": "GQL-02b",
+      "name": "GraphQL bloquea escalamiento admin sin JWT",
+      "pass": true,
+      "request": "logs query con x-role superadmin sin Bearer",
+      "http_status": 200,
+      "response": {
+        "errors": [
+          {
+            "message": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'col_logs'",
+            "locations": [
+              {
+                "line": 1,
+                "column": 8
+              }
+            ],
+            "path": [
+              "logs"
+            ],
+            "extensions": {
+              "code": "FORBIDDEN",
+              "audit": "AUTH_DENIED"
+            }
+          }
+        ],
+        "data": null
+      },
+      "request_id": null
+    },
+    {
+      "id": "SIM-01",
+      "name": "Simulación usuarios (superadmin)",
+      "pass": true,
+      "request": {
+        "count": 2,
+        "seed": 123
+      },
+      "http_status": 201,
+      "response": {
+        "id": "9c2df63e-3a2c-4dcf-8802-899371c4a662",
+        "type": "users",
+        "status": "completed",
+        "count": 2,
+        "created": 10,
+        "errors": 0,
+        "started_at": "2026-12-11T05:32:23.146Z",
+        "finished_at": "2026-12-11T05:32:28.422Z",
+        "duration_ms": 5276,
+        "error_samples": []
+      },
+      "request_id": "0910c77c-eb0a-4a47-9d32-67b979b7c3b8"
+    },
+    {
+      "id": "SIM-02",
+      "name": "Simulación productos (superadmin)",
+      "pass": true,
+      "request": {
+        "count": 2,
+        "seed": 123
+      },
+      "http_status": 201,
+      "response": {
+        "id": "b12a6bff-ac17-4dae-a157-a805acbe6d7a",
+        "type": "products",
+        "status": "completed",
+        "count": 2,
+        "created": 10,
+        "errors": 0,
+        "started_at": "2026-12-11T05:32:28.426Z",
+        "finished_at": "2026-12-11T05:32:34.766Z",
+        "duration_ms": 6340,
+        "error_samples": []
+      },
+      "request_id": "25505940-8676-48b7-8a7d-82c15553e0ee"
+    },
+    {
+      "id": "SIM-03",
+      "name": "Simulación full devuelve 202 + jobId",
+      "pass": true,
+      "request": {
+        "count": 1
+      },
+      "http_status": 202,
+      "response": {
+        "jobId": "cdffde70-242b-4a25-a303-cd45a5cefbfd",
+        "status": "running",
+        "message": "Simulación full iniciada"
+      },
+      "request_id": "73b69d33-ac16-4523-befa-3982a4c390c1"
+    },
+    {
+      "id": "SIM-04",
+      "name": "Simulación job/status y estadísticas",
+      "pass": true,
+      "request": "GET /simulation/jobs/cdffde70-242b-4a25-a303-cd45a5cefbfd",
+      "http_status": 200,
+      "response": {
+        "id": "cdffde70-242b-4a25-a303-cd45a5cefbfd",
+        "type": "full",
+        "status": "running",
+        "count": 1,
+        "created": 0,
+        "errors": 2,
+        "started_at": "2026-12-11T05:32:34.774Z",
+        "finished_at": null,
+        "duration_ms": null,
+        "error_samples": [],
+        "steps": [
+          {
+            "name": "users",
+            "created": 0,
+            "errors": 1,
+            "error_samples": [
+              "duplicate key value violates unique constraint \"nick\""
+            ]
+          },
+          {
+            "name": "products",
+            "created": 0,
+            "errors": 1,
+            "error_samples": [
+              "duplicate key value violates unique constraint \"SKU\""
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "http_status": 200,
+        "body": {
+          "sql": {
+            "users": 7554,
+            "products": 7042,
+            "orders": 10
+          },
+          "mongo": {
+            "addresses": 15,
+            "reviews": 17,
+            "shipment_tracking": 17
+          },
+          "jobs": [
+            {
+              "id": "7ea3efea-931c-4411-a538-d73f0cc5e652",
+              "type": "users",
+              "status": "completed",
+              "count": 2,
+              "created": 10,
+              "errors": 0,
+              "started_at": "2026-12-11T05:30:16.135Z",
+              "finished_at": "2026-12-11T05:30:21.412Z",
+              "duration_ms": 5276,
+              "error_samples": []
+            },
+            {
+              "id": "db6ad8f9-5eda-4216-ac66-3ec30d04d3e8",
+              "type": "products",
+              "status": "completed",
+              "count": 2,
+              "created": 10,
+              "errors": 0,
+              "started_at": "2026-12-11T05:30:21.416Z",
+              "finished_at": "2026-12-11T05:30:26.338Z",
+              "duration_ms": 4922,
+              "error_samples": []
+            },
+            {
+              "id": "fc515fe0-8b59-4945-bdde-607648604d5c",
+              "type": "full",
+              "status": "completed",
+              "count": 1,
+              "created": 1,
+              "errors": 5,
+              "started_at": "2026-12-11T05:30:26.355Z",
+              "finished_at": "2026-12-11T05:30:28.546Z",
+              "duration_ms": 2190,
+              "error_samples": [],
+              "steps": [
+                {
+                  "name": "users",
+                  "created": 0,
+                  "errors": 1,
+                  "error_samples": [
+                    "duplicate key value violates unique constraint \"nick\""
+                  ]
+                },
+                {
+                  "name": "products",
+                  "created": 0,
+                  "errors": 1,
+                  "error_samples": [
+                    "duplicate key value violates unique constraint \"SKU\""
+                  ]
+                },
+                {
+                  "name": "orders",
+                  "created": 0,
+                  "errors": 1,
+                  "error_samples": [
+                    "cannot insert a non-DEFAULT value into column \"subtotal\""
+                  ]
+                },
+                {
+                  "name": "addresses",
+                  "error": "column \"person_id\" does not exist"
+                },
+                {
+                  "name": "reviews",
+                  "created": 1,
+                  "errors": 0,
+                  "error_samples": []
+                },
+                {
+                  "name": "shipment-tracking",
+                  "created": 0,
+                  "errors": 1,
+                  "error_samples": [
+                    "E11000 duplicate key error collection: ecommerce_nosql.col_shipment_tracking index: idx_ship_tracking_uq dup key: { tracking_number: \"SIM-I0I95BLOXP\" }"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "9c2df63e-3a2c-4dcf-8802-899371c4a662",
+              "type": "users",
+              "status": "completed",
+              "count": 2,
+              "created": 10,
+              "errors": 0,
+              "started_at": "2026-12-11T05:32:23.146Z",
+              "finished_at": "2026-12-11T05:32:28.422Z",
+              "duration_ms": 5276,
+              "error_samples": []
+            },
+            {
+              "id": "b12a6bff-ac17-4dae-a157-a805acbe6d7a",
+              "type": "products",
+              "status": "completed",
+              "count": 2,
+              "created": 10,
+              "errors": 0,
+              "started_at": "2026-12-11T05:32:28.426Z",
+              "finished_at": "2026-12-11T05:32:34.766Z",
+              "duration_ms": 6340,
+              "error_samples": []
+            },
+            {
+              "id": "cdffde70-242b-4a25-a303-cd45a5cefbfd",
+              "type": "full",
+              "status": "running",
+              "count": 1,
+              "created": 0,
+              "errors": 4,
+              "started_at": "2026-12-11T05:32:34.774Z",
+              "finished_at": null,
+              "duration_ms": null,
+              "error_samples": [],
+              "steps": [
+                {
+                  "name": "users",
+                  "created": 0,
+                  "errors": 1,
+                  "error_samples": [
+                    "duplicate key value violates unique constraint \"nick\""
+                  ]
+                },
+                {
+                  "name": "products",
+                  "created": 0,
+                  "errors": 1,
+                  "error_samples": [
+                    "duplicate key value violates unique constraint \"SKU\""
+                  ]
+                },
+                {
+                  "name": "orders",
+                  "created": 0,
+                  "errors": 1,
+                  "error_samples": [
+                    "cannot insert a non-DEFAULT value into column \"subtotal\""
+                  ]
+                },
+                {
+                  "name": "addresses",
+                  "error": "column \"person_id\" does not exist"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "request_id": "4e7daa3c-bef7-4aae-8e24-9c622f90fb44"
+    },
+    {
+      "id": "SIM-05",
+      "name": "Simulación rechazada para rol no superadmin",
+      "pass": true,
+      "request": "POST /simulation/users como buyer",
+      "http_status": 403,
+      "response": {
+        "error": "Error",
+        "message": "No tienes permisos para esta acción"
+      },
+      "request_id": "3912447a-93dd-434e-8e02-eb834529ad3a"
+    },
+    {
+      "id": "LOG-01",
+      "name": "Consulta logs SQL",
+      "pass": true,
+      "request": "GET /logs/sql",
+      "http_status": 200,
+      "response": {
+        "total": 45133,
+        "count": 5
+      },
+      "request_id": "a60b5fb9-e93a-499d-bbc7-70be7dd2f569"
+    },
+    {
+      "id": "LOG-02",
+      "name": "Consulta logs NoSQL",
+      "pass": true,
+      "request": "GET /logs/nosql",
+      "http_status": 200,
+      "response": {
+        "total": 254,
+        "count": 5
+      },
+      "request_id": "3d1d7615-9e78-4be6-9421-73a2a28ae8fe"
+    },
+    {
+      "id": "LOG-03",
+      "name": "Consulta logs híbridos",
+      "pass": true,
+      "request": "GET /logs",
+      "http_status": 200,
+      "response": {
+        "total": 10,
+        "count": 5
+      },
+      "request_id": "7a69b070-a024-42b1-8ae3-db08cc3bed37"
+    },
+    {
+      "id": "LOG-04",
+      "name": "Correlación por requestId",
+      "pass": true,
+      "request": "GET /logs/requests/0032c7f0-c113-467e-986d-879911bc7f62",
+      "http_status": 200,
+      "response": {
+        "request_id": "0032c7f0-c113-467e-986d-879911bc7f62",
+        "sql": 3,
+        "mongo": 1
+      },
+      "request_id": "db975c1b-69ab-45da-8caa-21bf692ab850"
+    },
+    {
+      "id": "LOG-05",
+      "name": "Bloqueo edición/borrado de tb_logs",
+      "pass": true,
+      "request": "POST/DELETE /catalog/tb_logs",
+      "post_status": 404,
+      "delete_status": 404,
+      "post_response": {
+        "error": "Not Found",
+        "message": "Ruta no encontrada"
+      },
+      "delete_response": {
+        "error": "Not Found",
+        "message": "Ruta no encontrada"
+      }
+    },
+    {
+      "id": "LOG-06",
+      "name": "Estadísticas de logs",
+      "pass": true,
+      "request": "GET /logs/statistics",
+      "http_status": 200,
+      "response": {
+        "sql": {
+          "total": 45135,
+          "by_operation": [
+            {
+              "op": "Create",
+              "total": 44801
+            },
+            {
+              "op": "Update",
+              "total": 236
+            },
+            {
+              "op": "Read",
+              "total": 79
+            },
+            {
+              "op": "Delete",
+              "total": 19
+            }
+          ],
+          "by_source": [
+            {
+              "source": "unknown",
+              "total": 44802
+            },
+            {
+              "source": "api",
+              "total": 186
+            },
+            {
+              "source": "pg_trigger",
+              "total": 147
+            }
+          ]
+        },
+        "mongo": {
+          "total": 256,
+          "by_operation": [
+            {
+              "_id": "READ",
+              "total": 91
+            },
+            {
+              "_id": "CREATE",
+              "total": 91
+            },
+            {
+              "_id": "AUTH_DENIED",
+              "total": 46
+            },
+            {
+              "_id": "UPDATE",
+              "total": 18
+            },
+            {
+              "_id": "DELETE",
+              "total": 10
+            }
+          ],
+          "by_outcome": [
+            {
+              "_id": "exitoso",
+              "total": 180
+            },
+            {
+              "_id": "denegado",
+              "total": 74
+            },
+            {
+              "_id": "error",
+              "total": 2
+            }
+          ]
+        },
+        "generated_at": "2026-12-11T05:32:37.763Z"
+      },
+      "request_id": "fa608f9d-4ef0-4385-a90a-58639395c46c"
+    },
+    {
+      "id": "VAL-01",
+      "name": "JSON inválido manejado",
+      "pass": true,
+      "request": "POST /auth/login con JSON inválido",
+      "http_status": 400,
+      "response": {
+        "error": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      }
+    },
+    {
+      "id": "VAL-02",
+      "name": "Paginación inválida normalizada/acotada",
+      "pass": true,
+      "request": "GET /products?page=-1&limit=99999",
+      "http_status": 200,
+      "response": {
+        "page": 1,
+        "limit": 100,
+        "total": 7042
+      },
+      "request_id": "debe5d3d-f545-4b7a-8fda-13d94ce637b2"
+    }
+  ],
+  "context": {
+    "users": {
+      "superadmin": {
+        "id": 7522,
+        "nick": "test_superadmin",
+        "role": "superadmin"
+      },
+      "admin": {
+        "id": 7523,
+        "nick": "test_admin",
+        "role": "admin"
+      },
+      "seller": {
+        "id": 7524,
+        "nick": "test_seller",
+        "role": "seller"
+      },
+      "buyer": {
+        "id": 7525,
+        "nick": "test_buyer",
+        "role": "buyer"
+      },
+      "support": {
+        "id": 7526,
+        "nick": "test_support",
+        "role": "support"
+      },
+      "common": {
+        "id": 7527,
+        "nick": "test_common",
+        "role": "common"
+      },
+      "seller2": {
+        "id": 7528,
+        "nick": "test_seller2",
+        "role": "seller"
+      }
+    },
+    "ids": {
+      "productSeller1": 7035,
+      "sqlUserId": 7554,
+      "sqlProductId": 7036,
+      "addrId": "6b1b8adf6743226e7f93fc94",
+      "reviewId": "6b1b8ae06743226e7f93fc9a",
+      "orderIdForTracking": 13,
+      "lastOrderRequestId": "0032c7f0-c113-467e-986d-879911bc7f62",
+      "trackingId": "6b1b8ae16743226e7f93fca1",
+      "int04": {
+        "oid": 14,
+        "reqId": "test-int04-1796967139117",
+        "logResponse": {
+          "sql": 3,
+          "mongo": 1
+        }
+      },
+      "simJobId": "cdffde70-242b-4a25-a303-cd45a5cefbfd"
+    }
+  }
+}

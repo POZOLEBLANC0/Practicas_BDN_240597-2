@@ -1,0 +1,108 @@
+const express = require('express');
+const { z } = require('zod');
+const { query, withRequestContext } = require('../services/pg');
+const { asyncHandler, ApiError, parsePagination } = require('../utils/http');
+const { requireAuth, requireRole } = require('../middleware/auth');
+const router = express.Router();
+
+async function canAccessCart(req, cartUserId){
+  if (['superadmin','admin','support'].includes(req.user.role)) return true;
+  return String(req.user.sub) === String(cartUserId);
+}
+
+router.get('/', requireAuth, asyncHandler(async (req,res)=>{
+  const {page,limit,offset}=parsePagination(req);
+  const isAdmin = ['superadmin','admin','support'].includes(req.user.role);
+  const params = []; let where='';
+  if(!isAdmin){ params.push(req.user.sub); where='WHERE "user_ID"=$1'; }
+  const total = await query(`SELECT COUNT(*)::int total FROM tb_carts ${where}`, params);
+  const data = await query(`SELECT * FROM tb_carts ${where} ORDER BY "ID" DESC LIMIT $${params.length+1} OFFSET $${params.length+2}`,[...params,limit,offset]);
+  res.json({data:data.rows,page,limit,total:total.rows[0].total});
+}));
+
+router.get('/:id', requireAuth, asyncHandler(async (req,res)=>{
+  const r = await query('SELECT * FROM tb_carts WHERE "ID"=$1',[req.params.id]);
+  if(!r.rows[0]) throw new ApiError(404,'Carrito no encontrado');
+  if(!canAccessCart(req, r.rows[0].user_ID)) throw new ApiError(403,'No tienes permisos');
+  const items = await query('SELECT * FROM tbd_carts_items WHERE "cart_ID"=$1 ORDER BY "product_ID"',[req.params.id]);
+  res.json({...r.rows[0], items: items.rows});
+}));
+
+router.post('/', requireAuth, requireRole('superadmin','admin','buyer','common'), asyncHandler(async (req,res)=>{
+  const schema=z.object({user_ID:z.coerce.number().int().optional(), status:z.boolean().optional()});
+  const b=schema.parse(req.body);
+  const userId = (['superadmin','admin'].includes(req.user.role) && b.user_ID) ? b.user_ID : req.user.sub;
+  const ctx={requestId:req.requestId,actorId:req.user.sub,actorRole:req.user.role};
+  const row = await withRequestContext(ctx, async(c)=>{
+    const ex = await c.query('SELECT "ID" FROM tb_carts WHERE "user_ID"=$1',[userId]);
+    if(ex.rows[0]) throw new ApiError(409,'El usuario ya tiene carrito');
+    return (await c.query('INSERT INTO tb_carts ("user_ID","status") VALUES ($1,$2) RETURNING *',[userId,b.status??true])).rows[0];
+  });
+  res.status(201).json(row);
+}));
+
+router.patch('/:id', requireAuth, asyncHandler(async (req,res)=>{
+  const r = await query('SELECT * FROM tb_carts WHERE "ID"=$1',[req.params.id]);
+  if(!r.rows[0]) throw new ApiError(404,'Carrito no encontrado');
+  if(!canAccessCart(req,r.rows[0].user_ID)) throw new ApiError(403,'No tienes permisos');
+  const b=z.object({status:z.boolean().optional()}).parse(req.body);
+  const ctx={requestId:req.requestId,actorId:req.user.sub,actorRole:req.user.role};
+  const row=await withRequestContext(ctx, async(c)=> (await c.query('UPDATE tb_carts SET "status"=COALESCE($1,"status"), "last_update"=NOW() WHERE "ID"=$2 RETURNING *',[b.status, req.params.id])).rows[0]);
+  res.json(row);
+}));
+
+router.delete('/:id', requireAuth, asyncHandler(async (req,res)=>{
+  const r = await query('SELECT * FROM tb_carts WHERE "ID"=$1',[req.params.id]);
+  if(!r.rows[0]) throw new ApiError(404,'Carrito no encontrado');
+  if(!canAccessCart(req,r.rows[0].user_ID)) throw new ApiError(403,'No tienes permisos');
+  const ctx={requestId:req.requestId,actorId:req.user.sub,actorRole:req.user.role};
+  await withRequestContext(ctx, async(c)=>{ await c.query('DELETE FROM tbd_carts_items WHERE "cart_ID"=$1',[req.params.id]); await c.query('DELETE FROM tb_carts WHERE "ID"=$1',[req.params.id]); });
+  res.status(204).send();
+}));
+
+router.get('/:id/items', requireAuth, asyncHandler(async (req,res)=>{
+  const r = await query('SELECT * FROM tb_carts WHERE "ID"=$1',[req.params.id]);
+  if(!r.rows[0]) throw new ApiError(404,'Carrito no encontrado');
+  if(!canAccessCart(req,r.rows[0].user_ID)) throw new ApiError(403,'No tienes permisos');
+  const items = await query('SELECT * FROM tbd_carts_items WHERE "cart_ID"=$1',[req.params.id]);
+  res.json({data:items.rows});
+}));
+
+const itemSchema=z.object({product_ID:z.coerce.number().int(), provider_ID:z.coerce.number().int(), quantity:z.coerce.number().int().min(1)});
+router.post('/:id/items', requireAuth, asyncHandler(async (req,res)=>{
+  const r = await query('SELECT * FROM tb_carts WHERE "ID"=$1',[req.params.id]);
+  if(!r.rows[0]) throw new ApiError(404,'Carrito no encontrado');
+  if(!canAccessCart(req,r.rows[0].user_ID)) throw new ApiError(403,'No tienes permisos');
+  const b=itemSchema.parse(req.body);
+  const ctx={requestId:req.requestId,actorId:req.user.sub,actorRole:req.user.role};
+  const row = await withRequestContext(ctx, async(c)=>{
+    return (await c.query('INSERT INTO tbd_carts_items ("cart_ID","provider_ID","product_ID","quantity") VALUES ($1,$2,$3,$4) RETURNING *',[req.params.id,b.provider_ID,b.product_ID,b.quantity])).rows[0];
+  });
+  res.status(201).json(row);
+}));
+
+router.patch('/:id/items/:productId', requireAuth, asyncHandler(async (req,res)=>{
+  const r = await query('SELECT * FROM tb_carts WHERE "ID"=$1',[req.params.id]);
+  if(!r.rows[0]) throw new ApiError(404,'Carrito no encontrado');
+  if(!canAccessCart(req,r.rows[0].user_ID)) throw new ApiError(403,'No tienes permisos');
+  const b=z.object({quantity:z.coerce.number().int().min(1), provider_ID:z.coerce.number().int()}).parse(req.body);
+  const ctx={requestId:req.requestId,actorId:req.user.sub,actorRole:req.user.role};
+  const row = await withRequestContext(ctx, async(c)=>{
+    const up = await c.query('UPDATE tbd_carts_items SET "quantity"=$1 WHERE "cart_ID"=$2 AND "product_ID"=$3 AND "provider_ID"=$4 RETURNING *',[b.quantity, req.params.id, req.params.productId, b.provider_ID]);
+    return up.rows[0];
+  });
+  if(!row) throw new ApiError(404,'Item no encontrado'); res.json(row);
+}));
+
+router.delete('/:id/items/:productId', requireAuth, asyncHandler(async (req,res)=>{
+  const r = await query('SELECT * FROM tb_carts WHERE "ID"=$1',[req.params.id]);
+  if(!r.rows[0]) throw new ApiError(404,'Carrito no encontrado');
+  if(!canAccessCart(req,r.rows[0].user_ID)) throw new ApiError(403,'No tienes permisos');
+  const provider = req.query.provider_ID;
+  if(!provider) throw new ApiError(400,'provider_ID query param requerido');
+  const ctx={requestId:req.requestId,actorId:req.user.sub,actorRole:req.user.role};
+  const row = await withRequestContext(ctx, async(c)=> (await c.query('DELETE FROM tbd_carts_items WHERE "cart_ID"=$1 AND "product_ID"=$2 AND "provider_ID"=$3 RETURNING *',[req.params.id, req.params.productId, provider])).rows[0]);
+  if(!row) throw new ApiError(404,'Item no encontrado'); res.status(204).send();
+}));
+
+module.exports = router;
