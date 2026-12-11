@@ -91,7 +91,7 @@ const spec = {
     '/api/v1/simulation/reviews': { post: { summary: 'Simular resenas (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
     '/api/v1/simulation/shipment-tracking': { post: { summary: 'Simular tracking (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
     '/api/v1/simulation/full': { post: { summary: 'Simulacion full (202 jobId)', requestBody: simBody(), responses: { '202': { description: 'Job async' } } } },
-    '/api/v1/simulation/jobs/{id}': { get: { summary: 'Estado de job', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
+    '/api/v1/simulation/jobs/{id}': { get: { summary: 'Estado de job', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }], responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
     '/api/v1/simulation/statistics': { get: { summary: 'Estadisticas simulacion', responses: { '200': { description: 'OK' } } } },
     
 
