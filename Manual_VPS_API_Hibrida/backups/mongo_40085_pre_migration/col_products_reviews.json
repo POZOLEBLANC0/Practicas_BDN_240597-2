@@ -1,0 +1,206 @@
+[
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467d3"
+    },
+    "id_user": 2,
+    "id_product": 1,
+    "activo": true,
+    "comentario": "Producto Boing Mango adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-21T09:00:00Z"
+    },
+    "id_people": 5,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=1,tb_users.id_user=2",
+    "rating": 5,
+    "titulo": "Resena verificada Boing Mango"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467d5"
+    },
+    "id_user": 5,
+    "id_product": 2,
+    "activo": true,
+    "comentario": "Producto Coca-Cola Original adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-22T09:00:00Z"
+    },
+    "id_people": 6,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=2,tb_users.id_user=5",
+    "rating": 4,
+    "titulo": "Resena verificada Coca-Cola Original"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467d7"
+    },
+    "id_user": 6,
+    "id_product": 3,
+    "activo": true,
+    "comentario": "Producto HyperX Microfono Plus adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-23T09:00:00Z"
+    },
+    "id_people": 7,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=3,tb_users.id_user=6",
+    "rating": 3,
+    "titulo": "Resena verificada HyperX Microfono Plus"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467d9"
+    },
+    "id_user": 7,
+    "id_product": 4,
+    "activo": true,
+    "comentario": "Producto LogiTech Headset Gamer Lite adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "pendiente",
+    "fecha": {
+      "$date": "2026-10-24T09:00:00Z"
+    },
+    "id_people": 8,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=4,tb_users.id_user=7",
+    "rating": 5,
+    "titulo": "Resena verificada LogiTech Headset Gamer Lite"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467db"
+    },
+    "id_user": 8,
+    "id_product": 5,
+    "activo": true,
+    "comentario": "Producto Apex Lampara LED Premium adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-25T09:00:00Z"
+    },
+    "id_people": 9,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=5,tb_users.id_user=8",
+    "rating": 2,
+    "titulo": "Resena verificada Apex Lampara LED Premium"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467dd"
+    },
+    "id_user": 9,
+    "id_product": 6,
+    "activo": true,
+    "comentario": "Producto Vertex Impresora Ultra adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-26T09:00:00Z"
+    },
+    "id_people": 10,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=9",
+    "rating": 4,
+    "titulo": "Resena verificada Vertex Impresora Ultra"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467df"
+    },
+    "id_user": 11,
+    "id_product": 7,
+    "activo": true,
+    "comentario": "Producto Pasta termica Cenit 8 gramos adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-27T09:00:00Z"
+    },
+    "id_people": 11,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=7,tb_users.id_user=11",
+    "rating": 5,
+    "titulo": "Resena verificada Pasta termica Cenit 8 gramos"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467e1"
+    },
+    "id_user": 12,
+    "id_product": 8,
+    "activo": false,
+    "comentario": "Producto Procesador 8 nucleos Solara 4.2 GHz adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "rechazado",
+    "fecha": {
+      "$date": "2026-10-28T09:00:00Z"
+    },
+    "id_people": 12,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=8,tb_users.id_user=12",
+    "rating": 3,
+    "titulo": "Resena verificada Procesador 8 nucleos Solara 4.2 "
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467e3"
+    },
+    "id_user": 13,
+    "id_product": 9,
+    "activo": true,
+    "comentario": "Producto Cable de red Cat7 Kukulcan 3 m adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-29T09:00:00Z"
+    },
+    "id_people": 13,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=9,tb_users.id_user=13",
+    "rating": 4,
+    "titulo": "Resena verificada Cable de red Cat7 Kukulcan 3 m"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467e5"
+    },
+    "id_user": 14,
+    "id_product": 10,
+    "activo": true,
+    "comentario": "Producto Mini proyector Kukulcan adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-10-30T09:00:00Z"
+    },
+    "id_people": 14,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=10,tb_users.id_user=14",
+    "rating": 1,
+    "titulo": "Resena verificada Mini proyector Kukulcan"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467e7"
+    },
+    "id_user": 16,
+    "id_product": 11,
+    "activo": true,
+    "comentario": "Producto Monitor Andes 24 pulgadas adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "pendiente",
+    "fecha": {
+      "$date": "2026-10-31T09:00:00Z"
+    },
+    "id_people": 15,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=11,tb_users.id_user=16",
+    "rating": 5,
+    "titulo": "Resena verificada Monitor Andes 24 pulgadas"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467e9"
+    },
+    "id_user": 17,
+    "id_product": 12,
+    "activo": true,
+    "comentario": "Producto Nova Headset Gamer Premium adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+    "estado_moderacion": "aprobado",
+    "fecha": {
+      "$date": "2026-11-01T09:00:00Z"
+    },
+    "id_people": 16,
+    "origen_sql": "finalfinal.sql::tb_products.id_product=12,tb_users.id_user=17",
+    "rating": 4,
+    "titulo": "Resena verificada Nova Headset Gamer Premium"
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467bb"
+    },
+    "tipo_direccion": "domicilio",
+    "id_user": 2,
+    "id_people": 5,
+    "calle": "Calle Real 1",
+    "activa": true,
+    "ciudad": "Pachuca",
+    "codigo_postal": "42000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Hidalgo",
+    "fecha_actualizacion": {
+      "$date": "2026-11-20T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-11T09:00:00Z"
+    },
+    "nombre_completo": "JEIG (tb_people #5)",
+    "numero_exterior": "100",
+    "numero_interior": null,
+    "origen_sql": "finalfinal.sql::tb_users.id_user=2,tb_people.id_people=5",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467bd"
+    },
+    "tipo_direccion": "entrega",
+    "id_user": 5,
+    "id_people": 6,
+    "calle": "Calle Real 2",
+    "activa": true,
+    "ciudad": "Xicotepec",
+    "codigo_postal": "73180",
+    "colonia": "Colonia Universitaria",
+    "estado": "Puebla",
+    "fecha_actualizacion": {
+      "$date": "2026-11-19T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-12T09:00:00Z"
+    },
+    "nombre_completo": "SARA (tb_people #6)",
+    "numero_exterior": "101",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=5,tb_people.id_people=6",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467bf"
+    },
+    "tipo_direccion": "facturacion",
+    "id_user": 6,
+    "id_people": 7,
+    "calle": "Calle Real 3",
+    "activa": true,
+    "ciudad": "Mexico City",
+    "codigo_postal": "06000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Ciudad de Mexico",
+    "fecha_actualizacion": {
+      "$date": "2026-11-18T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-13T09:00:00Z"
+    },
+    "nombre_completo": "MAGO (tb_people #7)",
+    "numero_exterior": "102",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=6,tb_people.id_people=7",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467c1"
+    },
+    "tipo_direccion": "oficina",
+    "id_user": 7,
+    "id_people": 8,
+    "calle": "Calle Real 4",
+    "activa": true,
+    "ciudad": "Guadalajara",
+    "codigo_postal": "44100",
+    "colonia": "Colonia Universitaria",
+    "estado": "Jalisco",
+    "fecha_actualizacion": {
+      "$date": "2026-11-17T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-14T09:00:00Z"
+    },
+    "nombre_completo": "PONCHO (tb_people #8)",
+    "numero_exterior": "103",
+    "numero_interior": null,
+    "origen_sql": "finalfinal.sql::tb_users.id_user=7,tb_people.id_people=8",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467c3"
+    },
+    "tipo_direccion": "domicilio",
+    "id_user": 8,
+    "id_people": 9,
+    "calle": "Calle Real 5",
+    "activa": false,
+    "ciudad": "Monterrey",
+    "codigo_postal": "64000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Nuevo Leon",
+    "fecha_actualizacion": {
+      "$date": "2026-11-16T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-15T09:00:00Z"
+    },
+    "nombre_completo": "JENY (tb_people #9)",
+    "numero_exterior": "104",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=8,tb_people.id_people=9",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467c5"
+    },
+    "tipo_direccion": "entrega",
+    "id_user": 9,
+    "id_people": 10,
+    "calle": "Calle Real 6",
+    "activa": true,
+    "ciudad": "Puebla",
+    "codigo_postal": "72000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Puebla",
+    "fecha_actualizacion": {
+      "$date": "2026-11-15T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-16T09:00:00Z"
+    },
+    "nombre_completo": "Dara (tb_people #10)",
+    "numero_exterior": "105",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=9,tb_people.id_people=10",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467c7"
+    },
+    "tipo_direccion": "facturacion",
+    "id_user": 11,
+    "id_people": 11,
+    "calle": "Calle Real 7",
+    "activa": true,
+    "ciudad": "Queretaro",
+    "codigo_postal": "76000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Queretaro",
+    "fecha_actualizacion": {
+      "$date": "2026-11-14T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-17T09:00:00Z"
+    },
+    "nombre_completo": "Rene (tb_people #11)",
+    "numero_exterior": "106",
+    "numero_interior": null,
+    "origen_sql": "finalfinal.sql::tb_users.id_user=11,tb_people.id_people=11",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467c9"
+    },
+    "tipo_direccion": "oficina",
+    "id_user": 12,
+    "id_people": 12,
+    "calle": "Calle Real 8",
+    "activa": true,
+    "ciudad": "Merida",
+    "codigo_postal": "97000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Yucatan",
+    "fecha_actualizacion": {
+      "$date": "2026-11-13T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-18T09:00:00Z"
+    },
+    "nombre_completo": "Aaron (tb_people #12)",
+    "numero_exterior": "107",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=12,tb_people.id_people=12",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467cb"
+    },
+    "tipo_direccion": "domicilio",
+    "id_user": 13,
+    "id_people": 13,
+    "calle": "Calle Real 9",
+    "activa": true,
+    "ciudad": "Tijuana",
+    "codigo_postal": "22000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Baja California",
+    "fecha_actualizacion": {
+      "$date": "2026-11-12T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-19T09:00:00Z"
+    },
+    "nombre_completo": "Sam (tb_people #13)",
+    "numero_exterior": "108",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=13,tb_people.id_people=13",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467cd"
+    },
+    "tipo_direccion": "entrega",
+    "id_user": 14,
+    "id_people": 14,
+    "calle": "Calle Real 10",
+    "activa": false,
+    "ciudad": "Leon",
+    "codigo_postal": "37000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Guanajuato",
+    "fecha_actualizacion": {
+      "$date": "2026-11-11T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-20T09:00:00Z"
+    },
+    "nombre_completo": "Diego (tb_people #14)",
+    "numero_exterior": "109",
+    "numero_interior": null,
+    "origen_sql": "finalfinal.sql::tb_users.id_user=14,tb_people.id_people=14",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467cf"
+    },
+    "tipo_direccion": "facturacion",
+    "id_user": 16,
+    "id_people": 15,
+    "calle": "Calle Real 11",
+    "activa": true,
+    "ciudad": "Oaxaca",
+    "codigo_postal": "68000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Oaxaca",
+    "fecha_actualizacion": {
+      "$date": "2026-11-10T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-21T09:00:00Z"
+    },
+    "nombre_completo": "User16 (tb_people #15)",
+    "numero_exterior": "110",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=16,tb_people.id_people=15",
+    "pais": "MX"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c21584c9c6af6f467d1"
+    },
+    "tipo_direccion": "oficina",
+    "id_user": 17,
+    "id_people": 16,
+    "calle": "Calle Real 12",
+    "activa": true,
+    "ciudad": "Hermosillo",
+    "codigo_postal": "83000",
+    "colonia": "Colonia Universitaria",
+    "estado": "Sonora",
+    "fecha_actualizacion": {
+      "$date": "2026-11-09T09:00:00Z"
+    },
+    "fecha_creacion": {
+      "$date": "2026-10-22T09:00:00Z"
+    },
+    "nombre_completo": "User17 (tb_people #16)",
+    "numero_exterior": "111",
+    "numero_interior": "B",
+    "origen_sql": "finalfinal.sql::tb_users.id_user=17,tb_people.id_people=16",
+    "pais": "MX"
+  }
+]

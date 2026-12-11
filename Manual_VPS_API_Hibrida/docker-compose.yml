@@ -1,0 +1,140 @@
+﻿services:
+  postgres_jhon:
+    image: postgres:15-alpine
+    container_name: postgres_jhon
+    restart: always
+    environment:
+      POSTGRES_USER: 
+      POSTGRES_PASSWORD: 
+      POSTGRES_DB: 
+    ports:
+      - ":5432"
+    volumes:
+      - postgres_data_jhon:/var/lib/postgresql/data
+    networks:
+      - stack_jhon_net
+
+  # mysql_jhon: (Fuera de alcance en Unidad 3: migrado a PostgreSQL)
+  #   image: mysql:8.0
+  #   container_name: mysql_jhon
+  #   restart: always
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: 
+  #     MYSQL_DATABASE: 
+  #     MYSQL_USER: 
+  #     MYSQL_PASSWORD: 
+  #   ports:
+  #     - ":3306"
+  #   volumes:
+  #     - mysql_data_jhon:/var/lib/mysql
+  #   networks:
+  #     - stack_jhon_net
+
+  pgadmin_jhon:
+    image: dpage/pgadmin4:7.8
+    container_name: pgadmin_jhon
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: 
+      PGADMIN_DEFAULT_PASSWORD: 
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+    ports:
+      - ":80"
+    depends_on:
+      - postgres_jhon
+    networks:
+      - stack_jhon_net
+
+  mongodb_jhon:
+    image: mongo:7
+    container_name: mongodb_bitwatt
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: 
+      MONGO_INITDB_ROOT_PASSWORD: 
+      MONGO_INITDB_DATABASE: 
+    ports:
+      - ":27017"
+    volumes:
+      - mongo_data_jhon:/data/db
+      - ./mongodb:/docker-entrypoint-initdb.d
+    networks:
+      - stack_jhon_net
+
+  mongo_express_jhon:
+    image: mongo-express:1.0.2-20-alpine3.19
+    container_name: mongo_express_jhon
+    restart: always
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongodb_bitwatt
+      ME_CONFIG_MONGODB_PORT: 27017
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
+      ME_CONFIG_MONGODB_ADMINUSERNAME: 
+      ME_CONFIG_MONGODB_ADMINPASSWORD: 
+      ME_CONFIG_BASICAUTH_ENABLE: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: 
+      ME_CONFIG_BASICAUTH_PASSWORD: 
+    ports:
+      - ":8081"
+    depends_on:
+      - mongodb_jhon
+    networks:
+      - stack_jhon_net
+
+  graphql_jhon:
+    build: ./graphql
+    container_name: graphql_jhon
+    restart: always
+    environment:
+      MONGO_URI: mongodb://:@mongodb_bitwatt:27017/?authSource=admin
+      MONGO_DB: 
+      PORT: 
+      GRAPHQL_PORT: 
+      JWT_SECRET: 
+    ports:
+      - ":40087"
+    depends_on:
+      - mongodb_jhon
+    networks:
+      - stack_jhon_net
+
+  api_jhon:
+    build: ./api
+    container_name: api_jhon
+    restart: always
+    environment:
+      PORT: 
+      API_PORT: 
+      PG_HOST: postgres_jhon
+      PG_PORT: 5432
+      POSTGRES_USER: 
+      POSTGRES_PASSWORD: 
+      POSTGRES_DB: 
+      MONGO_URI: mongodb://:@mongodb_bitwatt:27017/?authSource=admin
+      MONGO_DB: 
+      JWT_SECRET: 
+      JWT_EXPIRES_IN: 
+    ports:
+      - ":40088"
+    depends_on:
+      - postgres_jhon
+      - mongodb_jhon
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:' + (process.env.PORT||40088) + '/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - stack_jhon_net
+
+volumes:
+  postgres_data_jhon:
+    driver: local
+  # mysql_data_jhon: (comentado; fuera de alcance Unidad 3)
+  #   driver: local
+  mongo_data_jhon:
+    driver: local
+
+networks:
+  stack_jhon_net:
+    driver: bridge

@@ -1,0 +1,2102 @@
+[
+  {
+    "_id": {
+      "$oid": "6b013c22b0821fe16a8483d7"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:22.768Z"
+    },
+    "operacion": "CREATE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "6b013c22b0821fe16a8483d6",
+    "descripcion": "CREATE autorizado: resena temporal id_product=6 id_user=2",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "_id": {
+        "$oid": "6b013c22b0821fe16a8483d6"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 4,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "pendiente",
+      "fecha": {
+        "$date": "2026-11-21T06:37:22.764Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "correlation_id": "PRUEBA_U2_1795243042768"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c22b0821fe16a8483d8"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:22.817Z"
+    },
+    "operacion": "READ",
+    "usuario": "usr_support",
+    "rol": "support",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "filtro_id_product_6",
+    "descripcion": "READ autorizado: filtro {id_product:6,rating:{$gte:4}} + proyeccion, filas=2",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "filtro": {
+        "id_product": 6,
+        "rating": {
+          "$gte": 4
+        }
+      },
+      "proyeccion": {
+        "id_product": 1,
+        "rating": 1,
+        "comentario": 1,
+        "_id": 0
+      },
+      "filas": [
+        {
+          "id_product": 6,
+          "rating": 4,
+          "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2."
+        },
+        {
+          "id_product": 6,
+          "comentario": "Producto Vertex Impresora Ultra adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "rating": 4
+        }
+      ]
+    },
+    "correlation_id": "PRUEBA_U2_1795243042817"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c22b0821fe16a8483d9"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:22.853Z"
+    },
+    "operacion": "UPDATE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "6b013c22b0821fe16a8483d6",
+    "descripcion": "UPDATE autorizado: rating 4->5 y estado_moderacion pendiente->aprobado",
+    "estado": "exitoso",
+    "datos_anteriores": {
+      "_id": {
+        "$oid": "6b013c22b0821fe16a8483d6"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 4,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "pendiente",
+      "fecha": {
+        "$date": "2026-11-21T06:37:22.764Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "datos_posteriores": {
+      "_id": {
+        "$oid": "6b013c22b0821fe16a8483d6"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 5,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "aprobado",
+      "fecha": {
+        "$date": "2026-11-21T06:37:22.764Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "correlation_id": "PRUEBA_U2_1795243042853"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c22b0821fe16a8483da"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:22.861Z"
+    },
+    "operacion": "DELETE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "6b013c22b0821fe16a8483d6",
+    "descripcion": "DELETE autorizado: se elimina la resena temporal de la prueba",
+    "estado": "exitoso",
+    "datos_anteriores": {
+      "_id": {
+        "$oid": "6b013c22b0821fe16a8483d6"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 5,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "aprobado",
+      "fecha": {
+        "$date": "2026-11-21T06:37:22.764Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795243042861"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c23b0821fe16a8483dc"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:23.095Z"
+    },
+    "operacion": "CREATE",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_users_adress",
+    "documento_id": "6b013c23b0821fe16a8483db",
+    "descripcion": "CREATE autorizado con rol buyer + lectura de vw_public_reviews (2 filas)",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "id_user": 2,
+      "id_people": 5,
+      "nombre_completo": "JEIG (prueba buyer)",
+      "calle": "Calle Prueba Buyer",
+      "numero_exterior": "1",
+      "colonia": "Centro",
+      "ciudad": "Pachuca",
+      "estado": "Hidalgo",
+      "codigo_postal": "42000",
+      "pais": "MX",
+      "tipo_direccion": "entrega",
+      "activa": true,
+      "fecha_creacion": {
+        "$date": "2026-11-21T06:37:23.005Z"
+      },
+      "fecha_actualizacion": {
+        "$date": "2026-11-21T06:37:23.005Z"
+      }
+    },
+    "correlation_id": "PRUEBA_U2_1795243043095"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c23b0821fe16a8483dd"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:23.103Z"
+    },
+    "operacion": "DELETE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_users_adress",
+    "documento_id": "6b013c23b0821fe16a8483db",
+    "descripcion": "Limpieza del documento temporal creado por buyer",
+    "estado": "exitoso",
+    "datos_anteriores": {
+      "id_user": 2,
+      "id_people": 5,
+      "nombre_completo": "JEIG (prueba buyer)",
+      "calle": "Calle Prueba Buyer",
+      "numero_exterior": "1",
+      "colonia": "Centro",
+      "ciudad": "Pachuca",
+      "estado": "Hidalgo",
+      "codigo_postal": "42000",
+      "pais": "MX",
+      "tipo_direccion": "entrega",
+      "activa": true,
+      "fecha_creacion": {
+        "$date": "2026-11-21T06:37:23.005Z"
+      },
+      "fecha_actualizacion": {
+        "$date": "2026-11-21T06:37:23.005Z"
+      }
+    },
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795243043103"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c23b0821fe16a8483de"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:23.159Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_not_registered",
+    "rol": "not_registered",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "not_registered_no_puede_leer_col_users_adress",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { find: \"col_users_adress\", filter: {}, limit: 1, lsid: { id: UUID(\"3a6d631f-fbba-4137-8d55-32cd92ea6b58\") }, $db: \"ecommerce_n",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795243043159"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c23b0821fe16a8483e0"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:23.273Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_common",
+    "rol": "common",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "common_no_puede_insertar_resenas",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { insert: \"col_products_reviews\", documents: [ { id_product: 999999, id_user: 2, id_people: 5, rating: 5, comentario: \"Intento ",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795243043273"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c23b0821fe16a8483e1"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:23.345Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "buyer_no_puede_borrar_envios",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { delete: \"col_shipment_tracking\", deletes: [ { q: { id_order: 999999 }, limit: 1 } ], ordered: true, lsid: { id: UUID(\"5e9b118",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795243043345"
+  },
+  {
+    "_id": {
+      "$oid": "6b013c23b0821fe16a8483e2"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T06:37:23.399Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_seller",
+    "rol": "seller",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "seller_no_puede_borrar_logs",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { delete: \"col_logs\", deletes: [ { q: { operacion: \"__PRUEBA_DENEGACION__\" }, limit: 0 } ], ordered: true, lsid: { id: UUID(\"8b",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795243043399"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e46a"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.453Z"
+    },
+    "operacion": "CREATE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "6b014307e0c7e617d618e469",
+    "descripcion": "CREATE autorizado: resena temporal id_product=6 id_user=2",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "_id": {
+        "$oid": "6b014307e0c7e617d618e469"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 4,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "pendiente",
+      "fecha": {
+        "$date": "2026-11-21T07:06:47.449Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "correlation_id": "PRUEBA_U2_1795244807453"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e46b"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.510Z"
+    },
+    "operacion": "READ",
+    "usuario": "usr_support",
+    "rol": "support",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "filtro_id_product_6",
+    "descripcion": "READ autorizado: filtro {id_product:6,rating:{$gte:4}} + proyeccion, filas=2",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "filtro": {
+        "id_product": 6,
+        "rating": {
+          "$gte": 4
+        }
+      },
+      "proyeccion": {
+        "id_product": 1,
+        "rating": 1,
+        "comentario": 1,
+        "_id": 0
+      },
+      "filas": [
+        {
+          "id_product": 6,
+          "rating": 4,
+          "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2."
+        },
+        {
+          "id_product": 6,
+          "comentario": "Producto Vertex Impresora Ultra adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "rating": 4
+        }
+      ]
+    },
+    "correlation_id": "PRUEBA_U2_1795244807510"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e46c"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.546Z"
+    },
+    "operacion": "UPDATE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "6b014307e0c7e617d618e469",
+    "descripcion": "UPDATE autorizado: rating 4->5 y estado_moderacion pendiente->aprobado",
+    "estado": "exitoso",
+    "datos_anteriores": {
+      "_id": {
+        "$oid": "6b014307e0c7e617d618e469"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 4,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "pendiente",
+      "fecha": {
+        "$date": "2026-11-21T07:06:47.449Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "datos_posteriores": {
+      "_id": {
+        "$oid": "6b014307e0c7e617d618e469"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 5,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "aprobado",
+      "fecha": {
+        "$date": "2026-11-21T07:06:47.449Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "correlation_id": "PRUEBA_U2_1795244807546"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e46d"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.550Z"
+    },
+    "operacion": "DELETE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_products_reviews",
+    "documento_id": "6b014307e0c7e617d618e469",
+    "descripcion": "DELETE autorizado: se elimina la resena temporal de la prueba",
+    "estado": "exitoso",
+    "datos_anteriores": {
+      "_id": {
+        "$oid": "6b014307e0c7e617d618e469"
+      },
+      "id_product": 6,
+      "id_user": 2,
+      "id_people": 5,
+      "titulo": "PRUEBA_CRUD_TEMP",
+      "rating": 5,
+      "comentario": "Resena temporal creada por la prueba automatizada de la Unidad 2.",
+      "estado_moderacion": "aprobado",
+      "fecha": {
+        "$date": "2026-11-21T07:06:47.449Z"
+      },
+      "activo": true,
+      "origen_sql": "finalfinal.sql::tb_products.id_product=6,tb_users.id_user=2"
+    },
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795244807550"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e46f"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.649Z"
+    },
+    "operacion": "CREATE",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_users_adress",
+    "documento_id": "6b014307e0c7e617d618e46e",
+    "descripcion": "CREATE autorizado con rol buyer + lectura de vw_public_reviews (2 filas)",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "id_user": 2,
+      "id_people": 5,
+      "nombre_completo": "JEIG (prueba buyer)",
+      "calle": "Calle Prueba Buyer",
+      "numero_exterior": "1",
+      "colonia": "Centro",
+      "ciudad": "Pachuca",
+      "estado": "Hidalgo",
+      "codigo_postal": "42000",
+      "pais": "MX",
+      "tipo_direccion": "entrega",
+      "activa": true,
+      "fecha_creacion": {
+        "$date": "2026-11-21T07:06:47.605Z"
+      },
+      "fecha_actualizacion": {
+        "$date": "2026-11-21T07:06:47.605Z"
+      }
+    },
+    "correlation_id": "PRUEBA_U2_1795244807649"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e470"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.655Z"
+    },
+    "operacion": "DELETE",
+    "usuario": "usr_admin",
+    "rol": "admin",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "col_users_adress",
+    "documento_id": "6b014307e0c7e617d618e46e",
+    "descripcion": "Limpieza del documento temporal creado por buyer",
+    "estado": "exitoso",
+    "datos_anteriores": {
+      "id_user": 2,
+      "id_people": 5,
+      "nombre_completo": "JEIG (prueba buyer)",
+      "calle": "Calle Prueba Buyer",
+      "numero_exterior": "1",
+      "colonia": "Centro",
+      "ciudad": "Pachuca",
+      "estado": "Hidalgo",
+      "codigo_postal": "42000",
+      "pais": "MX",
+      "tipo_direccion": "entrega",
+      "activa": true,
+      "fecha_creacion": {
+        "$date": "2026-11-21T07:06:47.605Z"
+      },
+      "fecha_actualizacion": {
+        "$date": "2026-11-21T07:06:47.605Z"
+      }
+    },
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795244807655"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e471"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.709Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_not_registered",
+    "rol": "not_registered",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "not_registered_no_puede_leer_col_users_adress",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { find: \"col_users_adress\", filter: {}, limit: 1, lsid: { id: UUID(\"437c7933-e90a-4d18-8f60-8131a6a69d87\") }, $db: \"ecommerce_n",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795244807709"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e473"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.760Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_common",
+    "rol": "common",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "common_no_puede_insertar_resenas",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { insert: \"col_products_reviews\", documents: [ { id_product: 999999, id_user: 2, id_people: 5, rating: 5, comentario: \"Intento ",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795244807760"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e474"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.811Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "buyer_no_puede_borrar_envios",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { delete: \"col_shipment_tracking\", deletes: [ { q: { id_order: 999999 }, limit: 1 } ], ordered: true, lsid: { id: UUID(\"bc40418",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795244807811"
+  },
+  {
+    "_id": {
+      "$oid": "6b014307e0c7e617d618e475"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:06:47.857Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "usr_seller",
+    "rol": "seller",
+    "ip": "127.0.0.1 (mongosh)",
+    "coleccion": "seguridad",
+    "documento_id": "seller_no_puede_borrar_logs",
+    "descripcion": "Acceso rechazado: not authorized on ecommerce_nosql to execute command { delete: \"col_logs\", deletes: [ { q: { operacion: \"__PRUEBA_DENEGACION__\" }, limit: 0 } ], ordered: true, lsid: { id: UUID(\"f9",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null,
+    "correlation_id": "PRUEBA_U2_1795244807857"
+  },
+  {
+    "_id": {
+      "$oid": "6b0144f57491f1a4db60f912"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:15:01.625Z"
+    },
+    "operacion": "READ",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "5.183.9.45",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: buyer]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 3,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 1,
+          "rating_minimo": 1,
+          "id_product": 10,
+          "promedio_rating": 1
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 6,
+          "promedio_rating": 4
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 2,
+          "rating_minimo": 2,
+          "id_product": 5,
+          "promedio_rating": 2
+        }
+      ]
+    },
+    "correlation_id": "REQ-UTXJ-FIGURA-24"
+  },
+  {
+    "_id": {
+      "$oid": "6b014f787d2f9aad189eea71"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T07:59:52.052Z"
+    },
+    "operacion": "READ",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "5.183.9.45",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: buyer]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 3,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 1,
+          "rating_minimo": 1,
+          "id_product": 10,
+          "promedio_rating": 1
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 2,
+          "rating_minimo": 2,
+          "id_product": 5,
+          "promedio_rating": 2
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 6,
+          "promedio_rating": 4
+        }
+      ]
+    },
+    "correlation_id": "REQ-UTXJ-FIGURA-24"
+  },
+  {
+    "_id": {
+      "$oid": "6b014f9f7d2f9aad189eea72"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-21T08:00:31.599Z"
+    },
+    "operacion": "READ",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "5.183.9.45",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: buyer]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 3,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 1,
+          "rating_minimo": 1,
+          "id_product": 10,
+          "promedio_rating": 1
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 2,
+          "rating_minimo": 2,
+          "id_product": 5,
+          "promedio_rating": 2
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 6,
+          "promedio_rating": 4
+        }
+      ]
+    },
+    "correlation_id": "REQ-UTXJ-FIGURA-24"
+  },
+  {
+    "_id": {
+      "$oid": "6b04638f7d2f9aad189eea73"
+    },
+    "fecha_hora": {
+      "$date": "2026-11-23T16:02:23.385Z"
+    },
+    "operacion": "READ",
+    "usuario": "usr_buyer",
+    "rol": "buyer",
+    "ip": "5.183.9.45",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: buyer]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 3,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 2,
+          "rating_minimo": 2,
+          "id_product": 5,
+          "promedio_rating": 2
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 1,
+          "rating_minimo": 1,
+          "id_product": 10,
+          "promedio_rating": 1
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 6,
+          "promedio_rating": 4
+        }
+      ]
+    },
+    "correlation_id": "REQ-UTXJ-FIGURA-24"
+  },
+  {
+    "_id": {
+      "$oid": "6b165a17ebe7fab79d59a492"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:02:47.962Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "201.114.109.38",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_3",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'col_users_adress'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b165a17ebe7fab79d59a493"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:02:47.965Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "201.114.109.38",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'col_products_reviews'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b165a17ebe7fab79d59a494"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:02:47.966Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "201.114.109.38",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'vw_products_rating_summary'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b165a17ebe7fab79d59a495"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:02:47.966Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "201.114.109.38",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'vw_active_shipments'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b165ba9ebe7fab79d59a496"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:09:29.044Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_3",
+    "descripcion": "Consulta de direcciones con filtros dinamicos y paginacion [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 0,
+      "primeros": []
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b165ba9ebe7fab79d59a497"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:09:29.047Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Consulta de resenas con filtros id_product/id_user/estado [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467d7",
+          "id_user": 6,
+          "id_product": 3,
+          "activo": true,
+          "comentario": "Producto HyperX Microfono Plus adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "estado_moderacion": "aprobado",
+          "fecha": "2026-10-23T09:00:00.000Z",
+          "id_people": 7,
+          "origen_sql": "finalfinal.sql::tb_products.id_product=3,tb_users.id_user=6",
+          "rating": 3,
+          "titulo": "Resena verificada HyperX Microfono Plus"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b165ba9ebe7fab79d59a498"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:09:29.079Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Vista de envios activos [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467ff",
+          "tracking_number": "TRK-UTXJ-40085-011",
+          "id_order": 15,
+          "estado": "pendiente",
+          "fecha_envio": "2026-11-05T09:00:00.000Z",
+          "id_user": 16,
+          "paqueteria": "Correos de Mexico",
+          "ciudad_destino": "Oaxaca",
+          "ultimo_evento": {
+            "fecha": "2026-11-10T09:00:00.000Z",
+            "estado": "pendiente",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Oaxaca"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467fb",
+          "tracking_number": "TRK-UTXJ-40085-009",
+          "id_order": 13,
+          "estado": "en_transito",
+          "fecha_envio": "2026-11-03T09:00:00.000Z",
+          "id_user": 13,
+          "paqueteria": "FedEx",
+          "ciudad_destino": "Tijuana",
+          "ultimo_evento": {
+            "fecha": "2026-11-08T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Tijuana"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467f3",
+          "tracking_number": "TRK-UTXJ-40085-005",
+          "id_order": 9,
+          "estado": "en_transito",
+          "fecha_envio": "2026-10-30T09:00:00.000Z",
+          "id_user": 8,
+          "paqueteria": "UPS",
+          "ciudad_destino": "Monterrey",
+          "ultimo_evento": {
+            "fecha": "2026-11-04T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Monterrey"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b165ba9ebe7fab79d59a499"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:09:29.087Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 5,
+          "rating_minimo": 5,
+          "id_product": 7,
+          "promedio_rating": 5
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 2,
+          "promedio_rating": 4
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 2,
+          "rating_minimo": 2,
+          "id_product": 5,
+          "promedio_rating": 2
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b165bf2ebe7fab79d59a49a"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:10:42.880Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_6",
+    "descripcion": "Consulta de direcciones con filtros dinamicos y paginacion [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467bf",
+          "tipo_direccion": "facturacion",
+          "id_user": 6,
+          "id_people": 7,
+          "calle": "Calle Real 3",
+          "activa": true,
+          "ciudad": "Mexico City",
+          "codigo_postal": "06000",
+          "colonia": "Colonia Universitaria",
+          "estado": "Ciudad de Mexico",
+          "fecha_actualizacion": "2026-11-18T09:00:00.000Z",
+          "fecha_creacion": "2026-10-13T09:00:00.000Z",
+          "nombre_completo": "MAGO (tb_people #7)",
+          "numero_exterior": "102",
+          "numero_interior": "B",
+          "origen_sql": "finalfinal.sql::tb_users.id_user=6,tb_people.id_people=7",
+          "pais": "MX"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b165bf2ebe7fab79d59a49b"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:10:42.882Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Consulta de resenas con filtros id_product/id_user/estado [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467d7",
+          "id_user": 6,
+          "id_product": 3,
+          "activo": true,
+          "comentario": "Producto HyperX Microfono Plus adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "estado_moderacion": "aprobado",
+          "fecha": "2026-10-23T09:00:00.000Z",
+          "id_people": 7,
+          "origen_sql": "finalfinal.sql::tb_products.id_product=3,tb_users.id_user=6",
+          "rating": 3,
+          "titulo": "Resena verificada HyperX Microfono Plus"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b165bf2ebe7fab79d59a49c"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:10:42.884Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Vista de envios activos [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467ff",
+          "tracking_number": "TRK-UTXJ-40085-011",
+          "id_order": 15,
+          "estado": "pendiente",
+          "fecha_envio": "2026-11-05T09:00:00.000Z",
+          "id_user": 16,
+          "paqueteria": "Correos de Mexico",
+          "ciudad_destino": "Oaxaca",
+          "ultimo_evento": {
+            "fecha": "2026-11-10T09:00:00.000Z",
+            "estado": "pendiente",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Oaxaca"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467fb",
+          "tracking_number": "TRK-UTXJ-40085-009",
+          "id_order": 13,
+          "estado": "en_transito",
+          "fecha_envio": "2026-11-03T09:00:00.000Z",
+          "id_user": 13,
+          "paqueteria": "FedEx",
+          "ciudad_destino": "Tijuana",
+          "ultimo_evento": {
+            "fecha": "2026-11-08T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Tijuana"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467f3",
+          "tracking_number": "TRK-UTXJ-40085-005",
+          "id_order": 9,
+          "estado": "en_transito",
+          "fecha_envio": "2026-10-30T09:00:00.000Z",
+          "id_user": 8,
+          "paqueteria": "UPS",
+          "ciudad_destino": "Monterrey",
+          "ultimo_evento": {
+            "fecha": "2026-11-04T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Monterrey"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b165bf2ebe7fab79d59a49d"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T07:10:42.885Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "201.114.109.38",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 5,
+          "rating_minimo": 5,
+          "id_product": 7,
+          "promedio_rating": 5
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 2,
+          "promedio_rating": 4
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 2,
+          "rating_minimo": 2,
+          "id_product": 5,
+          "promedio_rating": 2
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170507ebe7fab79d59a49f"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:07.644Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.170.41",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'col_products_reviews'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b170507ebe7fab79d59a4a0"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:07.644Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'vw_products_rating_summary'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b170507ebe7fab79d59a49e"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:07.641Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.170.41",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_3",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'col_users_adress'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b170507ebe7fab79d59a4a1"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:07.645Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'vw_active_shipments'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b17051febe7fab79d59a4a2"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:31.613Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_3",
+    "descripcion": "Consulta de direcciones con filtros dinamicos y paginacion [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 0,
+      "primeros": []
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17051febe7fab79d59a4a3"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:31.615Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Consulta de resenas con filtros id_product/id_user/estado [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467d7",
+          "id_user": 6,
+          "id_product": 3,
+          "activo": true,
+          "comentario": "Producto HyperX Microfono Plus adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "estado_moderacion": "aprobado",
+          "fecha": "2026-10-23T09:00:00.000Z",
+          "id_people": 7,
+          "origen_sql": "finalfinal.sql::tb_products.id_product=3,tb_users.id_user=6",
+          "rating": 3,
+          "titulo": "Resena verificada HyperX Microfono Plus"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17051febe7fab79d59a4a4"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:31.641Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Vista de envios activos [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467ff",
+          "tracking_number": "TRK-UTXJ-40085-011",
+          "id_order": 15,
+          "estado": "pendiente",
+          "fecha_envio": "2026-11-05T09:00:00.000Z",
+          "id_user": 16,
+          "paqueteria": "Correos de Mexico",
+          "ciudad_destino": "Oaxaca",
+          "ultimo_evento": {
+            "fecha": "2026-11-10T09:00:00.000Z",
+            "estado": "pendiente",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Oaxaca"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467fb",
+          "tracking_number": "TRK-UTXJ-40085-009",
+          "id_order": 13,
+          "estado": "en_transito",
+          "fecha_envio": "2026-11-03T09:00:00.000Z",
+          "id_user": 13,
+          "paqueteria": "FedEx",
+          "ciudad_destino": "Tijuana",
+          "ultimo_evento": {
+            "fecha": "2026-11-08T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Tijuana"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467f3",
+          "tracking_number": "TRK-UTXJ-40085-005",
+          "id_order": 9,
+          "estado": "en_transito",
+          "fecha_envio": "2026-10-30T09:00:00.000Z",
+          "id_user": 8,
+          "paqueteria": "UPS",
+          "ciudad_destino": "Monterrey",
+          "ultimo_evento": {
+            "fecha": "2026-11-04T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Monterrey"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17051febe7fab79d59a4a5"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:31.645Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 5,
+          "rating_minimo": 5,
+          "id_product": 7,
+          "promedio_rating": 5
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 2,
+          "promedio_rating": 4
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 2,
+          "rating_minimo": 2,
+          "id_product": 5,
+          "promedio_rating": 2
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170529ebe7fab79d59a4a6"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:41.870Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Consulta de resenas con filtros id_product/id_user/estado [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467d7",
+          "id_user": 6,
+          "id_product": 3,
+          "activo": true,
+          "comentario": "Producto HyperX Microfono Plus adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "estado_moderacion": "aprobado",
+          "fecha": "2026-10-23T09:00:00.000Z",
+          "id_people": 7,
+          "origen_sql": "finalfinal.sql::tb_products.id_product=3,tb_users.id_user=6",
+          "rating": 3,
+          "titulo": "Resena verificada HyperX Microfono Plus"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170529ebe7fab79d59a4a7"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:41.871Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_6",
+    "descripcion": "Consulta de direcciones con filtros dinamicos y paginacion [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467bf",
+          "tipo_direccion": "facturacion",
+          "id_user": 6,
+          "id_people": 7,
+          "calle": "Calle Real 3",
+          "activa": true,
+          "ciudad": "Mexico City",
+          "codigo_postal": "06000",
+          "colonia": "Colonia Universitaria",
+          "estado": "Ciudad de Mexico",
+          "fecha_actualizacion": "2026-11-18T09:00:00.000Z",
+          "fecha_creacion": "2026-10-13T09:00:00.000Z",
+          "nombre_completo": "MAGO (tb_people #7)",
+          "numero_exterior": "102",
+          "numero_interior": "B",
+          "origen_sql": "finalfinal.sql::tb_users.id_user=6,tb_people.id_people=7",
+          "pais": "MX"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170529ebe7fab79d59a4a8"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:41.873Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 12,
+          "promedio_rating": 4
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 5,
+          "rating_minimo": 5,
+          "id_product": 7,
+          "promedio_rating": 5
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 6,
+          "promedio_rating": 4
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170529ebe7fab79d59a4a9"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:12:41.874Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Vista de envios activos [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467ff",
+          "tracking_number": "TRK-UTXJ-40085-011",
+          "id_order": 15,
+          "estado": "pendiente",
+          "fecha_envio": "2026-11-05T09:00:00.000Z",
+          "id_user": 16,
+          "paqueteria": "Correos de Mexico",
+          "ciudad_destino": "Oaxaca",
+          "ultimo_evento": {
+            "fecha": "2026-11-10T09:00:00.000Z",
+            "estado": "pendiente",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Oaxaca"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467fb",
+          "tracking_number": "TRK-UTXJ-40085-009",
+          "id_order": 13,
+          "estado": "en_transito",
+          "fecha_envio": "2026-11-03T09:00:00.000Z",
+          "id_user": 13,
+          "paqueteria": "FedEx",
+          "ciudad_destino": "Tijuana",
+          "ultimo_evento": {
+            "fecha": "2026-11-08T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Tijuana"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467f3",
+          "tracking_number": "TRK-UTXJ-40085-005",
+          "id_order": 9,
+          "estado": "en_transito",
+          "fecha_envio": "2026-10-30T09:00:00.000Z",
+          "id_user": 8,
+          "paqueteria": "UPS",
+          "ciudad_destino": "Monterrey",
+          "ultimo_evento": {
+            "fecha": "2026-11-04T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Monterrey"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170870ebe7fab79d59a4aa"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:26:40.534Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_6",
+    "descripcion": "Consulta de direcciones con filtros dinamicos y paginacion [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467bf",
+          "tipo_direccion": "facturacion",
+          "id_user": 6,
+          "id_people": 7,
+          "calle": "Calle Real 3",
+          "activa": true,
+          "ciudad": "Mexico City",
+          "codigo_postal": "06000",
+          "colonia": "Colonia Universitaria",
+          "estado": "Ciudad de Mexico",
+          "fecha_actualizacion": "2026-11-18T09:00:00.000Z",
+          "fecha_creacion": "2026-10-13T09:00:00.000Z",
+          "nombre_completo": "MAGO (tb_people #7)",
+          "numero_exterior": "102",
+          "numero_interior": "B",
+          "origen_sql": "finalfinal.sql::tb_users.id_user=6,tb_people.id_people=7",
+          "pais": "MX"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170870ebe7fab79d59a4ab"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:26:40.536Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Consulta de resenas con filtros id_product/id_user/estado [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467d7",
+          "id_user": 6,
+          "id_product": 3,
+          "activo": true,
+          "comentario": "Producto HyperX Microfono Plus adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "estado_moderacion": "aprobado",
+          "fecha": "2026-10-23T09:00:00.000Z",
+          "id_people": 7,
+          "origen_sql": "finalfinal.sql::tb_products.id_product=3,tb_users.id_user=6",
+          "rating": 3,
+          "titulo": "Resena verificada HyperX Microfono Plus"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170870ebe7fab79d59a4ac"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:26:40.539Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 12,
+          "promedio_rating": 4
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 5,
+          "rating_minimo": 5,
+          "id_product": 7,
+          "promedio_rating": 5
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 6,
+          "promedio_rating": 4
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b170870ebe7fab79d59a4ad"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T19:26:40.540Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.170.41",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Vista de envios activos [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467ff",
+          "tracking_number": "TRK-UTXJ-40085-011",
+          "id_order": 15,
+          "estado": "pendiente",
+          "fecha_envio": "2026-11-05T09:00:00.000Z",
+          "id_user": 16,
+          "paqueteria": "Correos de Mexico",
+          "ciudad_destino": "Oaxaca",
+          "ultimo_evento": {
+            "fecha": "2026-11-10T09:00:00.000Z",
+            "estado": "pendiente",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Oaxaca"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467fb",
+          "tracking_number": "TRK-UTXJ-40085-009",
+          "id_order": 13,
+          "estado": "en_transito",
+          "fecha_envio": "2026-11-03T09:00:00.000Z",
+          "id_user": 13,
+          "paqueteria": "FedEx",
+          "ciudad_destino": "Tijuana",
+          "ultimo_evento": {
+            "fecha": "2026-11-08T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Tijuana"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467f3",
+          "tracking_number": "TRK-UTXJ-40085-005",
+          "id_order": 9,
+          "estado": "en_transito",
+          "fecha_envio": "2026-10-30T09:00:00.000Z",
+          "id_user": 8,
+          "paqueteria": "UPS",
+          "ciudad_destino": "Monterrey",
+          "ultimo_evento": {
+            "fecha": "2026-11-04T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Monterrey"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b171cabebe7fab79d59a4af"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:52:59.597Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.169.67",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'col_products_reviews'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b171cabebe7fab79d59a4b0"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:52:59.597Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.169.67",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'vw_products_rating_summary'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b171cabebe7fab79d59a4ae"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:52:59.596Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.169.67",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_3",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'col_users_adress'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b171cabebe7fab79d59a4b1"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:52:59.598Z"
+    },
+    "operacion": "AUTH_DENIED",
+    "usuario": "anonimo",
+    "rol": "not_registered",
+    "ip": "200.68.169.67",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Acceso DENEGADO: rol 'not_registered' no tiene privilegio READ sobre 'vw_active_shipments'",
+    "estado": "denegado",
+    "datos_anteriores": null,
+    "datos_posteriores": null
+  },
+  {
+    "_id": {
+      "$oid": "6b171ccbebe7fab79d59a4b2"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:53:31.399Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.169.218",
+    "coleccion": "col_users_adress",
+    "documento_id": "id_user_3",
+    "descripcion": "Consulta de direcciones con filtros dinamicos y paginacion [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 0,
+      "primeros": []
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b171ccbebe7fab79d59a4b3"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:53:31.401Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.169.218",
+    "coleccion": "vw_products_rating_summary",
+    "documento_id": "agregacion_productos",
+    "descripcion": "Agregacion dinamica minReviews=1, orden=total_resenas [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 12,
+          "promedio_rating": 4
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 5,
+          "rating_minimo": 5,
+          "id_product": 7,
+          "promedio_rating": 5
+        },
+        {
+          "total_resenas": 1,
+          "rating_maximo": 4,
+          "rating_minimo": 4,
+          "id_product": 6,
+          "promedio_rating": 4
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b171ccbebe7fab79d59a4b4"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:53:31.402Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.169.218",
+    "coleccion": "col_products_reviews",
+    "documento_id": "id_product_3",
+    "descripcion": "Consulta de resenas con filtros id_product/id_user/estado [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 1,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467d7",
+          "id_user": 6,
+          "id_product": 3,
+          "activo": true,
+          "comentario": "Producto HyperX Microfono Plus adquirido en la practica U2; entrega y calidad consistentes con el catalogo SQL.",
+          "estado_moderacion": "aprobado",
+          "fecha": "2026-10-23T09:00:00.000Z",
+          "id_people": 7,
+          "origen_sql": "finalfinal.sql::tb_products.id_product=3,tb_users.id_user=6",
+          "rating": 3,
+          "titulo": "Resena verificada HyperX Microfono Plus"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b171ccbebe7fab79d59a4b5"
+    },
+    "fecha_hora": {
+      "$date": "2026-12-07T20:53:31.404Z"
+    },
+    "operacion": "READ",
+    "usuario": "POZOLE",
+    "rol": "admin",
+    "ip": "200.68.169.218",
+    "coleccion": "vw_active_shipments",
+    "documento_id": "vw_active_shipments",
+    "descripcion": "Vista de envios activos [autorizado: admin]",
+    "estado": "exitoso",
+    "datos_anteriores": null,
+    "datos_posteriores": {
+      "total": 5,
+      "primeros": [
+        {
+          "_id": "6b013c21584c9c6af6f467ff",
+          "tracking_number": "TRK-UTXJ-40085-011",
+          "id_order": 15,
+          "estado": "pendiente",
+          "fecha_envio": "2026-11-05T09:00:00.000Z",
+          "id_user": 16,
+          "paqueteria": "Correos de Mexico",
+          "ciudad_destino": "Oaxaca",
+          "ultimo_evento": {
+            "fecha": "2026-11-10T09:00:00.000Z",
+            "estado": "pendiente",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Oaxaca"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467fb",
+          "tracking_number": "TRK-UTXJ-40085-009",
+          "id_order": 13,
+          "estado": "en_transito",
+          "fecha_envio": "2026-11-03T09:00:00.000Z",
+          "id_user": 13,
+          "paqueteria": "FedEx",
+          "ciudad_destino": "Tijuana",
+          "ultimo_evento": {
+            "fecha": "2026-11-08T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Tijuana"
+          }
+        },
+        {
+          "_id": "6b013c21584c9c6af6f467f3",
+          "tracking_number": "TRK-UTXJ-40085-005",
+          "id_order": 9,
+          "estado": "en_transito",
+          "fecha_envio": "2026-10-30T09:00:00.000Z",
+          "id_user": 8,
+          "paqueteria": "UPS",
+          "ciudad_destino": "Monterrey",
+          "ultimo_evento": {
+            "fecha": "2026-11-04T09:00:00.000Z",
+            "estado": "en_transito",
+            "descripcion": "Ultimo evento registrado del envio",
+            "ubicacion": "Monterrey"
+          }
+        }
+      ]
+    }
+  }
+]
