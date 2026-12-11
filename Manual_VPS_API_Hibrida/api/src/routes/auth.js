@@ -53,6 +53,20 @@ const registerSchema = z.object({
   nick: z.string().min(2).max(50),
   password: z.string().min(4).max(100),
   role: z.enum(['buyer','common']).optional(),
+  first_name: z.string().min(1).max(150).optional(),
+  last_name: z.string().min(1).max(150).optional(),
+  phone: z.string().max(25).optional(),
+  birth_date: z.string().date().optional(),
+  gender: z.enum(['Hombre','Mujer','Prefiero no decirlo']).optional(),
+}).superRefine((body, ctx) => {
+  const hasPersonDetails = body.first_name !== undefined || body.last_name !== undefined ||
+    body.phone !== undefined || body.birth_date !== undefined || body.gender !== undefined;
+  if (hasPersonDetails && (!body.first_name || !body.last_name)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'first_name y last_name son requeridos para registrar la persona',
+    });
+  }
 });
 
 router.post('/register', asyncHandler(async (req, res) => {
@@ -61,17 +75,26 @@ router.post('/register', asyncHandler(async (req, res) => {
   const role = body.role === 'common' ? 'common' : 'buyer';
   const hashed = await hashPassword(body.password);
   const ctx = { requestId: req.requestId, actorId: null, actorRole: 'not_registered' };
-  const user = await withRequestContext(ctx, async (client) => {
+  const { user, person } = await withRequestContext(ctx, async (client) => {
     const exists = await client.query('SELECT "ID" FROM tb_users WHERE email=$1 OR nick=$2 LIMIT 1', [body.email, body.nick]);
     if (exists.rows[0]) throw new ApiError(409, 'Email o nick ya existe');
     const ins = await client.query(
       `INSERT INTO tb_users (email, nick, password, status) VALUES ($1,$2,$3,true) RETURNING "ID","email","nick","creation_date","status"`,
       [body.email, body.nick, hashed]
     );
-    return ins.rows[0];
+    let person = null;
+    if (body.first_name) {
+      const personResult = await client.query(
+        `INSERT INTO tb_people ("user_ID", given_names, family_names, phone, birth_date, gender)
+         VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
+        [ins.rows[0].ID, body.first_name, body.last_name, body.phone || null, body.birth_date || null, body.gender || 'Prefiero no decirlo']
+      );
+      person = personResult.rows[0];
+    }
+    return { user: ins.rows[0], person };
   });
   const token = signToken({ sub: user.ID, rol: role, email: user.email, nick: user.nick });
-  res.status(201).json({ token, user: { ...user, role } });
+  res.status(201).json({ token, user: { ...user, role }, ...(person ? { person } : {}) });
 }));
 
 module.exports = router;
