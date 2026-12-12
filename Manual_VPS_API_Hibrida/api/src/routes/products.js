@@ -7,7 +7,6 @@ const router = express.Router();
 
 router.get('/', asyncHandler(async (req, res) => {
   const { page, limit, offset } = parsePagination(req);
-<<<<<<< HEAD
   const { q, min, max, categoria, category_id, provider_id, status, in_stock } = req.query;
   const conds = [];
   const params = [];
@@ -23,19 +22,6 @@ router.get('/', asyncHandler(async (req, res) => {
   const total = await query(`SELECT COUNT(*)::int as total FROM tb_products p ${where}`, params, req.clientApp);
   params.push(limit); params.push(offset);
   const data = await query(`SELECT p.* FROM tb_products p ${where} ORDER BY p."ID" DESC LIMIT $${params.length-1} OFFSET $${params.length}`, params, req.clientApp);
-=======
-  const { category, minPrice, maxPrice, seller, q, available } = req.query;
-  const params = []; const wh = [];
-  if (q) { params.push(`%${q}%`); wh.push(`(p."name" ILIKE $${params.length} OR p."SKU" ILIKE $${params.length})`); }
-  if (minPrice) { params.push(minPrice); wh.push(`p."current_price" >= $${params.length}`); }
-  if (maxPrice) { params.push(maxPrice); wh.push(`p."current_price" <= $${params.length}`); }
-  if (category) { params.push(category); wh.push(`EXISTS (SELECT 1 FROM tbd_products_categorias pc WHERE pc."product_ID"=p."ID" AND pc."category_ID"=$${params.length})`); }
-  if (seller) { params.push(seller); wh.push(`EXISTS (SELECT 1 FROM tbd_products_users_providers up WHERE up."product_ID"=p."ID" AND up."user_ID"=$${params.length})`); }
-  if (available === 'true') wh.push('p."status"=TRUE AND p."current_stock">0');
-  const where = wh.length ? 'WHERE ' + wh.join(' AND ') : '';
-  const total = await query(`SELECT COUNT(*)::int AS total FROM tb_products p ${where}`, params);
-  const data = await query(`SELECT p.* FROM tb_products p ${where} ORDER BY p."ID" DESC LIMIT $${params.length+1} OFFSET $${params.length+2}`, [...params, limit, offset]);
->>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
   res.json({ data: data.rows, page, limit, total: total.rows[0].total });
 }));
 
