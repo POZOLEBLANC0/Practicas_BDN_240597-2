@@ -2187,197 +2187,122 @@
         ]
       }
     },
-    "/api/v1/simulation/users": {
-      "post": {
-        "summary": "Simular usuarios (superadmin)",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "count": 5,
-                  "batch": 5,
-                  "dryRun": false
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Job"
-          }
-        }
-      }
-    },
-    "/api/v1/simulation/products": {
-      "post": {
-        "summary": "Simular productos",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "count": 5,
-                  "batch": 5,
-                  "dryRun": false
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Job"
-          }
-        }
-      }
-    },
-    "/api/v1/simulation/orders": {
-      "post": {
-        "summary": "Simular pedidos",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "count": 5,
-                  "batch": 5,
-                  "dryRun": false
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Job"
-          }
-        }
-      }
-    },
-    "/api/v1/simulation/addresses": {
-      "post": {
-        "summary": "Simular domicilios (Mongo)",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "count": 5,
-                  "batch": 5,
-                  "dryRun": false
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Job"
-          }
-        }
-      }
-    },
-    "/api/v1/simulation/reviews": {
-      "post": {
-        "summary": "Simular resenas (Mongo)",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "count": 5,
-                  "batch": 5,
-                  "dryRun": false
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Job"
-          }
-        }
-      }
-    },
-    "/api/v1/simulation/shipment-tracking": {
-      "post": {
-        "summary": "Simular tracking (Mongo)",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "count": 5,
-                  "batch": 5,
-                  "dryRun": false
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Job"
-          }
-        }
-      }
-    },
-    "/api/v1/simulation/full": {
-      "post": {
-        "summary": "Simulacion full (202 jobId)",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "count": 5,
-                  "batch": 5,
-                  "dryRun": false
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "202": {
-            "description": "Job async"
-          }
-        }
-      }
-    },
-    "/api/v1/simulation/jobs/{id}": {
+    "/api/v1/addresses": {
       "get": {
-        "summary": "Estado de job",
+        "summary": "Listar domicilios (SQL)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"
-          },
-          "404": {
-            "description": "No encontrado"
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear domicilio (tb_user_addresses + tbd_address_components + Mongo)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "address_label": "Casa",
+                  "calle": "Av 1",
+                  "ciudad": "Xicotepec",
+                  "estado": "Puebla",
+                  "cp": "73080",
+                  "pais": "MX"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
+      }
+    },
+    "/api/v1/addresses/{id}": {
+      "get": {
+        "summary": "Detalle domicilio",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Actualizar domicilio",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Eliminar domicilio",
+        "responses": {
+          "204": {
+            "description": "Eliminado"
           }
         },
         "parameters": [
@@ -2393,14 +2318,256 @@
         ]
       }
     },
-    "/api/v1/simulation/statistics": {
+    "/api/v1/people": {
       "get": {
-        "summary": "Estadisticas simulacion",
+        "summary": "Listar personas (tb_people)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"
           }
         }
+      },
+      "post": {
+        "summary": "Crear persona",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "given_names": "Nombre",
+                  "family_names": "Apellido"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
+      }
+    },
+    "/api/v1/people/{id}": {
+      "get": {
+        "summary": "Detalle persona",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Actualizar persona",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Eliminar persona",
+        "responses": {
+          "204": {
+            "description": "Eliminado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/cancel-items": {
+      "post": {
+        "summary": "Cancelaci?n parcial de items + rec?lculo + reembolso",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "reason": "Cancelaci?n parcial",
+                  "items": [
+                    {
+                      "product_ID": 1,
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Cancelaci?n/reembolso creado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
+      }
+    },
+    "/api/v1/returns": {
+      "get": {
+        "summary": "Listar devoluciones",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "summary": "Registrar devoluci?n (tb_returns + tbd_return_items) y reenv?o",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "order_ID": 1,
+                  "reason": "Producto da?ado",
+                  "items": [
+                    {
+                      "product_ID": 1,
+                      "quantity": 1
+                    }
+                  ],
+                  "create_reshipment": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
+      }
+    },
+    "/api/v1/returns/{id}": {
+      "get": {
+        "summary": "Detalle devoluci?n",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Parametro de ruta id"
+          }
+        ]
       }
     },
     "/api/v1/logs/sql": {

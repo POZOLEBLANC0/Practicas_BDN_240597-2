@@ -71,17 +71,15 @@ const spec = {
 
     '/api/v1/users/{id}/profile': { get: { summary: 'Perfil hibrido (SQL+Mongo)', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
     '/api/v1/products/{id}/detail': { get: { summary: 'Detalle hibrido producto + reviews/avg', security: [], responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
-    '/api/v1/orders/{id}/detail': { get: { summary: 'Detalle hibrido pedido+items+tracking', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
+    '/api/v1/orders/{id}/detail': { get: { summary: 'Detalle hibrido pedido+items+tracking', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
 
-    '/api/v1/simulation/users': { post: { summary: 'Simular usuarios (superadmin)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
-    '/api/v1/simulation/products': { post: { summary: 'Simular productos', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
-    '/api/v1/simulation/orders': { post: { summary: 'Simular pedidos', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
-    '/api/v1/simulation/addresses': { post: { summary: 'Simular domicilios (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
-    '/api/v1/simulation/reviews': { post: { summary: 'Simular resenas (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
-    '/api/v1/simulation/shipment-tracking': { post: { summary: 'Simular tracking (Mongo)', requestBody: simBody(), responses: { '201': { description: 'Job' } } } },
-    '/api/v1/simulation/full': { post: { summary: 'Simulacion full (202 jobId)', requestBody: simBody(), responses: { '202': { description: 'Job async' } } } },
-    '/api/v1/simulation/jobs/{id}': { get: { summary: 'Estado de job', responses: { '200': { description: 'OK' }, '404': { description: 'No encontrado' } } } },
-    '/api/v1/simulation/statistics': { get: { summary: 'Estadisticas simulacion', responses: { '200': { description: 'OK' } } } },
+    '/api/v1/addresses': { get: { summary: 'Listar domicilios (SQL)', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear domicilio (tb_user_addresses + tbd_address_components + Mongo)', requestBody: body({ address_label:'Casa', calle:'Av 1', ciudad:'Xicotepec', estado:'Puebla', cp:'73080', pais:'MX' }), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/addresses/{id}': { get: { summary: 'Detalle domicilio', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar domicilio', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar domicilio', responses: { '204': { description: 'Eliminado' } } } },
+    '/api/v1/people': { get: { summary: 'Listar personas (tb_people)', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Crear persona', requestBody: body({ given_names:'Nombre', family_names:'Apellido' }), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/people/{id}': { get: { summary: 'Detalle persona', responses: { '200': { description: 'OK' } } }, patch: { summary: 'Actualizar persona', requestBody: body({}), responses: { '200': { description: 'OK' } } }, delete: { summary: 'Eliminar persona', responses: { '204': { description: 'Eliminado' } } } },
+    '/api/v1/orders/{id}/cancel-items': { post: { summary: 'Cancelaci?n parcial de items + rec?lculo + reembolso', requestBody: body({ reason:'Cancelaci?n parcial', items:[{product_ID:1, quantity:1}] }), responses: { '201': { description: 'Cancelaci?n/reembolso creado' } } } },
+    '/api/v1/returns': { get: { summary: 'Listar devoluciones', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } }, post: { summary: 'Registrar devoluci?n (tb_returns + tbd_return_items) y reenv?o', requestBody: body({ order_ID:1, reason:'Producto da?ado', items:[{product_ID:1, quantity:1}], create_reshipment:true }), responses: { '201': { description: 'Creado' } } } },
+    '/api/v1/returns/{id}': { get: { summary: 'Detalle devoluci?n', responses: { '200': { description: 'OK' } } } },
 
     '/api/v1/logs/sql': { get: { summary: 'Logs SQL', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } } },
     '/api/v1/logs/nosql': { get: { summary: 'Logs NoSQL', parameters: [qPage,qLimit], responses: { '200': { description: 'OK' } } } },
@@ -99,6 +97,7 @@ function paramDef(name) {
 }
 
 for (const [pathKey, methods] of Object.entries(spec.paths)) {
+  // global header
   const pathParams = [...pathKey.matchAll(/\{([^}]+)\}/g)].map(m => m[1]);
   for (const [method, op] of Object.entries(methods)) {
     if (!op || typeof op !== 'object') continue;

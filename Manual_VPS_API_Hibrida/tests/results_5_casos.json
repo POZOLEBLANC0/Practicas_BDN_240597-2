@@ -1,0 +1,263 @@
+{
+  "base": "http://localhost:40088",
+  "started_at": "2026-12-12T18:13:24.217Z",
+  "cases": [
+    {
+      "case": 1,
+      "name": "Caso 1 - Compra exitosa sin modificaciones",
+      "app": "AppWeb",
+      "email": "caso1_1797099205839@utxj.test",
+      "user_id": 7585,
+      "role_before": "common",
+      "role_after": "buyer",
+      "order_id": 36,
+      "cart_id": 21,
+      "products": [
+        {
+          "product_ID": 7046,
+          "provider_ID": 7564,
+          "quantity": 1
+        },
+        {
+          "product_ID": 7045,
+          "provider_ID": 7564,
+          "quantity": 2
+        },
+        {
+          "product_ID": 7044,
+          "provider_ID": 7564,
+          "quantity": 3
+        },
+        {
+          "product_ID": 7043,
+          "provider_ID": 7564,
+          "quantity": 4
+        },
+        {
+          "product_ID": 7042,
+          "provider_ID": 7564,
+          "quantity": 5
+        }
+      ],
+      "address_id": "24",
+      "payment_method_id": "25",
+      "payment": {
+        "id": 49,
+        "transactions": [
+          {
+            "id": 79,
+            "ref": "PETICION_PAGO|orden:36|cuota:1/1|ENVIADA",
+            "status": true
+          },
+          {
+            "id": 80,
+            "ref": "RESPUESTA_BANCA|orden:36|cuota:1/1|AUTORIZADA",
+            "status": true
+          }
+        ]
+      },
+      "shipment_id": 25,
+      "status": "PASS"
+    },
+    {
+      "case": 2,
+      "name": "Caso 2 - Compra con 6to pago rechazado, devolución y reenvío",
+      "app": "AppMobile",
+      "email": "caso1_1797099093459@utxj.test",
+      "user_id": 7584,
+      "order_id": 37,
+      "cart_id": 20,
+      "item_count": 10,
+      "address_label": "Trabajo",
+      "payment_method_id": "26",
+      "installments": [
+        {
+          "installment": 1,
+          "outcome": "AUTORIZADA",
+          "reason": null,
+          "tx": [
+            {
+              "ref": "PETICION_PAGO|orden:37|cuota:1/6|ENVIADA",
+              "status": true
+            },
+            {
+              "ref": "RESPUESTA_BANCA|orden:37|cuota:1/6|AUTORIZADA",
+              "status": true
+            }
+          ]
+        },
+        {
+          "installment": 2,
+          "outcome": "AUTORIZADA",
+          "reason": null,
+          "tx": [
+            {
+              "ref": "PETICION_PAGO|orden:37|cuota:2/6|ENVIADA",
+              "status": true
+            },
+            {
+              "ref": "RESPUESTA_BANCA|orden:37|cuota:2/6|AUTORIZADA",
+              "status": true
+            }
+          ]
+        },
+        {
+          "installment": 3,
+          "outcome": "AUTORIZADA",
+          "reason": null,
+          "tx": [
+            {
+              "ref": "PETICION_PAGO|orden:37|cuota:3/6|ENVIADA",
+              "status": true
+            },
+            {
+              "ref": "RESPUESTA_BANCA|orden:37|cuota:3/6|AUTORIZADA",
+              "status": true
+            }
+          ]
+        },
+        {
+          "installment": 4,
+          "outcome": "AUTORIZADA",
+          "reason": null,
+          "tx": [
+            {
+              "ref": "PETICION_PAGO|orden:37|cuota:4/6|ENVIADA",
+              "status": true
+            },
+            {
+              "ref": "RESPUESTA_BANCA|orden:37|cuota:4/6|AUTORIZADA",
+              "status": true
+            }
+          ]
+        },
+        {
+          "installment": 5,
+          "outcome": "AUTORIZADA",
+          "reason": null,
+          "tx": [
+            {
+              "ref": "PETICION_PAGO|orden:37|cuota:5/6|ENVIADA",
+              "status": true
+            },
+            {
+              "ref": "RESPUESTA_BANCA|orden:37|cuota:5/6|AUTORIZADA",
+              "status": true
+            }
+          ]
+        },
+        {
+          "installment": 6,
+          "outcome": "RECHAZADA",
+          "reason": "límite excedido de crédito",
+          "tx": [
+            {
+              "ref": "PETICION_PAGO|orden:37|cuota:6/6|ENVIADA",
+              "status": true
+            },
+            {
+              "ref": "RESPUESTA_BANCA|orden:37|cuota:6/6|RECHAZADA|límite excedido de crédito",
+              "status": false
+            }
+          ]
+        }
+      ],
+      "return_id": 6,
+      "reshipment_id": 27,
+      "status": "PASS"
+    },
+    {
+      "case": 3,
+      "name": "Caso 3 - Cancelación parcial, ajuste y reembolso parcial",
+      "app": "AppWeb",
+      "email": "test_common@utxj.test",
+      "user_id": 7527,
+      "order_id": 38,
+      "category_id": null,
+      "items": [
+        {
+          "product_ID": 7046,
+          "provider_ID": 7564,
+          "quantity": 5
+        },
+        {
+          "product_ID": 7045,
+          "provider_ID": 7564,
+          "quantity": 9
+        },
+        {
+          "product_ID": 7044,
+          "provider_ID": 7564,
+          "quantity": 7
+        }
+      ],
+      "address_label": "Casa Papas",
+      "payment_method_id": "27",
+      "cancel": {
+        "cancellation_id": 8,
+        "refund_id": 5,
+        "refund_amount": "4577.29",
+        "new_total": 40193.7
+      },
+      "shipment_id": 28,
+      "status": "PASS"
+    },
+    {
+      "case": 4,
+      "name": "Caso 4 - Mismo proveedor, entrega en punto de recolección",
+      "app": "AppMobile",
+      "email": "test_buyer@utxj.test",
+      "user_id": 7525,
+      "provider_id": "7540",
+      "order_id": 39,
+      "items": [
+        {
+          "product_ID": 7020,
+          "provider_ID": 7540,
+          "quantity": 3
+        },
+        {
+          "product_ID": 7019,
+          "provider_ID": 7540,
+          "quantity": 3
+        },
+        {
+          "product_ID": 7018,
+          "provider_ID": 7540,
+          "quantity": 1
+        }
+      ],
+      "address_label": "Casa",
+      "payment_method_id": "28",
+      "shipment_id": 29,
+      "pickup_point": true,
+      "status": "PASS"
+    },
+    {
+      "case": 5,
+      "name": "Caso 5 - Compra fallida por falta de inventario (cupón reasignado)",
+      "app": "AppWeb",
+      "email": "test_common@utxj.test",
+      "user_id": 7527,
+      "product_ID": 7035,
+      "requested_qty": 4,
+      "available_stock": 2,
+      "order_id": 40,
+      "fulfillment_status": "Canceled",
+      "cancellation_id": 9,
+      "coupon_reassigned": {
+        "code": "GIFT-1797099294311",
+        "reassigned": true,
+        "reason": "Orden cancelada por falta de inventario",
+        "user_id": 7527
+      },
+      "status": "PASS"
+    }
+  ],
+  "finished_at": "2026-12-12T18:14:56.779Z",
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  }
+}

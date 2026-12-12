@@ -31,6 +31,9 @@ api.use('/users', require('./routes/users'));
 api.use('/products', require('./routes/products'));
 api.use('/categories', require('./routes/categories'));
 api.use('/carts', require('./routes/carts'));
+api.use('/addresses', require('./routes/addresses'));
+api.use('/people', require('./routes/people'));
+api.use('/returns', require('./routes/returns'));
 api.use('/orders', require('./routes/orders'));
 api.use('/payments', require('./routes/payments'));
 api.use('/payment-methods', require('./routes/paymentMethods'));
@@ -39,7 +42,6 @@ api.use('/cancellations', require('./routes/cancellations'));
 api.use('/catalog', require('./routes/catalog'));
 api.use('/', require('./routes/nosql'));
 api.use('/', require('./routes/hybrid'));
-api.use('/simulation', require('./routes/simulation'));
 api.use('/logs', require('./routes/logs'));
 
 app.use('/api/v1', api);
@@ -54,3 +56,6 @@ async function start() {
 start().catch((e) => { console.error('Failed to start', e); process.exit(1); });
 
 module.exports = app;
+
+
+
