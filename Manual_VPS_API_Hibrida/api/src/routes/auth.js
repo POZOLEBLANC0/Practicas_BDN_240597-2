@@ -51,6 +51,7 @@ const registerSchema = z.object({
   email: z.string().email(),
   nick: z.string().min(2).max(50),
   password: z.string().min(4).max(100),
+<<<<<<< HEAD
   given_names: z.string().min(1).max(150).default('Nombre'),
   family_names: z.string().min(1).max(150).default('Apellido'),
   courtesy_title: z.string().max(20).optional().nullable(),
@@ -58,19 +59,45 @@ const registerSchema = z.object({
   gender: z.enum(['Hombre','Mujer','Prefiero no decirlo']).optional(),
   country_code: z.string().max(2).optional().nullable(),
   phone: z.string().max(25).optional().nullable(),
+=======
+  role: z.enum(['buyer','common']).optional(),
+  courtesy_title: z.string().max(20).optional(),
+  first_name: z.string().min(1).max(150).optional(),
+  last_name: z.string().min(1).max(150).optional(),
+  phone: z.string().max(25).optional(),
+  birth_date: z.string().date().optional(),
+  gender: z.enum(['Hombre','Mujer','Prefiero no decirlo']).optional(),
+  country_code: z.string().length(2).optional(),
+}).superRefine((body, ctx) => {
+  const hasPersonDetails = body.first_name !== undefined || body.last_name !== undefined ||
+    body.courtesy_title !== undefined || body.phone !== undefined || body.birth_date !== undefined ||
+    body.gender !== undefined || body.country_code !== undefined;
+  if (hasPersonDetails && (!body.first_name || !body.last_name)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'first_name y last_name son requeridos para registrar la persona',
+    });
+  }
+>>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
 });
 
 router.post('/register', asyncHandler(async (req, res) => {
   const body = registerSchema.parse(req.body);
   const hashed = await hashPassword(body.password);
+<<<<<<< HEAD
   const ctx = { requestId: req.requestId, actorId: null, actorRole: 'user_not_registered', clientApp: req.clientApp };
   const result = await withAuditContext(ctx, async (client) => {
+=======
+  const ctx = { requestId: req.requestId, actorId: null, actorRole: 'not_registered' };
+  const { user, person } = await withRequestContext(ctx, async (client) => {
+>>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
     const exists = await client.query('SELECT "ID" FROM tb_users WHERE email=$1 OR nick=$2 LIMIT 1', [body.email, body.nick]);
     if (exists.rows[0]) throw new ApiError(409, 'Email o nick ya existe');
     const ins = await client.query(
       `INSERT INTO tb_users (email, nick, password, status, role) VALUES ($1,$2,$3,true,'common') RETURNING "ID","email","nick","creation_date","status",role`,
       [body.email, body.nick, hashed]
     );
+<<<<<<< HEAD
     const user = ins.rows[0];
     const person = (await client.query(
       `INSERT INTO tb_people ("user_ID","courtesy_title","given_names","family_names","birth_date","gender","country_code","phone","status")
@@ -82,6 +109,21 @@ router.post('/register', asyncHandler(async (req, res) => {
   const role = 'common';
   const token = signToken({ sub: result.user.ID, rol: role, email: result.user.email, nick: result.user.nick });
   res.status(201).json({ token, user: { id: result.user.ID, email: result.user.email, nick: result.user.nick, role }, person: result.person });
+=======
+    let person = null;
+    if (body.first_name) {
+      const personResult = await client.query(
+        `INSERT INTO tb_people ("user_ID", courtesy_title, given_names, family_names, phone, birth_date, gender, country_code)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
+        [ins.rows[0].ID, body.courtesy_title || null, body.first_name, body.last_name, body.phone || null, body.birth_date || null, body.gender || 'Prefiero no decirlo', body.country_code || null]
+      );
+      person = personResult.rows[0];
+    }
+    return { user: ins.rows[0], person };
+  });
+  const token = signToken({ sub: user.ID, rol: role, email: user.email, nick: user.nick });
+  res.status(201).json({ token, user: { ...user, role }, ...(person ? { person } : {}) });
+>>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
 }));
 
 module.exports = router;

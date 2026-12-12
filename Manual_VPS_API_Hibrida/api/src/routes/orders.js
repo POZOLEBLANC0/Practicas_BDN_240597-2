@@ -4,7 +4,11 @@ const { query, withAuditContext } = require('../services/pg');
 const { col } = require('../services/mongo');
 const { asyncHandler, ApiError, parsePagination } = require('../utils/http');
 const { requireAuth, requireRole } = require('../middleware/auth');
+<<<<<<< HEAD
 const { mapFulfillment } = require('../utils/biz');
+=======
+const { createOrder } = require('../services/orderService');
+>>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
 const router = express.Router();
 
 async function canAccessOrder(req, order){
@@ -31,6 +35,7 @@ router.get('/:id', requireAuth, asyncHandler(async (req,res)=>{
   }));
 
 const createSchema = z.object({
+<<<<<<< HEAD
   seller_ID: z.coerce.number().int().optional(), // en este esquema representa el usuario comprador/owner de la orden
   user_id: z.coerce.number().int().optional(),
   cart_id: z.coerce.number().int().optional(),
@@ -48,11 +53,21 @@ const createSchema = z.object({
     unit_price: z.coerce.number().nonnegative().optional(),
     subtotal: z.coerce.number().nonnegative().optional()
   })).optional()
+=======
+  seller_ID: z.coerce.number().int().positive().optional(),
+  shipping_cost: z.coerce.number().nonnegative().optional(),
+  items: z.array(z.object({
+    product_ID: z.coerce.number().int().positive(),
+    provider_ID: z.coerce.number().int().positive(),
+    quantity: z.coerce.number().int().min(1),
+  })).min(1)
+>>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
 });
 
 // POST /api/v1/orders - crea orden desde items o desde carrito; valida inventario real
 router.post('/', requireAuth, requireRole('superadmin','admin','buyer','seller','common','support'), asyncHandler(async (req,res)=>{
   const b=createSchema.parse(req.body);
+<<<<<<< HEAD
   const ctx={requestId:req.requestId, actorId:req.user.sub, actorRole:req.user.role, clientApp:req.clientApp};
   const result = await withAuditContext(ctx, async(client)=>{
     const buyerId = b.user_id || b.seller_ID || req.user.sub;
@@ -137,6 +152,20 @@ router.post('/', requireAuth, requireRole('superadmin','admin','buyer','seller',
 
     return { ...o, items: insertedItems, stock_insufficient: stockInsufficient, insufficient_detail: insufficientDetail, cancellation, coupon_reassigned: couponReassigned };
   });
+=======
+  const ctx={requestId:req.requestId, actorId:req.user.sub, actorRole:req.user.role};
+  const ownerId = ['superadmin','admin'].includes(req.user.role) && b.seller_ID ? b.seller_ID : req.user.sub;
+  const checkout = await withRequestContext(ctx, async(client)=>createOrder(client, {
+    userId:ownerId,
+    items:b.items,
+    shippingCost:b.shipping_cost ?? 0,
+    actorId:req.user.sub,
+  }));
+  const order = checkout.order;
+  if(checkout.inventory_status==='rejected') {
+    return res.status(201).json({ ...checkout, tracking_status:'not_created' });
+  }
+>>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
 
   // Tracking Mongo (best effort)
   try {
@@ -149,10 +178,17 @@ router.post('/', requireAuth, requireRole('superadmin','admin','buyer','seller',
       origen_sql: 'tb_buyer_orders', request_id: req.requestId, actor_id: req.user.sub ?? null, actor_role: req.user.role
     };
     await col('col_shipment_tracking').insertOne(tracking);
+<<<<<<< HEAD
     return res.status(result.stock_insufficient ? 409 : 201).json({ ...result, tracking_status: 'created', tracking });
   } catch (e) {
     console.error('[orders] mongo tracking init failed', e.message);
     return res.status(result.stock_insufficient ? 409 : 201).json({ ...result, tracking_status: 'pending_tracking', request_id: req.requestId });
+=======
+    return res.status(201).json({ ...checkout, tracking_status: 'created', tracking });
+  } catch (e) {
+    console.error('[orders] mongo tracking init failed', e.message);
+    return res.status(202).json({ ...checkout, tracking_status: 'pending_tracking', message: 'Orden creada en SQL; tracking pendiente por fallo en MongoDB', request_id: req.requestId });
+>>>>>>> 8eefd9bca841bca9133b9e7a8be2cbbea1b0642d
   }
   }));
 

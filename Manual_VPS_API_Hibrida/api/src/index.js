@@ -28,6 +28,7 @@ app.use('/docs', require('swagger-ui-express').serve, require('swagger-ui-expres
 const api = express.Router();
 api.use('/auth', require('./routes/auth'));
 api.use('/users', require('./routes/users'));
+api.use('/people', require('./routes/people.routes'));
 api.use('/products', require('./routes/products'));
 api.use('/categories', require('./routes/categories'));
 api.use('/carts', require('./routes/carts'));
@@ -35,6 +36,7 @@ api.use('/addresses', require('./routes/addresses'));
 api.use('/people', require('./routes/people'));
 api.use('/returns', require('./routes/returns'));
 api.use('/orders', require('./routes/orders'));
+api.use('/', require('./routes/purchaseWorkflows'));
 api.use('/payments', require('./routes/payments'));
 api.use('/payment-methods', require('./routes/paymentMethods'));
 api.use('/shipments', require('./routes/shipments'));
