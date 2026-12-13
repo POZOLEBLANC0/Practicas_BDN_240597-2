@@ -49,22 +49,25 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "required": [
+                  "password"
+                ],
                 "properties": {
                   "email": {
                     "type": "string",
-                    "example": "test_superadmin@utxj.test"
+                    "format": "email"
                   },
                   "nick": {
                     "type": "string"
                   },
                   "password": {
-                    "type": "string",
-                    "example": "Test1234!"
+                    "type": "string"
                   }
-                },
-                "required": [
-                  "password"
-                ]
+                }
+              },
+              "example": {
+                "email": "test_superadmin@utxj.test",
+                "password": "Test1234!"
               }
             }
           }
@@ -665,13 +668,24 @@
       "post": {
         "summary": "Crear carrito",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {}
+                "properties": {
+                  "user_ID": {
+                    "type": "integer",
+                    "description": "Solo admin/superadmin puede crearlo para otro usuario"
+                  },
+                  "status": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              },
+              "example": {
+                "user_ID": 7587
               }
             }
           }
@@ -679,8 +693,18 @@
         "responses": {
           "201": {
             "description": "Creado"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
-        }
+        },
+        "description": "Crea (o devuelve, es idempotente por usuario) el carrito abierto del usuario autenticado."
       }
     },
     "/api/v1/carts/{id}": {
@@ -777,13 +801,33 @@
       "post": {
         "summary": "Agregar item",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {}
+                "required": [
+                  "product_ID",
+                  "quantity"
+                ],
+                "properties": {
+                  "product_ID": {
+                    "type": "integer",
+                    "description": "ID del producto (tb_products)"
+                  },
+                  "provider_ID": {
+                    "type": "integer",
+                    "description": "Opcional; si se omite se resuelve desde tbd_products_users_providers"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "example": {
+                "product_ID": 704,
+                "quantity": 2
               }
             }
           }
@@ -791,6 +835,15 @@
         "responses": {
           "201": {
             "description": "Creado"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
         },
         "parameters": [
@@ -803,7 +856,8 @@
             },
             "description": "Parametro de ruta id"
           }
-        ]
+        ],
+        "description": "Agrega un producto al carrito. Si ya existe el mismo producto, suma la cantidad (ON CONFLICT DO UPDATE)."
       }
     },
     "/api/v1/carts/{id}/items/{productId}": {
@@ -919,20 +973,85 @@
       "post": {
         "summary": "Crear pedido + items (hibrido SQL+Mongo tracking)",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "user_id": 1,
-                  "items": [
-                    {
-                      "product_id": 1,
-                      "quantity": 1
+                "description": "Dos modos: (A) desde carrito con cart_id; (B) directo con items[]. Los IDs de item van en MAYUSCULA: product_ID / provider_ID.",
+                "properties": {
+                  "user_id": {
+                    "type": "integer",
+                    "description": "Comprador/owner de la orden (por defecto el usuario del token)"
+                  },
+                  "cart_id": {
+                    "type": "integer",
+                    "description": "Modo A: toma los items del carrito y descuenta stock"
+                  },
+                  "items": {
+                    "type": "array",
+                    "description": "Modo B: items directos sin carrito",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "product_ID",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "product_ID": {
+                          "type": "integer"
+                        },
+                        "provider_ID": {
+                          "type": "integer"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "unit_price": {
+                          "type": "number"
+                        }
+                      }
                     }
-                  ]
+                  },
+                  "shipping_cost": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "address_id": {
+                    "type": "integer"
+                  },
+                  "coupon_code": {
+                    "type": "string"
+                  },
+                  "fulfillment_status": {
+                    "type": "string",
+                    "default": "Pending"
+                  }
+                }
+              },
+              "examples": {
+                "desde_carrito": {
+                  "summary": "Modo A: desde carrito",
+                  "value": {
+                    "user_id": 7587,
+                    "cart_id": 1,
+                    "shipping_cost": 99
+                  }
+                },
+                "items_directos": {
+                  "summary": "Modo B: items directos",
+                  "value": {
+                    "user_id": 7587,
+                    "items": [
+                      {
+                        "product_ID": 704,
+                        "quantity": 2
+                      }
+                    ],
+                    "shipping_cost": 99
+                  }
                 }
               }
             }
@@ -944,8 +1063,18 @@
           },
           "202": {
             "description": "Creado con tracking pendiente"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
-        }
+        },
+        "description": "Crea un pedido. Modo A (recomendado): mandar cart_id. Modo B: mandar items[] con product_ID en mayuscula. Valida stock real y descuenta inventario; si no alcanza responde 409 con stock_insufficient."
       }
     },
     "/api/v1/orders/{id}": {
@@ -973,15 +1102,27 @@
       "patch": {
         "summary": "Cambiar estado de pedido",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "status": "pagado"
+                "required": [
+                  "fulfillment_status"
+                ],
+                "properties": {
+                  "fulfillment_status": {
+                    "type": "string",
+                    "example": "Attended",
+                    "description": "Attended, Pending, Preparing, Sent, Delivered, Canceled, Returned"
+                  },
+                  "status": {
+                    "type": "boolean"
+                  }
                 }
+              },
+              "example": {
+                "fulfillment_status": "Attended"
               }
             }
           }
@@ -989,6 +1130,15 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
         },
         "parameters": [
@@ -1001,7 +1151,8 @@
             },
             "description": "Parametro de ruta id"
           }
-        ]
+        ],
+        "description": "Actualiza el estado de atencion del pedido. Valores aceptados: Pending, Accepted/Atendida, Preparing, Sent, Delivered, Canceled, Returned."
       }
     },
     "/api/v1/payments": {
@@ -1039,13 +1190,66 @@
       "post": {
         "summary": "Crear pago",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {}
+                "required": [
+                  "order_ID"
+                ],
+                "properties": {
+                  "order_ID": {
+                    "type": "integer"
+                  },
+                  "user_payment_method_ID": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "Opcional; por defecto el total del pedido"
+                  },
+                  "payment_type": {
+                    "type": "string",
+                    "enum": [
+                      "single",
+                      "installment",
+                      "cash",
+                      "spei",
+                      "gift_coupon",
+                      "debit",
+                      "credit"
+                    ],
+                    "default": "single"
+                  },
+                  "installments": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60,
+                    "description": "Mensualidades (solo installment)"
+                  },
+                  "installment_number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "force_outcome": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ],
+                    "description": "Solo pruebas: fuerza el resultado bancario"
+                  },
+                  "rejection_reason": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "order_ID": 1,
+                "user_payment_method_ID": 1,
+                "payment_type": "single"
               }
             }
           }
@@ -1053,8 +1257,18 @@
         "responses": {
           "201": {
             "description": "Creado"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
-        }
+        },
+        "description": "Registra el intento de pago. Genera SIEMPRE 2 filas en tb_payment_transaction (peticion + respuesta bancaria). Si la respuesta es AUTORIZADA, promueve al usuario de common a buyer."
       }
     },
     "/api/v1/payments/{id}": {
@@ -1163,13 +1377,56 @@
       "post": {
         "summary": "Crear",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {}
+                "properties": {
+                  "user_ID": {
+                    "type": "integer",
+                    "description": "Opcional; por defecto el usuario del token"
+                  },
+                  "type_code": {
+                    "type": "string",
+                    "enum": [
+                      "DEBIT_CARD",
+                      "CREDIT_CARD",
+                      "DIGITAL_SPIN",
+                      "SPEI",
+                      "CASH",
+                      "GIFT_COUPON"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "example": "VISA"
+                  },
+                  "card_number": {
+                    "type": "string",
+                    "example": "4111111111111111",
+                    "description": "Simulado; solo se guardan los ultimos 4"
+                  },
+                  "clabe": {
+                    "type": "string"
+                  },
+                  "coupon_code": {
+                    "type": "string"
+                  },
+                  "is_default": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "user_ID": 7587,
+                "type_code": "DEBIT_CARD",
+                "label": "Tarjeta Debito",
+                "card_number": "4111111111111111",
+                "provider": "VISA"
               }
             }
           }
@@ -1177,8 +1434,18 @@
         "responses": {
           "201": {
             "description": "Creado"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
-        }
+        },
+        "description": "Crea tipo + metodo base + metodo dependiente del usuario. Para tarjeta usa type_code DEBIT_CARD o CREDIT_CARD."
       }
     },
     "/api/v1/payment-methods/{id}": {
@@ -1287,13 +1554,52 @@
       "post": {
         "summary": "Crear envio",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {}
+                "required": [
+                  "order_ID"
+                ],
+                "properties": {
+                  "order_ID": {
+                    "type": "integer"
+                  },
+                  "address_ID": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "carrier": {
+                    "type": "string",
+                    "example": "DHL"
+                  },
+                  "tracking_number": {
+                    "type": "string"
+                  },
+                  "delivery_type": {
+                    "type": "string",
+                    "enum": [
+                      "home",
+                      "pickup_point",
+                      "reshipment"
+                    ]
+                  },
+                  "delivered": {
+                    "type": "boolean"
+                  },
+                  "delivery_notes": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "order_ID": 1,
+                "address_ID": 1,
+                "carrier": "DHL",
+                "delivery_type": "home",
+                "delivered": true,
+                "delivery_notes": "Entregado en casa"
               }
             }
           }
@@ -1301,8 +1607,18 @@
         "responses": {
           "201": {
             "description": "Creado"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
-        }
+        },
+        "description": "Crea el envio del pedido. Si delivered=true marca el pedido como Delivered y actualiza tracking (Mongo)."
       }
     },
     "/api/v1/shipments/{id}": {
@@ -2291,20 +2607,76 @@
       "post": {
         "summary": "Crear domicilio (tb_user_addresses + tbd_address_components + Mongo)",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "address_label": "Casa",
-                  "calle": "Av 1",
-                  "ciudad": "Xicotepec",
-                  "estado": "Puebla",
-                  "cp": "73080",
-                  "pais": "MX"
+                "required": [
+                  "address_label"
+                ],
+                "properties": {
+                  "user_ID": {
+                    "type": "integer"
+                  },
+                  "address_label": {
+                    "type": "string",
+                    "example": "Casa"
+                  },
+                  "recipient_name": {
+                    "type": "string"
+                  },
+                  "recipient_phone": {
+                    "type": "string"
+                  },
+                  "delivery_instructions": {
+                    "type": "string"
+                  },
+                  "is_default": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "calle": {
+                    "type": "string"
+                  },
+                  "numero_exterior": {
+                    "type": "string"
+                  },
+                  "numero_interior": {
+                    "type": "string"
+                  },
+                  "colonia": {
+                    "type": "string"
+                  },
+                  "ciudad": {
+                    "type": "string"
+                  },
+                  "estado": {
+                    "type": "string"
+                  },
+                  "cp": {
+                    "type": "string"
+                  },
+                  "pais": {
+                    "type": "string",
+                    "example": "MX"
+                  },
+                  "referencias": {
+                    "type": "string"
+                  }
                 }
+              },
+              "example": {
+                "user_ID": 7587,
+                "address_label": "Casa",
+                "recipient_name": "Caso Uno",
+                "recipient_phone": "7640000001",
+                "calle": "Calle 1",
+                "ciudad": "Xicotepec",
+                "estado": "Puebla",
+                "cp": "73080",
+                "pais": "MX",
+                "is_default": true
               }
             }
           }
@@ -2312,8 +2684,18 @@
         "responses": {
           "201": {
             "description": "Creado"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
-        }
+        },
+        "description": "Crea domicilio (tb_user_addresses + tbd_address_components). Acepta campos tipo Mongo: calle, ciudad, estado, cp, pais."
       }
     },
     "/api/v1/addresses/{id}": {
@@ -2518,21 +2900,48 @@
       "post": {
         "summary": "Cancelaci?n parcial de items + rec?lculo + reembolso",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "reason": "Cancelaci?n parcial",
-                  "items": [
-                    {
-                      "product_ID": 1,
-                      "quantity": 1
+                "required": [
+                  "items"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "product_ID",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "product_ID": {
+                          "type": "integer"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
                     }
-                  ]
+                  }
                 }
+              },
+              "example": {
+                "reason": "Producto danado",
+                "items": [
+                  {
+                    "product_ID": 704,
+                    "quantity": 1
+                  }
+                ]
               }
             }
           }
@@ -2540,6 +2949,15 @@
         "responses": {
           "201": {
             "description": "Cancelaci?n/reembolso creado"
+          },
+          "401": {
+            "description": "Token faltante o invalido"
+          },
+          "403": {
+            "description": "Sin permisos para la accion"
+          },
+          "422": {
+            "description": "Datos invalidos (validacion Zod)"
           }
         },
         "parameters": [
@@ -2552,7 +2970,8 @@
             },
             "description": "Parametro de ruta id"
           }
-        ]
+        ],
+        "description": "Cancelacion parcial de items: repone stock, recalcula totales y registra reembolso parcial en tb_order_cancellations."
       }
     },
     "/api/v1/returns": {
