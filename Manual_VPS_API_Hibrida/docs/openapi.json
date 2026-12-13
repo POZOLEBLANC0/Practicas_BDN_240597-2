@@ -98,41 +98,48 @@
                   "email": {
                     "type": "string",
                     "format": "email",
+                    "description": "Correo unico del usuario",
                     "example": "caso1.demo@utxj.test"
                   },
                   "nick": {
                     "type": "string",
                     "minLength": 2,
                     "maxLength": 50,
+                    "description": "Apodo unico",
                     "example": "caso1demo"
                   },
                   "password": {
                     "type": "string",
                     "minLength": 4,
                     "maxLength": 100,
+                    "description": "Contrasena (min 4)",
                     "example": "Test1234!"
                   },
                   "given_names": {
                     "type": "string",
                     "maxLength": 150,
                     "default": "Nombre",
+                    "description": "Nombres (tb_people.given_names)",
                     "example": "Caso"
                   },
                   "family_names": {
                     "type": "string",
                     "maxLength": 150,
                     "default": "Apellido",
+                    "description": "Apellidos (tb_people.family_names)",
                     "example": "Uno"
                   },
                   "courtesy_title": {
                     "type": "string",
                     "maxLength": 20,
                     "nullable": true,
+                    "description": "Titulo de cortesia (tb_people.courtesy_title): Sr., Sra., Dr., Lic.",
                     "example": "Sr."
                   },
                   "birth_date": {
                     "type": "string",
                     "nullable": true,
+                    "description": "Fecha de nacimiento YYYY-MM-DD (tb_people.birth_date)",
                     "example": "2000-01-15"
                   },
                   "gender": {
@@ -142,18 +149,22 @@
                       "Mujer",
                       "Prefiero no decirlo"
                     ],
+                    "description": "Genero (tb_people.gender)",
                     "example": "Hombre"
                   },
                   "country_code": {
                     "type": "string",
+                    "minLength": 2,
                     "maxLength": 2,
                     "nullable": true,
+                    "description": "Nacionalidad ISO 3166-1 alpha-2, 2 letras (tb_people.country_code): MX, US, CA",
                     "example": "MX"
                   },
                   "phone": {
                     "type": "string",
                     "maxLength": 25,
                     "nullable": true,
+                    "description": "Telefono de contacto (tb_people.phone)",
                     "example": "7640000001"
                   }
                 }
@@ -164,7 +175,11 @@
                 "password": "Test1234!",
                 "given_names": "Caso",
                 "family_names": "Uno",
-                "gender": "Hombre"
+                "courtesy_title": "Sr.",
+                "birth_date": "2000-01-15",
+                "gender": "Hombre",
+                "country_code": "MX",
+                "phone": "7640000001"
               }
             }
           }
