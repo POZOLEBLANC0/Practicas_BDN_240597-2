@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const { z } = require('zod');
 const { ObjectId } = require('mongodb');
 const { query } = require('../services/pg');
@@ -11,7 +11,7 @@ const router = express.Router();
 async function ensureUser(uid){ const r=await query('SELECT "ID" FROM tb_users WHERE "ID"=$1',[uid]); if(!r.rows[0]) throw new ApiError(404,'Usuario no encontrado'); return r.rows[0]; }
 async function ensureProduct(pid){ const r=await query('SELECT "ID" FROM tb_products WHERE "ID"=$1',[pid]); if(!r.rows[0]) throw new ApiError(404,'Producto no encontrado'); return r.rows[0]; }
 async function ensureOrder(oid){ const r=await query('SELECT "ID","seller_ID" FROM tb_buyer_orders WHERE "ID"=$1',[oid]); if(!r.rows[0]) throw new ApiError(404,'Pedido no encontrado'); return r.rows[0]; }
-function oid(id){ try { return new ObjectId(String(id)); } catch { throw new ApiError(400,'ID inválido'); } }
+function oid(id){ try { return new ObjectId(String(id)); } catch { throw new ApiError(400,'ID invÃ¡lido'); } }
 function canSelfOr(req, uid, roles){ if(roles.includes(req.user.role)) return true; if(String(req.user.sub)===String(uid)) return true; throw new ApiError(403,'No tienes permisos'); }
 
 // ---- Addresses (col_users_adress) ----
@@ -55,7 +55,7 @@ router.get('/users/:uid/addresses/:id', requireAuth, asyncHandler(async (req,res
   await ensureUser(req.params.uid);
   canSelfOr(req, req.params.uid, ['superadmin','admin','support']);
   const doc=await col('col_users_adress').findOne({_id:oid(req.params.id), id_user:Number(req.params.uid)});
-  if(!doc) throw new ApiError(404,'Dirección no encontrada');
+  if(!doc) throw new ApiError(404,'DirecciÃ³n no encontrada');
   res.json(doc);
 }));
 
@@ -68,7 +68,7 @@ router.patch('/users/:uid/addresses/:id', requireAuth, asyncHandler(async (req,r
   if(!Object.keys(set).length) throw new ApiError(400,'Sin campos');
   set.fecha_actualizacion=new Date();
   const r=await col('col_users_adress').findOneAndUpdate({_id:oid(req.params.id), id_user:Number(req.params.uid)}, {$set:set}, {returnDocument:'after'});
-  if(!r) throw new ApiError(404,'Dirección no encontrada');
+  if(!r) throw new ApiError(404,'DirecciÃ³n no encontrada');
   res.json(r);
 }));
 
@@ -76,7 +76,7 @@ router.delete('/users/:uid/addresses/:id', requireAuth, asyncHandler(async (req,
   await ensureUser(req.params.uid);
   canSelfOr(req, req.params.uid, ['superadmin','admin']);
   const r=await col('col_users_adress').deleteOne({_id:oid(req.params.id), id_user:Number(req.params.uid)});
-  if(!r.deletedCount) throw new ApiError(404,'Dirección no encontrada');
+  if(!r.deletedCount) throw new ApiError(404,'DirecciÃ³n no encontrada');
   res.status(204).send();
 }));
 
@@ -105,9 +105,24 @@ router.post('/products/:pid/reviews', requireAuth, asyncHandler(async (req,res)=
   await ensureProduct(req.params.pid);
   const b=reviewSchema.parse(req.body);
   await ensureUser(b.id_user);
-  if(!['superadmin','admin','support'].includes(req.user.role) && String(req.user.sub)!==String(b.id_user)) throw new ApiError(403,'Solo puedes crear reseñas propias');
+  if(!['superadmin','admin','support'].includes(req.user.role) && String(req.user.sub)!==String(b.id_user)) throw new ApiError(403,'Solo puedes crear resenas propias');
+  // Validar compra y entrega para buyer/common_user
+  if (!['superadmin','admin','support'].includes(req.user.role)) {
+    const bought = await query(
+      `SELECT o."ID" FROM tb_buyer_orders o JOIN tbd_order_items oi ON oi."seller_order_ID"=o."ID"
+       WHERE o."seller_ID"=$1 AND oi."product_ID"=$2 ORDER BY o."ID" DESC LIMIT 10`,
+      [b.id_user, req.params.pid]
+    );
+    if (!bought.rows.length) throw new ApiError(403, 'Solo puedes resenar productos que hayas comprado');
+    const delivered = await query(
+      `SELECT o."ID" FROM tb_buyer_orders o JOIN tbd_order_items oi ON oi."seller_order_ID"=o."ID"
+       WHERE o."seller_ID"=$1 AND oi."product_ID"=$2 AND LOWER(o."fulfillment_status")='delivered' LIMIT 1`,
+      [b.id_user, req.params.pid]
+    );
+    if (!delivered.rows.length) throw new ApiError(409, 'Solo puedes resenar productos que ya hayas recibido (pedido entregado)');
+  }
   const now=new Date();
-  const doc={id_product:Number(req.params.pid), id_user:Number(b.id_user), id_people:Number(b.id_people), titulo:b.titulo||'Reseña', rating:b.rating, comentario:b.comentario, estado_moderacion:b.estado_moderacion||'pendiente', fecha:now, activo:b.activo??true, origen_sql:b.origen_sql||'tb_products'};
+  const doc={id_product:Number(req.params.pid), id_user:Number(b.id_user), id_people:Number(b.id_people), titulo:b.titulo||'Resena', rating:b.rating, comentario:b.comentario, estado_moderacion:b.estado_moderacion||'pendiente', fecha:now, activo:b.activo??true, origen_sql:b.origen_sql||'tb_products'};
   const r=await col('col_products_reviews').insertOne(doc);
   res.status(201).json({_id:r.insertedId,...doc});
 }));
@@ -115,14 +130,14 @@ router.post('/products/:pid/reviews', requireAuth, asyncHandler(async (req,res)=
 router.get('/products/:pid/reviews/:id', asyncHandler(async (req,res)=>{
   await ensureProduct(req.params.pid);
   const doc=await col('col_products_reviews').findOne({_id:oid(req.params.id), id_product:Number(req.params.pid)});
-  if(!doc) throw new ApiError(404,'Reseña no encontrada'); res.json(doc);
+  if(!doc) throw new ApiError(404,'ReseÃ±a no encontrada'); res.json(doc);
 }));
 
 router.patch('/products/:pid/reviews/:id', requireAuth, asyncHandler(async (req,res)=>{
   await ensureProduct(req.params.pid);
   const cur=await col('col_products_reviews').findOne({_id:oid(req.params.id), id_product:Number(req.params.pid)});
-  if(!cur) throw new ApiError(404,'Reseña no encontrada');
-  if(!['superadmin','admin','support'].includes(req.user.role) && String(req.user.sub)!==String(cur.id_user)) throw new ApiError(403,'Solo puedes editar tus reseñas');
+  if(!cur) throw new ApiError(404,'ReseÃ±a no encontrada');
+  if(!['superadmin','admin','support'].includes(req.user.role) && String(req.user.sub)!==String(cur.id_user)) throw new ApiError(403,'Solo puedes editar tus reseÃ±as');
   const allowed=['titulo','rating','comentario','estado_moderacion','activo']; const set={};
   for(const k of allowed) if(req.body[k]!==undefined) set[k]=req.body[k];
   if(set.rating!==undefined){ const n=Number(set.rating); if(!(n>=1&&n<=5)) throw new ApiError(422,'rating debe ser 1-5'); set.rating=n; }
@@ -134,8 +149,8 @@ router.patch('/products/:pid/reviews/:id', requireAuth, asyncHandler(async (req,
 router.delete('/products/:pid/reviews/:id', requireAuth, asyncHandler(async (req,res)=>{
   await ensureProduct(req.params.pid);
   const cur=await col('col_products_reviews').findOne({_id:oid(req.params.id), id_product:Number(req.params.pid)});
-  if(!cur) throw new ApiError(404,'Reseña no encontrada');
-  if(!['superadmin','admin'].includes(req.user.role) && String(req.user.sub)!==String(cur.id_user)) throw new ApiError(403,'Solo puedes eliminar tus reseñas');
+  if(!cur) throw new ApiError(404,'ReseÃ±a no encontrada');
+  if(!['superadmin','admin'].includes(req.user.role) && String(req.user.sub)!==String(cur.id_user)) throw new ApiError(403,'Solo puedes eliminar tus reseÃ±as');
   await col('col_products_reviews').deleteOne({_id:cur._id});
   res.status(204).send();
 }));
@@ -195,3 +210,4 @@ router.delete('/orders/:oid/tracking/:id', requireAuth, requireRole('superadmin'
 }));
 
 module.exports = router;
+

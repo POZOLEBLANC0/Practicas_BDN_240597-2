@@ -1,9 +1,9 @@
 module.exports = {
   "openapi": "3.0.3",
   "info": {
-    "title": "UTXJ E-Commerce Hybrid API",
+    "title": "UTXJ E-commerce Hybrid API - Proyecto Integrador (Guia de Video)",
     "version": "1.0.0",
-    "description": "API REST hibrida SQL (PostgreSQL) + NoSQL (MongoDB) con auditoria correlacionada por request_id."
+    "description": "API REST hibrida PostgreSQL + MongoDB. Flujo demo ejecutable 100% desde Swagger UI. Roles: superadmin, admin, support, seller, buyer, common_user, user_not_registered. Credenciales de prueba: test_superadmin@utxj.test / Test1234!, test_admin@utxj.test / Test1234!, test_support@utxj.test / Test1234!, test_seller@utxj.test / Test1234!, test_buyer@utxj.test / Test1234!, test_common@utxj.test / Test1234!. Header X-Client-App: web|mobile."
   },
   "servers": [
     {
@@ -41,7 +41,7 @@ module.exports = {
     },
     "/api/v1/auth/login": {
       "post": {
-        "summary": "Login",
+        "summary": "Login (obtiene JWT)",
         "security": [],
         "requestBody": {
           "required": true,
@@ -79,12 +79,15 @@ module.exports = {
           "401": {
             "description": "Credenciales invalidas"
           }
-        }
+        },
+        "tags": [
+          "01 Auth & Users"
+        ]
       }
     },
     "/api/v1/auth/register": {
       "post": {
-        "summary": "Registro de usuario (rol inicial: common)",
+        "summary": "Actividad 04 - Registro de nuevo usuario (atomico)",
         "security": [],
         "requestBody": {
           "required": true,
@@ -101,48 +104,32 @@ module.exports = {
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "description": "Correo unico del usuario",
-                    "example": "caso1.demo@utxj.test"
+                    "example": "nuevo.demo@utxj.test"
                   },
                   "nick": {
                     "type": "string",
-                    "minLength": 2,
-                    "maxLength": 50,
-                    "description": "Apodo unico",
-                    "example": "caso1demo"
+                    "example": "nuevodemo"
                   },
                   "password": {
                     "type": "string",
-                    "minLength": 4,
-                    "maxLength": 100,
-                    "description": "Contrasena (min 4)",
                     "example": "Test1234!"
                   },
                   "given_names": {
                     "type": "string",
-                    "maxLength": 150,
-                    "default": "Nombre",
-                    "description": "Nombres (tb_people.given_names)",
-                    "example": "Caso"
+                    "example": "Nuevo"
                   },
                   "family_names": {
                     "type": "string",
-                    "maxLength": 150,
-                    "default": "Apellido",
-                    "description": "Apellidos (tb_people.family_names)",
-                    "example": "Uno"
+                    "example": "Demo"
                   },
                   "courtesy_title": {
                     "type": "string",
-                    "maxLength": 20,
                     "nullable": true,
-                    "description": "Titulo de cortesia (tb_people.courtesy_title): Sr., Sra., Dr., Lic.",
                     "example": "Sr."
                   },
                   "birth_date": {
                     "type": "string",
                     "nullable": true,
-                    "description": "Fecha de nacimiento YYYY-MM-DD (tb_people.birth_date)",
                     "example": "2000-01-15"
                   },
                   "gender": {
@@ -152,32 +139,27 @@ module.exports = {
                       "Mujer",
                       "Prefiero no decirlo"
                     ],
-                    "description": "Genero (tb_people.gender)",
                     "example": "Hombre"
                   },
                   "country_code": {
                     "type": "string",
-                    "minLength": 2,
-                    "maxLength": 2,
                     "nullable": true,
-                    "description": "Nacionalidad ISO 3166-1 alpha-2, 2 letras (tb_people.country_code): MX, US, CA",
-                    "example": "MX"
+                    "example": "MX",
+                    "description": "Nacionalidad ISO 3166-1 alpha-2 (2 letras)"
                   },
                   "phone": {
                     "type": "string",
-                    "maxLength": 25,
                     "nullable": true,
-                    "description": "Telefono de contacto (tb_people.phone)",
                     "example": "7640000001"
                   }
                 }
               },
               "example": {
-                "email": "caso1.demo@utxj.test",
-                "nick": "caso1demo",
+                "email": "nuevo.demo@utxj.test",
+                "nick": "nuevodemo",
                 "password": "Test1234!",
-                "given_names": "Caso",
-                "family_names": "Uno",
+                "given_names": "Nuevo",
+                "family_names": "Demo",
                 "courtesy_title": "Sr.",
                 "birth_date": "2000-01-15",
                 "gender": "Hombre",
@@ -189,18 +171,24 @@ module.exports = {
         },
         "responses": {
           "201": {
-            "description": "Creado"
+            "description": "Usuario creado (tb_users + tb_people) con rol common_user"
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Email o nick ya existe"
+          },
+          "422": {
+            "description": "Datos invalidos"
           }
         },
-        "description": "El campo role se ignora: todo usuario nuevo se crea con rol common y sube a buyer con su primer pago autorizado."
+        "description": "Endpoint publico (rol inicial user_not_registered). Crea en una sola transaccion: tb_users (credenciales) + tb_people (datos personales), asigna rol inicial common_user y vincula ambos por user_ID. Devuelve JWT.",
+        "tags": [
+          "01 Auth & Users"
+        ]
       }
     },
     "/api/v1/auth/me": {
       "get": {
-        "summary": "Perfil autenticado",
+        "summary": "Perfil del usuario autenticado (rol actual)",
         "responses": {
           "200": {
             "description": "OK"
@@ -208,7 +196,10 @@ module.exports = {
           "401": {
             "description": "No auth"
           }
-        }
+        },
+        "tags": [
+          "01 Auth & Users"
+        ]
       }
     },
     "/api/v1/users": {
@@ -340,7 +331,7 @@ module.exports = {
     },
     "/api/v1/products": {
       "get": {
-        "summary": "Listar productos (filtros categoria/precio/vendedor/q)",
+        "summary": "Listar productos del catalogo",
         "security": [],
         "parameters": [
           {
@@ -409,7 +400,10 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "02 Products"
+        ]
       },
       "post": {
         "summary": "Crear producto",
@@ -434,7 +428,7 @@ module.exports = {
     },
     "/api/v1/products/{id}": {
       "get": {
-        "summary": "Obtener producto",
+        "summary": "Detalle de producto",
         "security": [],
         "responses": {
           "200": {
@@ -454,6 +448,9 @@ module.exports = {
             },
             "description": "Parametro de ruta id"
           }
+        ],
+        "tags": [
+          "02 Products"
         ]
       },
       "patch": {
@@ -663,10 +660,13 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "03 Carts"
+        ]
       },
       "post": {
-        "summary": "Crear carrito",
+        "summary": "Actividad 05 - Crear carrito con 2 productos (una sola peticion)",
         "requestBody": {
           "required": true,
           "content": {
@@ -676,40 +676,76 @@ module.exports = {
                 "properties": {
                   "user_ID": {
                     "type": "integer",
-                    "description": "Solo admin/superadmin puede crearlo para otro usuario"
+                    "example": 1,
+                    "description": "Opcional; admin puede crear para otro usuario"
                   },
                   "status": {
                     "type": "boolean",
                     "default": true
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "description": "Productos a agregar en la misma peticion",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "product_ID",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "product_ID": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "example": 2
+                        }
+                      }
+                    }
                   }
                 }
               },
               "example": {
-                "user_ID": 7587
+                "items": [
+                  {
+                    "product_ID": 1,
+                    "quantity": 2
+                  },
+                  {
+                    "product_ID": 2,
+                    "quantity": 1
+                  }
+                ]
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Creado"
+            "description": "Carrito creado con items"
           },
           "401": {
-            "description": "Token faltante o invalido"
+            "description": "No autenticado"
           },
           "403": {
-            "description": "Sin permisos para la accion"
+            "description": "Sin permisos"
           },
           "422": {
-            "description": "Datos invalidos (validacion Zod)"
+            "description": "Datos invalidos"
           }
         },
-        "description": "Crea (o devuelve, es idempotente por usuario) el carrito abierto del usuario autenticado."
+        "description": "Crea carrito (tb_carts) para el usuario autenticado e incorpora 2+ productos existentes del catalogo con cantidades (tbd_carts_items) en la misma peticion. Idempotente por usuario.",
+        "tags": [
+          "03 Carts"
+        ]
       }
     },
     "/api/v1/carts/{id}": {
       "get": {
-        "summary": "Detalle carrito",
+        "summary": "Ver carrito con items",
         "responses": {
           "200": {
             "description": "OK"
@@ -725,6 +761,9 @@ module.exports = {
             },
             "description": "Parametro de ruta id"
           }
+        ],
+        "tags": [
+          "03 Carts"
         ]
       },
       "patch": {
@@ -799,7 +838,7 @@ module.exports = {
         ]
       },
       "post": {
-        "summary": "Agregar item",
+        "summary": "Agregar item al carrito (alternativa paso a paso)",
         "requestBody": {
           "required": true,
           "content": {
@@ -813,37 +852,25 @@ module.exports = {
                 "properties": {
                   "product_ID": {
                     "type": "integer",
-                    "description": "ID del producto (tb_products)"
-                  },
-                  "provider_ID": {
-                    "type": "integer",
-                    "description": "Opcional; si se omite se resuelve desde tbd_products_users_providers"
+                    "example": 1
                   },
                   "quantity": {
                     "type": "integer",
-                    "minimum": 1
+                    "minimum": 1,
+                    "example": 1
                   }
                 }
               },
               "example": {
-                "product_ID": 704,
-                "quantity": 2
+                "product_ID": 1,
+                "quantity": 1
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Creado"
-          },
-          "401": {
-            "description": "Token faltante o invalido"
-          },
-          "403": {
-            "description": "Sin permisos para la accion"
-          },
-          "422": {
-            "description": "Datos invalidos (validacion Zod)"
+            "description": "Item agregado"
           }
         },
         "parameters": [
@@ -857,7 +884,10 @@ module.exports = {
             "description": "Parametro de ruta id"
           }
         ],
-        "description": "Agrega un producto al carrito. Si ya existe el mismo producto, suma la cantidad (ON CONFLICT DO UPDATE)."
+        "description": "Agrega un producto al carrito. Si ya existe el mismo producto, suma la cantidad (ON CONFLICT DO UPDATE).",
+        "tags": [
+          "03 Carts"
+        ]
       }
     },
     "/api/v1/carts/{id}/items/{productId}": {
@@ -940,7 +970,7 @@ module.exports = {
     },
     "/api/v1/orders": {
       "get": {
-        "summary": "Listar pedidos",
+        "summary": "Listar ordenes",
         "parameters": [
           {
             "name": "page",
@@ -968,29 +998,34 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "05 Orders"
+        ]
       },
       "post": {
-        "summary": "Crear pedido + items (hibrido SQL+Mongo tracking)",
+        "summary": "Actividad 09 - Convertir carrito en orden de compra",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Dos modos: (A) desde carrito con cart_id; (B) directo con items[]. Los IDs de item van en MAYUSCULA: product_ID / provider_ID.",
                 "properties": {
-                  "user_id": {
-                    "type": "integer",
-                    "description": "Comprador/owner de la orden (por defecto el usuario del token)"
-                  },
                   "cart_id": {
                     "type": "integer",
-                    "description": "Modo A: toma los items del carrito y descuenta stock"
+                    "example": 1
+                  },
+                  "user_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "shipping_cost": {
+                    "type": "number",
+                    "example": 99
                   },
                   "items": {
                     "type": "array",
-                    "description": "Modo B: items directos sin carrito",
                     "items": {
                       "type": "object",
                       "required": [
@@ -1001,53 +1036,36 @@ module.exports = {
                         "product_ID": {
                           "type": "integer"
                         },
-                        "provider_ID": {
-                          "type": "integer"
-                        },
                         "quantity": {
                           "type": "integer",
                           "minimum": 1
-                        },
-                        "unit_price": {
-                          "type": "number"
                         }
                       }
                     }
-                  },
-                  "shipping_cost": {
-                    "type": "number",
-                    "minimum": 0,
-                    "default": 0
-                  },
-                  "address_id": {
-                    "type": "integer"
-                  },
-                  "coupon_code": {
-                    "type": "string"
-                  },
-                  "fulfillment_status": {
-                    "type": "string",
-                    "default": "Pending"
                   }
                 }
               },
               "examples": {
                 "desde_carrito": {
-                  "summary": "Modo A: desde carrito",
+                  "summary": "Desde carrito (recomendado)",
                   "value": {
-                    "user_id": 7587,
+                    "user_id": 1,
                     "cart_id": 1,
                     "shipping_cost": 99
                   }
                 },
                 "items_directos": {
-                  "summary": "Modo B: items directos",
+                  "summary": "Items directos",
                   "value": {
-                    "user_id": 7587,
+                    "user_id": 1,
                     "items": [
                       {
-                        "product_ID": 704,
+                        "product_ID": 1,
                         "quantity": 2
+                      },
+                      {
+                        "product_ID": 2,
+                        "quantity": 1
                       }
                     ],
                     "shipping_cost": 99
@@ -1059,27 +1077,21 @@ module.exports = {
         },
         "responses": {
           "201": {
-            "description": "Creado"
+            "description": "Orden creada (tb_buyer_orders + tbd_order_items)"
           },
-          "202": {
-            "description": "Creado con tracking pendiente"
-          },
-          "401": {
-            "description": "Token faltante o invalido"
-          },
-          "403": {
-            "description": "Sin permisos para la accion"
-          },
-          "422": {
-            "description": "Datos invalidos (validacion Zod)"
+          "409": {
+            "description": "Inventario insuficiente"
           }
         },
-        "description": "Crea un pedido. Modo A (recomendado): mandar cart_id. Modo B: mandar items[] con product_ID en mayuscula. Valida stock real y descuenta inventario; si no alcanza responde 409 con stock_insufficient."
+        "description": "Convierte carrito pagado en orden de compra. Crea tb_buyer_orders y tbd_order_items con productos, cantidades, importes calculados y FKs integras. Acepta cart_id (recomendado) o items[].",
+        "tags": [
+          "05 Orders"
+        ]
       }
     },
     "/api/v1/orders/{id}": {
       "get": {
-        "summary": "Detalle pedido",
+        "summary": "Detalle de orden con items",
         "responses": {
           "200": {
             "description": "OK"
@@ -1095,12 +1107,15 @@ module.exports = {
             },
             "description": "Parametro de ruta id"
           }
+        ],
+        "tags": [
+          "05 Orders"
         ]
       }
     },
     "/api/v1/orders/{id}/status": {
       "patch": {
-        "summary": "Cambiar estado de pedido",
+        "summary": "Actualizar estado de orden",
         "requestBody": {
           "required": true,
           "content": {
@@ -1152,7 +1167,10 @@ module.exports = {
             "description": "Parametro de ruta id"
           }
         ],
-        "description": "Actualiza el estado de atencion del pedido. Valores aceptados: Pending, Accepted/Atendida, Preparing, Sent, Delivered, Canceled, Returned."
+        "description": "Actualiza el estado de atencion del pedido. Valores aceptados: Pending, Accepted/Atendida, Preparing, Sent, Delivered, Canceled, Returned.",
+        "tags": [
+          "05 Orders"
+        ]
       }
     },
     "/api/v1/payments": {
@@ -1185,30 +1203,37 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "04 Payment Methods & Transactions"
+        ]
       },
       "post": {
-        "summary": "Crear pago",
+        "summary": "Actividad 07 - Realizar pago (estado inicial pendiente)",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "order_ID"
-                ],
                 "properties": {
+                  "cart_id": {
+                    "type": "integer",
+                    "example": 1,
+                    "description": "Carrito a pagar (flujo guia)"
+                  },
                   "order_ID": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 1,
+                    "description": "Orden (flujo legado/compatibilidad)"
                   },
                   "user_payment_method_ID": {
                     "type": "integer",
-                    "nullable": true
+                    "example": 1
                   },
                   "amount": {
                     "type": "number",
-                    "description": "Opcional; por defecto el total del pedido"
+                    "example": 999.99
                   },
                   "payment_type": {
                     "type": "string",
@@ -1221,33 +1246,12 @@ module.exports = {
                       "debit",
                       "credit"
                     ],
-                    "default": "single"
-                  },
-                  "installments": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 60,
-                    "description": "Mensualidades (solo installment)"
-                  },
-                  "installment_number": {
-                    "type": "integer",
-                    "minimum": 1
-                  },
-                  "force_outcome": {
-                    "type": "string",
-                    "enum": [
-                      "approved",
-                      "rejected"
-                    ],
-                    "description": "Solo pruebas: fuerza el resultado bancario"
-                  },
-                  "rejection_reason": {
-                    "type": "string"
+                    "example": "single"
                   }
                 }
               },
               "example": {
-                "order_ID": 1,
+                "cart_id": 1,
                 "user_payment_method_ID": 1,
                 "payment_type": "single"
               }
@@ -1256,24 +1260,18 @@ module.exports = {
         },
         "responses": {
           "201": {
-            "description": "Creado"
-          },
-          "401": {
-            "description": "Token faltante o invalido"
-          },
-          "403": {
-            "description": "Sin permisos para la accion"
-          },
-          "422": {
-            "description": "Datos invalidos (validacion Zod)"
+            "description": "Pago creado en estado pendiente de autorizacion"
           }
         },
-        "description": "Registra el intento de pago. Genera SIEMPRE 2 filas en tb_payment_transaction (peticion + respuesta bancaria). Si la respuesta es AUTORIZADA, promueve al usuario de common a buyer."
+        "description": "Genera pago vinculado a carrito y metodo de pago. Guarda registro inicial en tb_payment_transaction con estado Pendiente de autorizacion. (Compatibilidad: tambien acepta order_ID para flujo legado).",
+        "tags": [
+          "04 Payment Methods & Transactions"
+        ]
       }
     },
     "/api/v1/payments/{id}": {
       "get": {
-        "summary": "Detalle pago",
+        "summary": "Detalle de pago con transacciones",
         "responses": {
           "200": {
             "description": "OK"
@@ -1289,6 +1287,9 @@ module.exports = {
             },
             "description": "Parametro de ruta id"
           }
+        ],
+        "tags": [
+          "04 Payment Methods & Transactions"
         ]
       },
       "patch": {
@@ -1372,10 +1373,13 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "04 Payment Methods & Transactions"
+        ]
       },
       "post": {
-        "summary": "Crear",
+        "summary": "Actividad 06 - Registrar metodo de pago simulado",
         "requestBody": {
           "required": true,
           "content": {
@@ -1385,7 +1389,7 @@ module.exports = {
                 "properties": {
                   "user_ID": {
                     "type": "integer",
-                    "description": "Opcional; por defecto el usuario del token"
+                    "description": "Opcional (por defecto usuario autenticado)"
                   },
                   "type_code": {
                     "type": "string",
@@ -1396,56 +1400,46 @@ module.exports = {
                       "SPEI",
                       "CASH",
                       "GIFT_COUPON"
-                    ]
+                    ],
+                    "example": "DEBIT_CARD"
                   },
                   "label": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Tarjeta Debito Personal"
+                  },
+                  "card_number": {
+                    "type": "string",
+                    "example": "4111111111111111"
                   },
                   "provider": {
                     "type": "string",
                     "example": "VISA"
                   },
-                  "card_number": {
-                    "type": "string",
-                    "example": "4111111111111111",
-                    "description": "Simulado; solo se guardan los ultimos 4"
-                  },
-                  "clabe": {
-                    "type": "string"
-                  },
-                  "coupon_code": {
-                    "type": "string"
-                  },
                   "is_default": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "example": true
                   }
                 }
               },
               "example": {
-                "user_ID": 7587,
                 "type_code": "DEBIT_CARD",
-                "label": "Tarjeta Debito",
+                "label": "Tarjeta Debito Personal",
                 "card_number": "4111111111111111",
-                "provider": "VISA"
+                "provider": "VISA",
+                "is_default": true
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Creado"
-          },
-          "401": {
-            "description": "Token faltante o invalido"
-          },
-          "403": {
-            "description": "Sin permisos para la accion"
-          },
-          "422": {
-            "description": "Datos invalidos (validacion Zod)"
+            "description": "Metodo de pago creado y vinculado al usuario"
           }
         },
-        "description": "Crea tipo + metodo base + metodo dependiente del usuario. Para tarjeta usa type_code DEBIT_CARD o CREDIT_CARD."
+        "description": "Registra metodo de pago (ej. tarjeta 16 digitos) asociado al usuario y persiste la relacion en tbd_user_payment_methods.",
+        "tags": [
+          "04 Payment Methods & Transactions"
+        ]
       }
     },
     "/api/v1/payment-methods/{id}": {
@@ -1549,10 +1543,13 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "06 Shipments (Hybrid)"
+        ]
       },
       "post": {
-        "summary": "Crear envio",
+        "summary": "Actividad 10 - Crear envio hibrido SQL + NoSQL",
         "requestBody": {
           "required": true,
           "content": {
@@ -1564,18 +1561,17 @@ module.exports = {
                 ],
                 "properties": {
                   "order_ID": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 1
                   },
                   "address_ID": {
                     "type": "integer",
-                    "nullable": true
+                    "nullable": true,
+                    "example": 1
                   },
                   "carrier": {
                     "type": "string",
                     "example": "DHL"
-                  },
-                  "tracking_number": {
-                    "type": "string"
                   },
                   "delivery_type": {
                     "type": "string",
@@ -1583,13 +1579,16 @@ module.exports = {
                       "home",
                       "pickup_point",
                       "reshipment"
-                    ]
+                    ],
+                    "example": "home"
                   },
                   "delivered": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "example": false
                   },
                   "delivery_notes": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Envio creado para demo"
                   }
                 }
               },
@@ -1598,32 +1597,26 @@ module.exports = {
                 "address_ID": 1,
                 "carrier": "DHL",
                 "delivery_type": "home",
-                "delivered": true,
-                "delivery_notes": "Entregado en casa"
+                "delivered": false,
+                "delivery_notes": "Envio creado para demo"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Creado"
-          },
-          "401": {
-            "description": "Token faltante o invalido"
-          },
-          "403": {
-            "description": "Sin permisos para la accion"
-          },
-          "422": {
-            "description": "Datos invalidos (validacion Zod)"
+            "description": "Envio creado en PostgreSQL y MongoDB con correlacion"
           }
         },
-        "description": "Crea el envio del pedido. Si delivered=true marca el pedido como Delivered y actualiza tracking (Mongo)."
+        "description": "Persiste envio en PostgreSQL (tb_shipments) y simultaneamente en MongoDB (col_shipment_tracking) con identificador correlacionado (tracking_number / id_shipment_sql).",
+        "tags": [
+          "06 Shipments (Hybrid)"
+        ]
       }
     },
     "/api/v1/shipments/{id}": {
       "get": {
-        "summary": "Detalle",
+        "summary": "Detalle de envio (SQL + tracking Mongo)",
         "responses": {
           "200": {
             "description": "OK"
@@ -1639,6 +1632,9 @@ module.exports = {
             },
             "description": "Parametro de ruta id"
           }
+        ],
+        "tags": [
+          "06 Shipments (Hybrid)"
         ]
       },
       "patch": {
@@ -2177,7 +2173,7 @@ module.exports = {
     },
     "/api/v1/products/{pid}/reviews": {
       "get": {
-        "summary": "Listar resenas",
+        "summary": "Listar resenas de un producto (MongoDB)",
         "security": [],
         "parameters": [
           {
@@ -2215,10 +2211,13 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "07 Reviews (MongoDB)"
+        ]
       },
       "post": {
-        "summary": "Crear resena (valida FK SQL)",
+        "summary": "Registrar resena por ruta de producto (MongoDB)",
         "requestBody": {
           "required": false,
           "content": {
@@ -2250,6 +2249,9 @@ module.exports = {
             },
             "description": "Parametro de ruta pid"
           }
+        ],
+        "tags": [
+          "07 Reviews (MongoDB)"
         ]
       }
     },
@@ -3060,7 +3062,7 @@ module.exports = {
     },
     "/api/v1/logs/sql": {
       "get": {
-        "summary": "Logs SQL",
+        "summary": "Actividad 12 - Bitacora SQL (tb_logs)",
         "parameters": [
           {
             "name": "page",
@@ -3088,12 +3090,16 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "08 Audit Logs"
+        ],
+        "description": "Consulta bitacoras PostgreSQL: usuario, rol, operacion, fecha, IP, tabla, resultado. Solo admin/support/superadmin."
       }
     },
     "/api/v1/logs/nosql": {
       "get": {
-        "summary": "Logs NoSQL",
+        "summary": "Actividad 12 - Bitacora NoSQL (col_logs)",
         "parameters": [
           {
             "name": "page",
@@ -3121,12 +3127,16 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "08 Audit Logs"
+        ],
+        "description": "Consulta bitacoras MongoDB: usuario, rol, operacion, fecha, IP, coleccion, resultado. Solo admin/support/superadmin."
       }
     },
     "/api/v1/logs": {
       "get": {
-        "summary": "Logs hibridos",
+        "summary": "Bitacora hibrida (SQL + Mongo)",
         "parameters": [
           {
             "name": "page",
@@ -3154,7 +3164,10 @@ module.exports = {
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "tags": [
+          "08 Audit Logs"
+        ]
       }
     },
     "/api/v1/logs/requests/{requestId}": {
@@ -3180,13 +3193,312 @@ module.exports = {
     },
     "/api/v1/logs/statistics": {
       "get": {
-        "summary": "Estadisticas de logs",
+        "summary": "Estadisticas de bitacoras",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "08 Audit Logs"
+        ]
+      }
+    },
+    "/api/v1/users/payment-methods": {
+      "post": {
+        "summary": "Actividad 06 (alias) - Registrar metodo de pago simulado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_ID": {
+                    "type": "integer",
+                    "description": "Opcional (por defecto usuario autenticado)"
+                  },
+                  "type_code": {
+                    "type": "string",
+                    "enum": [
+                      "DEBIT_CARD",
+                      "CREDIT_CARD",
+                      "DIGITAL_SPIN",
+                      "SPEI",
+                      "CASH",
+                      "GIFT_COUPON"
+                    ],
+                    "example": "DEBIT_CARD"
+                  },
+                  "label": {
+                    "type": "string",
+                    "example": "Tarjeta Debito Personal"
+                  },
+                  "card_number": {
+                    "type": "string",
+                    "example": "4111111111111111"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "example": "VISA"
+                  },
+                  "is_default": {
+                    "type": "boolean",
+                    "example": true
+                  }
+                }
+              },
+              "example": {
+                "type_code": "DEBIT_CARD",
+                "label": "Tarjeta Debito Personal",
+                "card_number": "4111111111111111",
+                "provider": "VISA",
+                "is_default": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Metodo de pago creado y vinculado al usuario"
+          }
+        },
+        "description": "Registra metodo de pago (ej. tarjeta 16 digitos) asociado al usuario y persiste la relacion en tbd_user_payment_methods.",
+        "tags": [
+          "04 Payment Methods & Transactions"
+        ]
+      },
+      "get": {
+        "tags": [
+          "04 Payment Methods & Transactions"
+        ],
+        "summary": "Listar metodos de pago (alias)",
         "responses": {
           "200": {
             "description": "OK"
           }
         }
       }
+    },
+    "/api/v1/payments/{id}/authorize": {
+      "patch": {
+        "tags": [
+          "04 Payment Methods & Transactions"
+        ],
+        "summary": "Actividad 08 - Autorizar pago pendiente",
+        "description": "Actualiza transaccion en tb_payment_transaction a AUTORIZADA. Solo roles admin/support/superadmin. Promueve al usuario de common_user a buyer tras autorizacion.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notes": {
+                    "type": "string",
+                    "example": "Autorizado por administracion"
+                  }
+                }
+              },
+              "example": {
+                "notes": "Autorizado por administracion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pago autorizado; usuario promovido a buyer"
+          },
+          "401": {
+            "description": "No autenticado"
+          },
+          "403": {
+            "description": "Sin permisos (requiere admin/support/superadmin)"
+          },
+          "404": {
+            "description": "Pago no encontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/shipments/{id}/deliver": {
+      "patch": {
+        "tags": [
+          "06 Shipments (Hybrid)"
+        ],
+        "summary": "Actividad 11 - Simular entrega del envio",
+        "description": "Marca el envio como entregado: actualiza tb_shipments/tb_buyer_orders en PostgreSQL y agrega evento de entrega en MongoDB (col_shipment_tracking).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "delivery_notes": {
+                    "type": "string",
+                    "example": "Entregado en domicilio"
+                  },
+                  "delivery_type": {
+                    "type": "string",
+                    "example": "home"
+                  }
+                }
+              },
+              "example": {
+                "delivery_notes": "Entregado en domicilio",
+                "delivery_type": "home"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Envio entregado (SQL + Mongo actualizado)"
+          },
+          "404": {
+            "description": "Envio no encontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/reviews": {
+      "post": {
+        "tags": [
+          "07 Reviews (MongoDB)"
+        ],
+        "summary": "Actividad 11 - Registrar resena de producto comprado (MongoDB)",
+        "description": "Permite a buyer registrar resena en col_products_reviews. Valida que el usuario compro y recibio (Delivered) el producto. Guarda en MongoDB.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "product_id",
+                  "rating",
+                  "comentario"
+                ],
+                "properties": {
+                  "product_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "example": 5
+                  },
+                  "titulo": {
+                    "type": "string",
+                    "example": "Excelente producto"
+                  },
+                  "comentario": {
+                    "type": "string",
+                    "example": "Llego en buen estado y funciona perfecto."
+                  }
+                }
+              },
+              "example": {
+                "product_id": 1,
+                "rating": 5,
+                "titulo": "Excelente producto",
+                "comentario": "Llego en buen estado y funciona perfecto."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Resena registrada en MongoDB"
+          },
+          "403": {
+            "description": "No compro el producto / no es buyer"
+          },
+          "409": {
+            "description": "Producto aun no entregado"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "07 Reviews (MongoDB)"
+        ],
+        "summary": "Listar resenas (MongoDB)",
+        "security": []
+      }
+    },
+    "/api/v1/reviews/{id}": {
+      "get": {
+        "tags": [
+          "07 Reviews (MongoDB)"
+        ],
+        "summary": "Detalle de resena (MongoDB)",
+        "security": []
+      }
     }
-  }
+  },
+  "tags": [
+    {
+      "name": "01 Auth & Users",
+      "description": "Registro, login y perfil. Flujo inicia con user_not_registered -> common_user."
+    },
+    {
+      "name": "02 Products",
+      "description": "Catalogo de productos (tb_products)."
+    },
+    {
+      "name": "03 Carts",
+      "description": "Carrito y items (tb_carts, tbd_carts_items)."
+    },
+    {
+      "name": "04 Payment Methods & Transactions",
+      "description": "Metodos de pago y transacciones (tbd_user_payment_methods, tb_payments, tb_payment_transaction)."
+    },
+    {
+      "name": "05 Orders",
+      "description": "Ordenes de compra (tb_buyer_orders, tbd_order_items)."
+    },
+    {
+      "name": "06 Shipments (Hybrid)",
+      "description": "Envios hibridos PostgreSQL (tb_shipments) + MongoDB (col_shipment_tracking)."
+    },
+    {
+      "name": "07 Reviews (MongoDB)",
+      "description": "Resenas de productos en MongoDB (col_products_reviews)."
+    },
+    {
+      "name": "08 Audit Logs",
+      "description": "Bitacoras PostgreSQL (tb_logs) y MongoDB (col_logs)."
+    },
+    {
+      "name": "09 Admin / Catalog",
+      "description": "Endpoints administrativos y CRUD de apoyo."
+    }
+  ]
 };

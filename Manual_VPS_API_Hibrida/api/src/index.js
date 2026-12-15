@@ -39,7 +39,9 @@ api.use('/orders', require('./routes/orders'));
 api.use('/', require('./routes/purchaseWorkflows'));
 api.use('/payments', require('./routes/payments'));
 api.use('/payment-methods', require('./routes/paymentMethods'));
+api.use('/users/payment-methods', require('./routes/paymentMethods')); // alias guia
 api.use('/shipments', require('./routes/shipments'));
+api.use('/reviews', require('./routes/reviews'));
 api.use('/cancellations', require('./routes/cancellations'));
 api.use('/catalog', require('./routes/catalog'));
 api.use('/', require('./routes/nosql'));
@@ -58,6 +60,8 @@ async function start() {
 start().catch((e) => { console.error('Failed to start', e); process.exit(1); });
 
 module.exports = app;
+
+
 
 
 

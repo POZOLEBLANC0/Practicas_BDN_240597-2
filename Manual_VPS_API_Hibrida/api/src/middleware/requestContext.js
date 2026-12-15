@@ -1,5 +1,6 @@
 ﻿const { v4: uuidv4 } = require('uuid');
 const { redact, logEvent } = require('../utils/audit');
+const { normalizeRole } = require('../utils/roles');
 
 function requestContext(req, res, next) {
   req.requestId = req.header('x-request-id') || uuidv4();
@@ -27,13 +28,14 @@ function requestContext(req, res, next) {
     const oper = isAuthDenial ? 'AUTH_DENIED' : (method === 'POST' ? 'CREATE' : method === 'PUT' || method === 'PATCH' ? 'UPDATE' : method === 'DELETE' ? 'DELETE' : 'READ');
     const estado = status >= 500 ? 'error' : (status >= 400 ? 'denegado' : 'exitoso');
     const outcome = status >= 500 ? 'error' : (status >= 400 ? 'denied' : 'success');
+    const role = normalizeRole(req.user?.role || 'user_not_registered');
     const entry = {
       request_id: req.requestId,
       operacion: oper,
       usuario: req.user?.email || req.user?.nick || 'anonimo',
-      rol: req.user?.role || 'user_not_registered',
+      rol: role,
       actor_id: req.user?.sub ?? null,
-      actor_role: req.user?.role || 'user_not_registered',
+      actor_role: role,
       ip: req.ip || req.socket?.remoteAddress || '-',
       coleccion: 'api',
       documento_id: req.params?.id || req.params?.uid || req.params?.pid || req.params?.oid || '-',

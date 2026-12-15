@@ -30,5 +30,6 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://mongo_bitwatt:1234@5.183.9
 const MONGO_DB = process.env.MONGO_DB || process.env.MONGO_INITDB_DATABASE || 'ecommerce_nosql';
 const JWT_SECRET = process.env.JWT_SECRET || 'utxj_hybrid_secret_change_me';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '8h';
-const ROLES = ['superadmin', 'admin', 'seller', 'buyer', 'support', 'common', 'user_not_registered', 'not_registered'];
+const ROLES = ['superadmin', 'admin', 'seller', 'buyer', 'support', 'common','common_user', 'user_not_registered', 'user_not_registered','not_registered'];
 module.exports = { PORT, PG, PG_WEB, PG_MOBILE, MONGO_URI, MONGO_DB, JWT_SECRET, JWT_EXPIRES_IN, ROLES };
+

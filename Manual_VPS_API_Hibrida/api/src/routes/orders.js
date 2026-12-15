@@ -135,7 +135,11 @@ router.post('/', requireAuth, requireRole('superadmin','admin','buyer','seller',
       }
     }
 
-    return { ...o, items: insertedItems, stock_insufficient: stockInsufficient, insufficient_detail: insufficientDetail, cancellation, coupon_reassigned: couponReassigned };
+    // Vincular pagos pendientes/autorizados del carrito a la orden (flujo guia)
+    if (b.cart_id) {
+      await client.query('UPDATE tb_payments SET "order_ID"=$1, "last_update"=NOW() WHERE "cart_id"=$2 AND ("order_ID" IS NULL OR "order_ID"=$1)', [o.ID, b.cart_id]);
+    }
+    return { ...o, cart_id: b.cart_id || null, items: insertedItems, stock_insufficient: stockInsufficient, insufficient_detail: insufficientDetail, cancellation, coupon_reassigned: couponReassigned };
   });
 
   // Tracking Mongo (best effort)
@@ -222,6 +226,7 @@ router.post('/:id/cancel-items', requireAuth, requireRole('superadmin','admin','
   }));
 
 module.exports = router;
+
 
 
 
